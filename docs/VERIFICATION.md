@@ -102,7 +102,11 @@ Download: one HTML (1.4 KB), one CSS (10.7 KB), one JS (724 KB, 195 KB gzipped).
 
 `docs/evidence/gameplay-ch3-ch4.mp4` – real play recorded by the browser (Playwright video capture of the Low-quality keyboard/mouse run at 960×540, build `7dcc334`), cut to under a minute with ffmpeg and otherwise unedited. It shows looking through doors, walking through them, and carrying the box through. The capture is of a software-rendered run, so its frame rate is that of the CPU rasteriser.
 
-## 7. Not verified (environment limits)
+## 7. Private preview page
+
+The verified `dist/` (build `7dcc334`) is also published as a **private** claude.ai artifact (visible to its owner only; nothing public was created). Checked in the artifact viewer: the page's own JS and CSS load and run under the viewer's content security policy with no errors. The check environment has WebGL switched off, so there the game showed its own "needs WebGL 2" message — the 3D view inside the viewer frame is **not verified**; in a normal browser with WebGL 2 it is expected to start as it does from `npm run preview`. Inside that frame Pointer Lock may be refused (the game then uses drag-to-look) and local storage may be unavailable (the game then says progress will not be kept).
+
+## 8. Not verified (environment limits)
 
 - **Any real GPU**, desktop or phone: frame rate, thermal behaviour, driver quirks (MSAA with stencil, float depth textures for shadows — if a shadow map cannot be created the game turns shadows off rather than draw wrong ones, but that path was only exercised by code reading).
 - **Physical phones/tablets**: touch was driven through Chrome DevTools touch events at phone viewport sizes; real iOS Safari and Android Chrome, their safe areas, address-bar resizing and audio unlock were not tested.
@@ -111,7 +115,7 @@ Download: one HTML (1.4 KB), one CSS (10.7 KB), one JS (724 KB, 195 KB gzipped).
 - **Sound by ear**: the audio graph is created, running and triggered by events; nobody has listened to it.
 - **A human first-time player**: all playthroughs are by a bot following the intended route (plus scripted wrong routes). Puzzle clarity, hint wording and pacing have not been tested with people.
 
-## 8. Known issues
+## 9. Known issues
 
 - Start-up always bakes the shadow maps once before the saved quality setting is applied, so a device set to Low does that work and then discards it (a fraction of a second on a GPU).
 - Auto quality only lowers/raises render scale and door depth; it never switches shadows off by itself. A slow device should pick Low.

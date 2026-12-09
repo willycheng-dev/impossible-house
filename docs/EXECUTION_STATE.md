@@ -4,7 +4,7 @@ Single source of truth for picking the work up again. Updated 2026-12-09.
 
 ## Where things are
 
-- Project: this repository (`impossible-house/`), branch `main`, no remote configured. Nothing has been deployed or published publicly.
+- Project: this repository (`impossible-house/`), branch `main`, no remote configured. Nothing has been deployed or published publicly. A private preview of the verified build exists as a claude.ai artifact (owner-only): <https://claude.ai/artifact/Wvd7kJQQyJ6RtJxxSQCDVS>; `release/` (git-ignored) holds `impossible-house-dist.zip`, `impossible-house-source.zip` and the preview files.
 - Verified build: **`7dcc334-2026-12-09`** (`npm run build` at commit `7dcc334`; later commits touch only `docs/`, `e2e/`, `tests/`). The id is shown in the F3 overlay and written into every `result.json`.
 - User changes in the tree: none (everything here was produced by this task).
 
@@ -14,7 +14,7 @@ Stages A–F of the spec are done: foundation → seamless portal core → first
 
 Gates passed: unit tests; full keyboard+mouse playthrough; full multi-touch playthrough; Balanced-quality playthrough; chapter 5 wrong-route recovery; interface/save/failure checks; layout matrix; production build from a sub-path; evidence screenshots and video.
 
-Not passed because the environment cannot do them (see `VERIFICATION.md` §7): real GPU frame rates, physical phones, Firefox/WebKit, real mouse under Pointer Lock, listening to the audio, a human first-time player.
+Not passed because the environment cannot do them (see `VERIFICATION.md` §8): real GPU frame rates, physical phones, Firefox/WebKit, real mouse under Pointer Lock, listening to the audio, a human first-time player.
 
 ## What is playable
 
@@ -34,7 +34,7 @@ Entry points: `src/main.ts` (app, screens, loop), `src/levels/` (all level data)
 
 ## Open defects
 
-None blocking. Known issues are listed in `VERIFICATION.md` §8. The most useful one to fix next: start-up bakes shadow maps before the saved quality is applied.
+None blocking. Known issues are listed in `VERIFICATION.md` §9. The most useful one to fix next: start-up bakes shadow maps before the saved quality is applied.
 Reproduce: set quality to Low, reload with `?bridge=1`, read `__ih.stats().memory.geometries` on the first frame (211 instead of ≈ 88: every room was drawn once for a shadow map that is then discarded).
 
 ## Last verification (all on build `7dcc334`, production preview)
