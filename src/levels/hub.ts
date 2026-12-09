@@ -30,11 +30,11 @@ export function buildCourt(): Built {
   // The small house: four thin walls, hollow, with a hip roof. 3.4 m x 3.1 m outside.
   const hx0 = -1.7, hx1 = 1.7, hz0 = -5.1, hz1 = -2.0, hh = 2.9;
   const entry = b.door({ id: 'court.entry', side: 'N', coord: hz1, at: 0, symbol: 'arch', label: L('Great Hall', '主廳') });
-  b.slab('z', hz1 - 0.12, hz1, hx0, hx1, 0, hh, [entry], 'plaster');
-  b.box(hx0, 0, hz0, hx1, hh, hz0 + 0.12, 'plaster');
-  b.box(hx0, 0, hz0 + 0.12, hx0 + 0.12, hh, hz1 - 0.12, 'plaster');
+  b.slab('z', hz1 - 0.12, hz1, hx0, hx1, 0, hh, [entry], 'plaster', { occluder: true });
+  b.box(hx0, 0, hz0, hx1, hh, hz0 + 0.12, 'plaster', { occluder: true });
+  b.box(hx0, 0, hz0 + 0.12, hx0 + 0.12, hh, hz1 - 0.12, 'plaster', { occluder: true });
   const home = b.door({ id: 'court.home', side: 'W', coord: hx1, at: -3.55, symbol: 'arch', label: L('Great Hall', '主廳'), controlled: true });
-  b.slab('x', hx1 - 0.12, hx1, hz0 + 0.12, hz1 - 0.12, 0, hh, [home], 'plaster');
+  b.slab('x', hx1 - 0.12, hx1, hz0 + 0.12, hz1 - 0.12, 0, hh, [home], 'plaster', { occluder: true });
   b.box(hx0 - 0.28, hh, hz0 - 0.28, hx1 + 0.28, hh + 0.1, hz1 + 0.28, 'stone', { collide: false });
   b.add({ kind: 'pyramid', pos: v3(0, hh + 0.1, (hz0 + hz1) / 2), w: hx1 - hx0 + 0.5, d: hz1 - hz0 + 0.5, h: 1.25, mat: 'roof' });
   b.box(0.75, hh + 0.1, -4.6, 1.15, hh + 1.5, -4.2, 'plasterWarm', { collide: false });
@@ -104,7 +104,7 @@ export function buildHall(): Built {
 
   // Upper gallery along the east wall.
   const gx = 4.4, gz1 = 4.0;
-  b.box(gx, GALLERY_Y - 0.25, z0, x1, GALLERY_Y, gz1, 'wood', { surface: 'wood' });
+  b.box(gx, GALLERY_Y - 0.25, z0, x1, GALLERY_Y, gz1, 'wood', { surface: 'wood', occluder: true });
   b.box(gx - 0.03, GALLERY_Y - 0.33, z0, gx, GALLERY_Y + 0.02, gz1 + 0.03, 'brass', { collide: false });
   b.box(gx - 0.03, GALLERY_Y - 0.33, gz1, x1, GALLERY_Y + 0.02, gz1 + 0.03, 'brass', { collide: false });
   // Guard rail: full-height collider, slim balusters, timber handrail.

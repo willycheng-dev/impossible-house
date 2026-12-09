@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#efe7d8" />
+  <meta name="description" content="The Impossible House — a small house, an impossible interior. A calm first-person spatial puzzle." />
+  <title>The Impossible House · 不可能的房子</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23efe7d8'/%3E%3Cpath d='M5 16 16 6l11 10h-3v10h-6v-7h-4v7H8V16z' fill='%23b78d3f'/%3E%3C/svg%3E" />
+  <style>
+    html, body { margin: 0; height: 100%; background: #efe7d8; overflow: hidden; }
+    #boot { position: fixed; inset: 0; display: grid; place-items: center; font: 500 16px system-ui, sans-serif; color: #5a4a36; background: #efe7d8; z-index: 50; text-align: center; padding: 24px; }
+    #boot button { margin-top: 16px; font: inherit; padding: 10px 22px; border-radius: 999px; border: 1.5px solid #b78d3f; background: #fffaf0; color: #3a2f22; }
+  </style>
+</head>
+<body>
+  <canvas id="view" tabindex="-1"></canvas>
+  <div id="ui"></div>
+  <div id="boot"><div><div id="boot-text">Preparing the house… · 正在準備房子…</div></div></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

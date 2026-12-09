@@ -42,7 +42,7 @@ export function inThreshold(w: World, room: string, pos: V3): boolean {
 }
 
 /** Top of the highest surface directly under the box, or -Infinity. */
-function supportUnder(w: World, b: BoxState): number {
+export function supportUnder(w: World, b: BoxState): number {
   const region = {
     min: v3(b.pos.x - BOX_HALF + 0.01, b.pos.y - 12, b.pos.z - BOX_HALF + 0.01),
     max: v3(b.pos.x + BOX_HALF - 0.01, b.pos.y - BOX_HALF + 0.03, b.pos.z + BOX_HALF - 0.01),

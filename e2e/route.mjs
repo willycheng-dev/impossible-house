@@ -4,8 +4,12 @@
 const SOCKET_Y = 0.95;
 
 export async function chapter1(bot, { wanderBack = true } = {}) {
+  await bot.goTo(0.5, 2.6);
+  await bot.face(0, 1.5, -2.1);
+  await bot.mark('ch1-house-from-courtyard');
   await bot.through('court.entry');
   await bot.goTo(0, 8.2);
+  await bot.mark('ch1-inside-hall');
   if (wanderBack) {
     // Walk back out to the courtyard and in again: the fixed door is always two-way.
     await bot.through('hall.entry');
@@ -26,15 +30,24 @@ export async function chapter2(bot) {
   await bot.goTo(5.6, 1.6);
   await bot.goTo(5.6, -4);
   await bot.waitFor((s) => s.completed[2], 'chapter 2 complete', 120);
+  await bot.face(-3, 0.5, 6);
+  await bot.mark('ch2-gallery-looking-back');
   await bot.goTo(5.7, -8.6);
   await bot.through('hall.c3');
 }
 
 export async function chapter3(bot) {
+  await bot.goTo(0, 1.6);
+  await bot.face(0, 1.2, -4);
+  await bot.mark('ch3-two-doors');
   await bot.goTo(-2.8, 2.6);
   await bot.through('m3.left');
   await bot.goTo(-2.3, -0.55);
   await bot.pickUp('box3');
+  await bot.goTo(-3.4, 0);
+  await bot.face(-8, 1.3, 0);
+  await bot.idle(20);
+  await bot.mark('ch3-box-across-threshold');
   await bot.through('s3.a');
   await bot.goTo(-2.8, -2.2);
   await bot.goTo(2.8, -2.2);
@@ -77,7 +90,11 @@ export async function chapter5(bot) {
   await bot.goTo(2.9, -1.4);
   await bot.putDown(2.9, 0.95, -2.5);
   await bot.goTo(1.6, -2.8);
+  await bot.face(0.9, 1.3, -3.93);
+  await bot.mark('ch5-dial-before');
   await bot.turnDial('alpha', 1.6, 1.25, -3.93, 'relay');
+  await bot.face(0.9, 1.3, -3.93);
+  await bot.mark('ch5-dial-after');
   // 3. Carry it to P.
   await bot.goTo(2.9, -1.4);
   await bot.pickUp('box5');
@@ -112,6 +129,9 @@ export async function chapter6(bot) {
   await bot.goTo(-2.75, 6.6);
   await bot.goTo(-2.75, 8.8);
   await bot.turnDial('home', -2.75, 1.25, 9.93, 'home');
+  await bot.goTo(-3.6, 7.6);
+  await bot.face(-4, 1.3, 10);
+  await bot.mark('ch6-home-door');
   await bot.through('hall.home');
   await bot.goTo(5.2, -3.6);
   await bot.waitFor((s) => s.completed[6], 'ending', 120);

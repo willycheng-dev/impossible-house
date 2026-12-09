@@ -17,6 +17,8 @@ export interface Collider extends Box3 {
   surface?: Surface;
   /** Set for colliders that belong to a dynamic entity. */
   ref?: string;
+  /** Opaque structure (walls, slabs): hides portals behind it from view. */
+  occluder?: boolean;
 }
 
 export type Prim =

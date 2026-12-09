@@ -3,7 +3,7 @@ import type { Collider, EndpointDef, L10n, MatId, Prim, RoomDef, RoomLight, Surf
 
 export type Side = 'N' | 'S' | 'E' | 'W';
 export interface Hole { u0: number; u1: number; v0: number; v1: number }
-export interface BoxOpts { collide?: boolean; kind?: 'solid' | 'glass'; surface?: Surface; shadow?: boolean }
+export interface BoxOpts { collide?: boolean; kind?: 'solid' | 'glass'; surface?: Surface; shadow?: boolean; occluder?: boolean }
 export interface DoorSpec { id: string; side: Side; coord: number; at: number; y?: number; symbol: SymbolId; label: L10n; controlled?: boolean }
 
 const T = WALL_T;
@@ -20,7 +20,7 @@ export class RoomBuilder {
     const min = v3(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1));
     const max = v3(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1));
     this.prims.push({ kind: 'box', min, max, mat, shadow: o.shadow });
-    if (o.collide !== false) this.colliders.push({ min, max, kind: o.kind ?? 'solid', surface: o.surface });
+    if (o.collide !== false) this.colliders.push({ min, max, kind: o.kind ?? 'solid', surface: o.surface, occluder: o.occluder });
   }
 
   col(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, kind: 'solid' | 'glass' = 'solid'): void {
@@ -50,10 +50,11 @@ export class RoomBuilder {
 
   /** Wall on a given side of an interior edge. `coord` is the interior face; the slab lies outside it. */
   wall(side: Side, coord: number, from: number, to: number, y0: number, y1: number, holes: Hole[], mat: MatId): void {
-    if (side === 'N') this.slab('z', coord - T, coord, from, to, y0, y1, holes, mat);
-    else if (side === 'S') this.slab('z', coord, coord + T, from, to, y0, y1, holes, mat);
-    else if (side === 'W') this.slab('x', coord - T, coord, from, to, y0, y1, holes, mat);
-    else this.slab('x', coord, coord + T, from, to, y0, y1, holes, mat);
+    const o = { occluder: true };
+    if (side === 'N') this.slab('z', coord - T, coord, from, to, y0, y1, holes, mat, o);
+    else if (side === 'S') this.slab('z', coord, coord + T, from, to, y0, y1, holes, mat, o);
+    else if (side === 'W') this.slab('x', coord - T, coord, from, to, y0, y1, holes, mat, o);
+    else this.slab('x', coord, coord + T, from, to, y0, y1, holes, mat, o);
   }
 
   /** Register a portal endpoint on a wall and return the hole to cut for it. */

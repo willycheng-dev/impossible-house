@@ -111,3 +111,34 @@ export function restore(w: World, d: SaveData): void {
   w.player.pitch = d.player.pitch;
   w.dirty = false;
 }
+
+/**
+ * Rebuild a consistent world from nothing but a list of finished chapters
+ * (used when a save is damaged or from an older version). Finished puzzles
+ * are put in their solved state; the player starts the first unfinished chapter.
+ */
+export function restoreSalvaged(w: World, completed: boolean[]): void {
+  w.resetAll();
+  // Chapters form a chain: keep only an unbroken run from chapter 1.
+  let upTo = 0;
+  for (let n = 1; n <= 6 && completed[n]; n++) upTo = n;
+  for (let n = 1; n <= upTo; n++) w.progress.completed[n] = true;
+  for (const s of w.socketDefs.values()) {
+    if (s.chapter > upTo) continue;
+    const b = w.boxes.get(s.accepts)!;
+    b.phase = 'latched'; b.room = s.room; b.resting = true;
+    b.pos = { x: s.pos.x, y: s.pos.y + 0.55 + 0.2, z: s.pos.z }; b.prevPos = vcopy(b.pos);
+    w.latched.set(s.id, true);
+    for (const g of w.gateDefs.values()) if (g.socket === s.id) w.gateOpen.set(g.id, 1);
+  }
+  if (upTo >= 1) w.progress.enteredHall = true;
+  if (upTo >= 6) {
+    const c = w.controllers.get('home')!;
+    w.applyPairs([], c.modes.find((m) => m.id === 'home')!.pairs);
+    w.ctrl.get('home')!.mode = 'home'; w.shutter.set('hall.home', 0); w.shutter.set('court.home', 0);
+    w.progress.homeOperated = true; w.progress.endingSeen = true;
+  }
+  const next = w.def.chapters.find((c) => c.n === Math.min(6, upTo + 1))!;
+  w.player = w.freshPlayer(upTo >= 6 ? w.def.start : next.spawn);
+  w.dirty = true;
+}

@@ -24,6 +24,9 @@ export class Bot {
 
   async state() { return this.d.state(); }
 
+  /** Named moment in a route (used by the browser run to take evidence screenshots). */
+  async mark(name) { if (this.onMark) await this.onMark(name); }
+
   /** Turn toward a yaw/pitch target; returns remaining error. */
   async aim(yaw, pitch, forward = false) {
     const s = await this.d.state();
