@@ -191,11 +191,13 @@ export class UI {
   onHintButton(): void {
     const s = this.hintState; if (!s) return;
     const open = !this.hints.classList.contains('hidden');
-    if (!open) { this.hints.classList.remove('hidden'); if (s.tier === 0) this.h.revealHint(s.stage, 1); else this.renderHints(); }
+    if (!open) { this.showHints(true); if (s.tier === 0) this.h.revealHint(s.stage, 1); else this.renderHints(); }
     else if (s.tier < 3) this.h.revealHint(s.stage, s.tier + 1);
-    else this.hints.classList.add('hidden');
+    else this.showHints(false);
   }
-  closeHints(): void { this.hints.classList.add('hidden'); }
+  closeHints(): void { this.showHints(false); }
+  /** While the hint panel is open it replaces the passing one-line messages, so nothing overlaps it. */
+  private showHints(on: boolean): void { this.hints.classList.toggle('hidden', !on); this.hud.classList.toggle('hinting', on); }
 
   private renderHints(): void {
     const s = this.hintState; if (!s) return;

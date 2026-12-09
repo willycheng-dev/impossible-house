@@ -225,6 +225,56 @@ await test('losing focus releases held keys', async () => {
   await browser.close();
 });
 
+await test('pointer lock: engages on start, turns the view, and releasing it pauses', async () => {
+  const { browser, page } = await launch({ width: 1280, height: 720, profile: 'ui-lock', allowLock: true });
+  await page.click('#m-start');
+  await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+  await page.waitForFunction(() => window.__ih.state().locked, null, { timeout: 5000 });
+  check(true, 'pointer lock is taken when the game starts from a click');
+  const a = await state(page);
+  check(Math.abs(a.lookScale - 0.0021) < 1e-9, 'locked look scale in use');
+  // Automation cannot move a locked pointer, so relative motion is delivered as a synthetic event here.
+  await page.evaluate(() => document.dispatchEvent(new MouseEvent('mousemove', { movementX: 100, movementY: -50 })));
+  await page.waitForTimeout(400);
+  const b = await state(page);
+  check(Math.abs((b.yaw - a.yaw) - (-100 * 0.0021)) < 1e-6, `100 px right turns the view right by 0.21 rad (got ${(b.yaw - a.yaw).toFixed(4)})`);
+  check(Math.abs((b.pitch - a.pitch) - (50 * 0.0021)) < 1e-6, 'moving the mouse up looks up');
+  await page.evaluate(() => document.exitPointerLock());
+  await page.waitForFunction(() => window.__ih.state().screen === 'paused', null, { timeout: 5000 });
+  check(true, 'losing the lock (Esc in a real browser) pauses the game');
+  await page.click('#p-resume');
+  await page.waitForFunction(() => window.__ih.state().screen === 'playing' && window.__ih.state().locked, null, { timeout: 5000 });
+  check(true, 'Resume takes the lock again');
+  await browser.close();
+});
+
+await test('the production build runs from a sub-path with relative asset URLs', async () => {
+  const { createServer } = await import('node:http');
+  const { readFile } = await import('node:fs/promises');
+  const { extname, join, normalize } = await import('node:path');
+  const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2' };
+  const prefix = '/games/impossible-house/';
+  const requests = [];
+  const server = createServer(async (req, res) => {
+    const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    requests.push(path);
+    if (!path.startsWith(prefix)) { res.writeHead(404).end('outside sub-path'); return; }
+    const rel = normalize(path.slice(prefix.length) || 'index.html');
+    try { const body = await readFile(join('dist', rel)); res.writeHead(200, { 'content-type': types[extname(rel)] ?? 'application/octet-stream' }).end(body); }
+    catch { res.writeHead(404).end('not found'); }
+  });
+  await new Promise((r) => server.listen(4188, '127.0.0.1', r));
+  const { browser, page, errors } = await launch({ width: 800, height: 450, profile: 'ui-sub', base: `http://127.0.0.1:4188${prefix}` });
+  await page.click('#m-start');
+  await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+  await page.keyboard.down('KeyW'); await page.waitForTimeout(800); await page.keyboard.up('KeyW');
+  check((await state(page)).pos.z < 6.1, 'game starts and moves when served from /games/impossible-house/');
+  const outside = requests.filter((r) => !r.startsWith(prefix));
+  check(outside.length === 0, 'no request left the sub-path: ' + outside.join(', '));
+  check(errors.length === 0, 'no page errors: ' + errors.join('; '));
+  await browser.close(); server.close();
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length}/${results.length} checks passed`);
 if (failed.length) { console.log(failed.map((f) => ` - ${f.test}: ${f.what}`).join('\n')); process.exit(1); }

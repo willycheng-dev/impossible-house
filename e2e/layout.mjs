@@ -114,23 +114,6 @@ for (const m of MATRIX) for (const lang of ['en', 'zh']) {
       await page.setViewportSize({ width: m.w, height: m.h });
       await page.waitForTimeout(500);
     }
-    if (nearEnd) {
-      // Finish the game from a real save made just before the last doorway, to check the end screen at this size.
-      await page.evaluate(([k, v]) => localStorage.setItem(k, v), [`impossible-house.save.v1.layout-${tag}`, nearEnd]);
-      await page.reload();
-      await page.waitForFunction(() => typeof window.__ih === 'object' && !document.getElementById('boot'));
-      await shot('title-continue');
-      await press('#m-start');
-      await page.waitForFunction(() => window.__ih.state().screen === 'playing');
-      const d2 = m.touch ? new TouchDriver(page, await context.newCDPSession(page), { width: m.w, height: m.h }) : new BrowserDriver(page, { width: m.w, height: m.h });
-      await d2.grab();
-      const bot2 = new Bot(d2);
-      await bot2.through('hall.home');
-      await bot2.goTo(5.2, -3.6);
-      await d2.release();
-      await page.waitForFunction(() => window.__ih.state().screen === 'end', null, { timeout: 20000 });
-      await shot('end');
-    }
     if (errors.length) problems.push(`${tag}: page errors ${errors.join('; ')}`);
   } catch (e) {
     problems.push(`${tag}: ${e.message}`);
@@ -138,6 +121,43 @@ for (const m of MATRIX) for (const lang of ['en', 'zh']) {
     await page.screenshot({ path: `${out}/${tag}-FAILED.png` }).catch(() => {});
   }
   await browser.close();
+  if (!nearEnd) continue;
+  // Finish the game from a real save made just before the last doorway, to check the end screen at this size.
+  const fin = await launch({ width: m.w, height: m.h, touch: m.touch, scale: m.touch ? 2 : 1, lang, quality: 'low', profile: `layout-end-${tag}`, save: nearEnd });
+  try {
+    const page = fin.page, context = fin.context;
+    const press = (sel) => (m.touch ? page.tap(sel) : page.click(sel));
+    const shot = async (name) => {
+      await page.waitForTimeout(350);
+      const issues = await page.evaluate(audit, min);
+      await page.screenshot({ path: `${out}/${tag}-${name}.png` });
+      report.push({ view: tag, screen: name, issues });
+      for (const i of issues) problems.push(`${tag} / ${name}: ${i}`);
+      console.log(`${issues.length ? '✗' : '✓'} ${tag} ${name}${issues.length ? '\n    ' + issues.join('\n    ') : ''}`);
+    };
+    await shot('title-continue');
+    await press('#m-start');
+    await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+    const d2 = m.touch ? new TouchDriver(page, await context.newCDPSession(page), { width: m.w, height: m.h }) : new BrowserDriver(page, { width: m.w, height: m.h });
+    await d2.grab();
+    const bot2 = new Bot(d2);
+    await bot2.goTo(-3.6, 7.6);
+    await bot2.through('hall.home');
+    await bot2.goTo(5.2, -3.6);
+    await d2.release();
+    await page.waitForFunction(() => window.__ih.state().screen === 'end', null, { timeout: 20000 });
+    await shot('end');
+    await press('#e-chap'); await shot('end-chapters'); await press('#c-back');
+    await press('#e-restart'); await shot('end-confirm'); await press('#k-no');
+    await press('#e-go');
+    await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+    if (fin.errors.length) problems.push(`${tag}: page errors ${fin.errors.join('; ')}`);
+  } catch (e) {
+    problems.push(`${tag} (end): ${e.message}`);
+    console.log(`✗ ${tag} end aborted: ${e.message}`);
+    await fin.page.screenshot({ path: `${out}/${tag}-end-FAILED.png` }).catch(() => {});
+  }
+  await fin.browser.close();
 }
 writeFileSync(`${out}/report.json`, JSON.stringify({ date: new Date().toISOString(), screens: report.length, problems, report }, null, 2));
 console.log(`\n${report.length} screens checked, ${problems.length} problems`);

@@ -5,7 +5,7 @@ import { chromium, GL_ARGS } from './pw.mjs';
 
 export const BASE = process.env.IH_URL ?? 'http://127.0.0.1:4173/';
 
-export async function launch({ width = 800, height = 450, quality = 'low', profile = 'e2e', lang, scale = 1, touch = false, extra = '', video } = {}) {
+export async function launch({ width = 800, height = 450, quality = 'low', profile = 'e2e', lang, scale = 1, touch = false, extra = '', video, save, allowLock = false, base = BASE } = {}) {
   const browser = await chromium.launch({ args: GL_ARGS });
   const context = await browser.newContext({
     viewport: { width, height }, deviceScaleFactor: scale, hasTouch: touch, isMobile: touch,
@@ -17,15 +17,16 @@ export async function launch({ width = 800, height = 450, quality = 'low', profi
   page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   // Headless automation cannot produce raw relative mouse motion, so the browser reports pointer
   // lock as unavailable and the game's own drag-to-look fallback is what gets exercised.
-  await page.addInitScript(([key, q, lg, fresh]) => {
-    Element.prototype.requestPointerLock = function () { return Promise.reject(new Error('pointer lock unavailable in automation')); };
+  await page.addInitScript(([key, q, lg, fresh, save, allowLock]) => {
+    if (!allowLock) Element.prototype.requestPointerLock = function () { return Promise.reject(new Error('pointer lock unavailable in automation')); };
     if (fresh && !sessionStorage.getItem('ih-e2e-init')) {
       sessionStorage.setItem('ih-e2e-init', '1');
-      localStorage.removeItem('impossible-house.save.v1.' + key);
+      // `save` is a save file produced by the game itself in an earlier real run; it is loaded via Continue.
+      if (save) localStorage.setItem('impossible-house.save.v1.' + key, save); else localStorage.removeItem('impossible-house.save.v1.' + key);
       localStorage.setItem('impossible-house.settings.v1.' + key, JSON.stringify({ quality: q, ...(lg ? { lang: lg } : {}) }));
     }
-  }, [profile, quality, lang ?? null, true]);
-  const url = `${BASE}?bridge=1&profile=${profile}${extra}`;
+  }, [profile, quality, lang ?? null, true, save ?? null, allowLock]);
+  const url = `${base}?bridge=1&profile=${profile}${extra}`;
   await page.goto(url);
   await page.waitForFunction(() => typeof window.__ih === 'object' && !document.getElementById('boot'));
   return { browser, context, page, errors, url };
