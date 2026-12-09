@@ -94,7 +94,7 @@ class App {
     this.canvas.addEventListener('webglcontextrestored', () => location.reload());
     if (DEV_TOOLS) {
       window.addEventListener('keydown', (e) => { if (e.code === 'F3') { e.preventDefault(); this.diag.toggle(); } });
-      installBridge({ world: this.world, view: this.view, input: this.input, frameTimes: this.frameTimes, screen: () => this.screen });
+      installBridge({ world: this.world, view: this.view, input: this.input, frameTimes: this.frameTimes, build: BUILD, screen: () => this.screen });
       if (params.has('diag')) this.diag.toggle(true);
     }
 

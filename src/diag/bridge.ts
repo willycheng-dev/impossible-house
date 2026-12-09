@@ -3,7 +3,7 @@ import type { Input } from '../input/input';
 import type { World } from '../core/world';
 import type { GameView } from '../render/view';
 
-export interface BridgeHost { world: World; view: GameView; input: Input; frameTimes: number[]; screen(): string }
+export interface BridgeHost { world: World; view: GameView; input: Input; frameTimes: number[]; build: string; screen(): string }
 
 /**
  * Read-only test bridge, installed only in dev builds or when the page is
@@ -13,6 +13,7 @@ export interface BridgeHost { world: World; view: GameView; input: Input; frameT
  */
 export function installBridge(host: BridgeHost): void {
   const api = {
+    build: host.build,
     state() {
       const w = host.world, p = w.player;
       const boxes: Record<string, unknown> = {};

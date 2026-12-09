@@ -14,11 +14,13 @@ const input = arg('input', 'mouse'), touch = input === 'touch';
 const [width, height] = arg('size', touch ? '844x390' : '800x450').split('x').map(Number);
 const quality = arg('quality', 'low'), lang = arg('lang', 'en'), upTo = Number(arg('chapters', '6'));
 const shots = arg('shots', `e2e/out/playthrough-${input}`);
+const video = arg('video', '');
 mkdirSync(shots, { recursive: true });
 
 const t0 = Date.now();
-const { browser, context, page, errors } = await launch({ width, height, quality, lang, touch, profile: `e2e-${input}-${width}` });
-const log = (s) => console.log(`[${((Date.now() - t0) / 1000).toFixed(0).padStart(4)}s] ${s}`);
+const { browser, context, page, errors } = await launch({ width, height, quality, lang, touch, profile: `e2e-${input}-${width}`, ...(video ? { video } : {}) });
+const timeline = [];
+const log = (s) => { timeline.push({ t: (Date.now() - t0) / 1000, what: s.trim() }); console.log(`[${((Date.now() - t0) / 1000).toFixed(0).padStart(4)}s] ${s}`); };
 const fail = async (msg) => { console.error('FAIL: ' + msg); await page.screenshot({ path: `${shots}/FAILED.png` }).catch(() => {}); await browser.close(); process.exit(1); };
 const press = (sel) => (touch ? page.tap(sel) : page.click(sel));
 const st = () => page.evaluate(() => window.__ih.state());
@@ -99,9 +101,13 @@ try {
     ...(touch ? { stepsWithTwoFingersDown: d.multiTouchSteps } : {}),
     wallSeconds: Math.round((Date.now() - t0) / 1000), renderer: stats.gl,
     frameMs: { median: ft[ft.length >> 1], p95: ft[Math.floor(ft.length * 0.95)] }, memory: stats.memory, programs: stats.programs,
+    build: await page.evaluate(() => window.__ih.build ?? null), timeline,
   };
   writeFileSync(`${shots}/result.json`, JSON.stringify(summary, null, 2));
-  console.log(JSON.stringify(summary, null, 2));
+  console.log(JSON.stringify({ ...summary, timeline: undefined }, null, 2));
+  const vid = video ? page.video() : null;
+  await context.close();
+  if (vid) { const pth = await vid.path(); writeFileSync(`${shots}/video-path.txt`, pth); }
   await browser.close();
 } catch (e) {
   const s = await st().catch(() => null);
