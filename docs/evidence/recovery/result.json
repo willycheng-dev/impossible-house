@@ -1,0 +1,56 @@
+{
+  "result": "PASS",
+  "date": "2026-12-09T15:51:16.579Z",
+  "build": "7dcc334-2026-12-09",
+  "viewport": "800x450",
+  "stage": "c5.needPickup",
+  "hints": [
+    "The box is still in the Display Room, on the box side of the glass.",
+    "Only dial α, in the Entry Room, can connect to the box side: set it to the leaf.",
+    "In the Entry Room turn α to the leaf, go through, and bring the box back."
+  ],
+  "checks": [
+    {
+      "ok": true,
+      "what": "chapters 1-4 finished by normal play"
+    },
+    {
+      "ok": true,
+      "what": "arrived in the display room from the relay room"
+    },
+    {
+      "ok": true,
+      "what": "the glass really keeps the player from the box"
+    },
+    {
+      "ok": true,
+      "what": "box is visible but cannot be picked up from this side"
+    },
+    {
+      "ok": true,
+      "what": "the one box is still where it was"
+    },
+    {
+      "ok": true,
+      "what": "three hint tiers shown"
+    },
+    {
+      "ok": true,
+      "what": "hints are for this situation (stage c5.needPickup)"
+    },
+    {
+      "ok": true,
+      "what": "hint panel closed again"
+    },
+    {
+      "ok": true,
+      "what": "chapter 5 completed after the detour"
+    },
+    {
+      "ok": true,
+      "what": "no page errors"
+    }
+  ],
+  "wallSeconds": 235,
+  "gameTicks": 13951
+}

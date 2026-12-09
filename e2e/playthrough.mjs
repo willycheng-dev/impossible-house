@@ -84,7 +84,11 @@ try {
       if (save) writeFileSync('e2e/out/near-ending-save.json', save);
     }
   };
-  for (let c = 1; c <= upTo; c++) { log(`chapter ${c}`); await route[`chapter${c}`](bot); }
+  for (let c = 1; c <= upTo; c++) {
+    log(`chapter ${c}`);
+    // In the last chapter the end screen may appear while the bot is still taking its final steps.
+    await route[`chapter${c}`](bot).catch((e) => { if (c !== 6 || !/not in play: end/.test(String(e))) throw e; });
+  }
 
   const s = await st();
   if (touch && !s.touch) await fail('game never switched to touch mode');

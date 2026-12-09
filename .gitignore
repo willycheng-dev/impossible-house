@@ -4,3 +4,4 @@ dist
 .DS_Store
 e2e/out/tmp
 e2e/out/
+release/

@@ -138,14 +138,20 @@ for (const m of MATRIX) for (const lang of ['en', 'zh']) {
     await shot('title-continue');
     await press('#m-start');
     await page.waitForFunction(() => window.__ih.state().screen === 'playing');
-    const d2 = m.touch ? new TouchDriver(page, await context.newCDPSession(page), { width: m.w, height: m.h }) : new BrowserDriver(page, { width: m.w, height: m.h });
+    // The last few steps home are walked in a small window on desktop sizes (software rendering makes a
+    // large one too slow to steer in); the window is put back to the size under test for the end screen.
+    const walk = m.touch ? { width: m.w, height: m.h } : { width: 640, height: 360 };
+    if (!m.touch) await page.setViewportSize(walk);
+    const d2 = m.touch ? new TouchDriver(page, await context.newCDPSession(page), walk) : new BrowserDriver(page, walk);
     await d2.grab();
     const bot2 = new Bot(d2);
     await bot2.goTo(-3.6, 7.6);
     await bot2.through('hall.home');
-    await bot2.goTo(5.2, -3.6);
+    // The end screen may come up while the bot is still walking; that is the expected outcome, not a failure.
+    await bot2.goTo(5.2, -3.6).catch((e) => { if (!/not in play: end/.test(String(e))) throw e; });
     await d2.release();
     await page.waitForFunction(() => window.__ih.state().screen === 'end', null, { timeout: 20000 });
+    if (!m.touch) { await page.setViewportSize({ width: m.w, height: m.h }); await page.waitForTimeout(400); }
     await shot('end');
     await press('#e-chap'); await shot('end-chapters'); await press('#c-back');
     await press('#e-restart'); await shot('end-confirm'); await press('#k-no');

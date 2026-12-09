@@ -1,0 +1,507 @@
+{
+  "date": "2026-12-09T16:25:26.885Z",
+  "screens": 100,
+  "problems": [],
+  "report": [
+    {
+      "view": "1440x900-en",
+      "screen": "title",
+      "issues": []
+    },
+    {
+      "view": "1440x900-en",
+      "screen": "title-settings",
+      "issues": []
+    },
+    {
+      "view": "1440x900-en",
+      "screen": "hud",
+      "issues": []
+    },
+    {
+      "view": "1440x900-en",
+      "screen": "hints",
+      "issues": []
+    },
+    {
+      "view": "1440x900-en",
+      "screen": "pause",
+      "issues": []
+    },
+    {
+      "view": "1440x900-en",
+      "screen": "settings",
+      "issues": []
+    },
+    {
+      "view": "1440x900-en",
+      "screen": "chapters",
+      "issues": []
+    },
+    {
+      "view": "1440x900-en",
+      "screen": "confirm",
+      "issues": []
+    },
+    {
+      "view": "1440x900-en",
+      "screen": "title-continue",
+      "issues": []
+    },
+    {
+      "view": "1440x900-en",
+      "screen": "end",
+      "issues": []
+    },
+    {
+      "view": "1440x900-en",
+      "screen": "end-chapters",
+      "issues": []
+    },
+    {
+      "view": "1440x900-en",
+      "screen": "end-confirm",
+      "issues": []
+    },
+    {
+      "view": "1440x900-zh",
+      "screen": "title",
+      "issues": []
+    },
+    {
+      "view": "1440x900-zh",
+      "screen": "title-settings",
+      "issues": []
+    },
+    {
+      "view": "1440x900-zh",
+      "screen": "hud",
+      "issues": []
+    },
+    {
+      "view": "1440x900-zh",
+      "screen": "hints",
+      "issues": []
+    },
+    {
+      "view": "1440x900-zh",
+      "screen": "pause",
+      "issues": []
+    },
+    {
+      "view": "1440x900-zh",
+      "screen": "settings",
+      "issues": []
+    },
+    {
+      "view": "1440x900-zh",
+      "screen": "chapters",
+      "issues": []
+    },
+    {
+      "view": "1440x900-zh",
+      "screen": "confirm",
+      "issues": []
+    },
+    {
+      "view": "1440x900-zh",
+      "screen": "title-continue",
+      "issues": []
+    },
+    {
+      "view": "1440x900-zh",
+      "screen": "end",
+      "issues": []
+    },
+    {
+      "view": "1440x900-zh",
+      "screen": "end-chapters",
+      "issues": []
+    },
+    {
+      "view": "1440x900-zh",
+      "screen": "end-confirm",
+      "issues": []
+    },
+    {
+      "view": "1280x720-en",
+      "screen": "title",
+      "issues": []
+    },
+    {
+      "view": "1280x720-en",
+      "screen": "title-settings",
+      "issues": []
+    },
+    {
+      "view": "1280x720-en",
+      "screen": "hud",
+      "issues": []
+    },
+    {
+      "view": "1280x720-en",
+      "screen": "hints",
+      "issues": []
+    },
+    {
+      "view": "1280x720-en",
+      "screen": "pause",
+      "issues": []
+    },
+    {
+      "view": "1280x720-en",
+      "screen": "settings",
+      "issues": []
+    },
+    {
+      "view": "1280x720-en",
+      "screen": "chapters",
+      "issues": []
+    },
+    {
+      "view": "1280x720-en",
+      "screen": "confirm",
+      "issues": []
+    },
+    {
+      "view": "1280x720-en",
+      "screen": "title-continue",
+      "issues": []
+    },
+    {
+      "view": "1280x720-en",
+      "screen": "end",
+      "issues": []
+    },
+    {
+      "view": "1280x720-en",
+      "screen": "end-chapters",
+      "issues": []
+    },
+    {
+      "view": "1280x720-en",
+      "screen": "end-confirm",
+      "issues": []
+    },
+    {
+      "view": "1280x720-zh",
+      "screen": "title",
+      "issues": []
+    },
+    {
+      "view": "1280x720-zh",
+      "screen": "title-settings",
+      "issues": []
+    },
+    {
+      "view": "1280x720-zh",
+      "screen": "hud",
+      "issues": []
+    },
+    {
+      "view": "1280x720-zh",
+      "screen": "hints",
+      "issues": []
+    },
+    {
+      "view": "1280x720-zh",
+      "screen": "pause",
+      "issues": []
+    },
+    {
+      "view": "1280x720-zh",
+      "screen": "settings",
+      "issues": []
+    },
+    {
+      "view": "1280x720-zh",
+      "screen": "chapters",
+      "issues": []
+    },
+    {
+      "view": "1280x720-zh",
+      "screen": "confirm",
+      "issues": []
+    },
+    {
+      "view": "1280x720-zh",
+      "screen": "title-continue",
+      "issues": []
+    },
+    {
+      "view": "1280x720-zh",
+      "screen": "end",
+      "issues": []
+    },
+    {
+      "view": "1280x720-zh",
+      "screen": "end-chapters",
+      "issues": []
+    },
+    {
+      "view": "1280x720-zh",
+      "screen": "end-confirm",
+      "issues": []
+    },
+    {
+      "view": "844x390-en",
+      "screen": "title",
+      "issues": []
+    },
+    {
+      "view": "844x390-en",
+      "screen": "title-settings",
+      "issues": []
+    },
+    {
+      "view": "844x390-en",
+      "screen": "hud",
+      "issues": []
+    },
+    {
+      "view": "844x390-en",
+      "screen": "hints",
+      "issues": []
+    },
+    {
+      "view": "844x390-en",
+      "screen": "pause",
+      "issues": []
+    },
+    {
+      "view": "844x390-en",
+      "screen": "settings",
+      "issues": []
+    },
+    {
+      "view": "844x390-en",
+      "screen": "chapters",
+      "issues": []
+    },
+    {
+      "view": "844x390-en",
+      "screen": "confirm",
+      "issues": []
+    },
+    {
+      "view": "844x390-en",
+      "screen": "rotated",
+      "issues": []
+    },
+    {
+      "view": "844x390-en",
+      "screen": "title-continue",
+      "issues": []
+    },
+    {
+      "view": "844x390-en",
+      "screen": "end",
+      "issues": []
+    },
+    {
+      "view": "844x390-en",
+      "screen": "end-chapters",
+      "issues": []
+    },
+    {
+      "view": "844x390-en",
+      "screen": "end-confirm",
+      "issues": []
+    },
+    {
+      "view": "844x390-zh",
+      "screen": "title",
+      "issues": []
+    },
+    {
+      "view": "844x390-zh",
+      "screen": "title-settings",
+      "issues": []
+    },
+    {
+      "view": "844x390-zh",
+      "screen": "hud",
+      "issues": []
+    },
+    {
+      "view": "844x390-zh",
+      "screen": "hints",
+      "issues": []
+    },
+    {
+      "view": "844x390-zh",
+      "screen": "pause",
+      "issues": []
+    },
+    {
+      "view": "844x390-zh",
+      "screen": "settings",
+      "issues": []
+    },
+    {
+      "view": "844x390-zh",
+      "screen": "chapters",
+      "issues": []
+    },
+    {
+      "view": "844x390-zh",
+      "screen": "confirm",
+      "issues": []
+    },
+    {
+      "view": "844x390-zh",
+      "screen": "rotated",
+      "issues": []
+    },
+    {
+      "view": "844x390-zh",
+      "screen": "title-continue",
+      "issues": []
+    },
+    {
+      "view": "844x390-zh",
+      "screen": "end",
+      "issues": []
+    },
+    {
+      "view": "844x390-zh",
+      "screen": "end-chapters",
+      "issues": []
+    },
+    {
+      "view": "844x390-zh",
+      "screen": "end-confirm",
+      "issues": []
+    },
+    {
+      "view": "390x844-en",
+      "screen": "title",
+      "issues": []
+    },
+    {
+      "view": "390x844-en",
+      "screen": "title-settings",
+      "issues": []
+    },
+    {
+      "view": "390x844-en",
+      "screen": "hud",
+      "issues": []
+    },
+    {
+      "view": "390x844-en",
+      "screen": "hints",
+      "issues": []
+    },
+    {
+      "view": "390x844-en",
+      "screen": "pause",
+      "issues": []
+    },
+    {
+      "view": "390x844-en",
+      "screen": "settings",
+      "issues": []
+    },
+    {
+      "view": "390x844-en",
+      "screen": "chapters",
+      "issues": []
+    },
+    {
+      "view": "390x844-en",
+      "screen": "confirm",
+      "issues": []
+    },
+    {
+      "view": "390x844-en",
+      "screen": "rotated",
+      "issues": []
+    },
+    {
+      "view": "390x844-en",
+      "screen": "title-continue",
+      "issues": []
+    },
+    {
+      "view": "390x844-en",
+      "screen": "end",
+      "issues": []
+    },
+    {
+      "view": "390x844-en",
+      "screen": "end-chapters",
+      "issues": []
+    },
+    {
+      "view": "390x844-en",
+      "screen": "end-confirm",
+      "issues": []
+    },
+    {
+      "view": "390x844-zh",
+      "screen": "title",
+      "issues": []
+    },
+    {
+      "view": "390x844-zh",
+      "screen": "title-settings",
+      "issues": []
+    },
+    {
+      "view": "390x844-zh",
+      "screen": "hud",
+      "issues": []
+    },
+    {
+      "view": "390x844-zh",
+      "screen": "hints",
+      "issues": []
+    },
+    {
+      "view": "390x844-zh",
+      "screen": "pause",
+      "issues": []
+    },
+    {
+      "view": "390x844-zh",
+      "screen": "settings",
+      "issues": []
+    },
+    {
+      "view": "390x844-zh",
+      "screen": "chapters",
+      "issues": []
+    },
+    {
+      "view": "390x844-zh",
+      "screen": "confirm",
+      "issues": []
+    },
+    {
+      "view": "390x844-zh",
+      "screen": "rotated",
+      "issues": []
+    },
+    {
+      "view": "390x844-zh",
+      "screen": "title-continue",
+      "issues": []
+    },
+    {
+      "view": "390x844-zh",
+      "screen": "end",
+      "issues": []
+    },
+    {
+      "view": "390x844-zh",
+      "screen": "end-chapters",
+      "issues": []
+    },
+    {
+      "view": "390x844-zh",
+      "screen": "end-confirm",
+      "issues": []
+    }
+  ]
+}

@@ -336,6 +336,13 @@ await test('resetting a chapter over and over does not accumulate GPU resources'
   check(c1.geometries === a.geometries, `quality switching keeps the scene geometry (${c1.geometries})`);
   // The first switch away from Low creates the shadow/environment textures once; after that nothing may grow.
   check(c2.textures === c1.textures && c3.textures === c1.textures && c3.programs === c2.programs, `repeated quality cycles are stable: ${JSON.stringify(c1)} -> ${JSON.stringify(c3)}`);
+  const maps = async (q) => { await page.click(`[data-q="${q}"]`); await page.waitForTimeout(300); return page.evaluate(() => window.__ih.stats().shadowMaps); };
+  const rooms = await page.evaluate(() => Object.keys(window.__ih.state().boxes).length >= 0 && window.__ih.stats().shadowMaps);
+  check(rooms === 0, 'Low keeps no shadow maps');
+  const baked = await maps('balanced');
+  check(baked >= 10, `Balanced bakes one sun shadow map per room (${baked})`);
+  check(await maps('low') === 0, 'and Low releases them again');
+  check(await page.evaluate(() => typeof window.__app) === 'undefined', 'the production build exposes no writable game handle');
   check(errors.length === 0, 'no page errors: ' + errors.join('; '));
   await browser.close();
 });
