@@ -24,7 +24,7 @@ export function installBridge(host: BridgeHost): void {
         focus: w.focus, boxes, ctrl, latched: Object.fromEntries(w.latched), gates: Object.fromEntries(w.gateOpen),
         completed: [...w.progress.completed], chapter: activeChapter(w), ended: w.progress.completed[6], tick: w.tick,
         hintStage: hintStage(w), pairs: Object.fromEntries(w.pair), screen: host.screen(),
-        lookScale: host.input.lookScale(), locked: host.input.pointerLocked,
+        lookScale: host.input.lookScale(), locked: host.input.pointerLocked, touch: host.input.touchMode,
       };
     },
     endpoint(id: string) { const e = host.world.endpoints.get(id); return e ? { room: e.room, pos: { ...e.pos }, q: e.q } : null; },

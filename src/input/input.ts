@@ -23,6 +23,7 @@ export class Input {
   onStick: (active: boolean, ox: number, oy: number, dx: number, dy: number) => void = () => {};
 
   private keys = new Set<string>();
+  private unlockedAt = -1e9;
   private lookX = 0;
   private lookY = 0;
   private interactQueued = false;
@@ -37,7 +38,7 @@ export class Input {
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.clear(); });
     document.addEventListener('pointerlockchange', () => {
       this.pointerLocked = document.pointerLockElement === this.surface;
-      if (!this.pointerLocked) this.keys.clear();
+      if (!this.pointerLocked) { this.keys.clear(); this.unlockedAt = performance.now(); }
       this.onLockChange(this.pointerLocked);
     });
     document.addEventListener('mousemove', this.onMouseMove);
@@ -78,13 +79,18 @@ export class Input {
   }
 
   private onKeyDown = (e: KeyboardEvent): void => {
-    if (e.code === 'Escape') { if (this.enabled && !this.pointerLocked) this.onPauseRequest(); return; }
+    if (e.code === 'Escape' || e.code === 'KeyP') {
+      // Esc/P toggle pause. While the pointer is locked the browser itself consumes Esc to release it
+      // (which pauses through onLockChange); ignore an Esc that arrives right after that release.
+      if (e.repeat || (e.code === 'Escape' && (this.pointerLocked || performance.now() - this.unlockedAt < 350))) return;
+      this.onPauseRequest();
+      return;
+    }
     if (!this.enabled) return;
     if (e.code === 'Tab') { e.preventDefault(); return; }
     if (e.repeat) return;
     if (e.code === 'KeyE' || e.code === 'KeyF' || e.code === 'Space' || e.code === 'Enter') { this.interactQueued = true; e.preventDefault(); return; }
     if (e.code === 'KeyH') { this.onHintRequest(); return; }
-    if (e.code === 'KeyP') { this.onPauseRequest(); return; }
     this.keys.add(e.code);
     if (e.code.startsWith('Arrow')) e.preventDefault();
   };
@@ -157,7 +163,7 @@ export class Input {
   pendingLook(): { x: number; y: number } { return { x: this.lookX, y: this.lookY }; }
 
   /** Radians of view rotation per pixel for the active pointer mode (read by the e2e bot). */
-  lookScale(): number { return (this.pointerLocked ? MOUSE_RAD_PER_PX : MOUSE_RAD_PER_PX * 1.6) * this.settings.sensitivity; }
+  lookScale(): number { return (this.touchMode ? TOUCH_RAD_PER_PX : this.pointerLocked ? MOUSE_RAD_PER_PX : MOUSE_RAD_PER_PX * 1.6) * this.settings.sensitivity; }
 
   consume(): TickInput {
     let x = 0, y = 0;

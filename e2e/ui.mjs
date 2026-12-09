@@ -1,0 +1,230 @@
+// Interface, settings, save and failure-handling checks in a real browser (production build).
+//   node e2e/ui.mjs
+import { mkdirSync } from 'node:fs';
+import { BrowserDriver, launch } from './browserDriver.mjs';
+import { Bot } from './bot.mjs';
+
+const out = 'e2e/out/ui'; mkdirSync(out, { recursive: true });
+const results = [];
+let current = '';
+const check = (cond, what) => { results.push({ test: current, what, ok: !!cond }); if (!cond) console.error(`  ✗ ${current}: ${what}`); };
+const state = (page) => page.evaluate(() => window.__ih.state());
+const ready = (page) => page.waitForFunction(() => typeof window.__ih === 'object' && !document.getElementById('boot'));
+const SAVE = 'impossible-house.save.v1.', SET = 'impossible-house.settings.v1.';
+
+async function test(name, fn) {
+  current = name;
+  const t = Date.now();
+  try { await fn(); } catch (e) { check(false, 'threw: ' + (e.message ?? e)); }
+  console.log(`${results.filter((r) => r.test === name).every((r) => r.ok) ? '✓' : '✗'} ${name} (${((Date.now() - t) / 1000).toFixed(1)}s)`);
+}
+
+await test('language switch on the title screen is immediate and complete', async () => {
+  const { browser, page, errors } = await launch({ width: 1280, height: 720, profile: 'ui-lang' });
+  check((await page.textContent('#m-start')).trim() === 'Start', 'default language is English');
+  check(await page.evaluate(() => document.documentElement.lang) === 'en', 'html lang=en');
+  await page.click('#m-lang');
+  check((await page.textContent('#m-start')).trim() === '開始', 'Start button is Chinese after one click');
+  check((await page.textContent('#menu h1')).trim() === '不可能的房子', 'title is Chinese');
+  check(await page.evaluate(() => document.documentElement.lang) === 'zh-Hant', 'html lang=zh-Hant');
+  await page.screenshot({ path: `${out}/title-zh.png` });
+  await page.reload(); await ready(page);
+  check((await page.textContent('#m-start')).trim() === '開始', 'language choice survives a reload');
+  await page.click('#m-lang');
+  check((await page.textContent('#m-start')).trim() === 'Start', 'and switches back');
+  check(errors.length === 0, 'no page errors: ' + errors.join('; '));
+  await browser.close();
+});
+
+await test('pause, settings, language and quality changes do not disturb the game', async () => {
+  const { browser, page, errors } = await launch({ width: 1280, height: 720, profile: 'ui-pause' });
+  await page.click('#m-start');
+  await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+  await page.keyboard.down('KeyW'); await page.waitForTimeout(1200); await page.keyboard.up('KeyW');
+  await page.waitForFunction(() => window.__ih.state().speed === 0);
+  const a = await state(page);
+  check(a.pos.z < 6.0, 'W moved the player forward');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#p-resume');
+  check((await state(page)).screen === 'paused', 'Esc pauses');
+  await page.screenshot({ path: `${out}/pause-en.png` });
+  const tick0 = (await state(page)).tick;
+  await page.keyboard.down('KeyW'); await page.waitForTimeout(400); await page.keyboard.up('KeyW');
+  check((await state(page)).tick === tick0, 'simulation is frozen while paused, keys do nothing');
+  await page.click('#p-set');
+  await page.screenshot({ path: `${out}/settings-en.png` });
+  await page.click('#s-lang');
+  check((await page.textContent('.panel h2')).trim() === '設定', 'settings panel re-labels in Chinese in place');
+  await page.screenshot({ path: `${out}/settings-zh.png` });
+  for (const q of ['low', 'balanced', 'auto']) {
+    await page.click(`[data-q="${q}"]`);
+    await page.waitForTimeout(250);
+    check((await page.evaluate(() => window.__ih.stats().quality.mode)) === q, `quality ${q} applied`);
+  }
+  await page.click('#s-left'); await page.click('#s-calm'); await page.click('#s-inv');
+  await page.fill('#s-vol', '0.3').catch(async () => { await page.$eval('#s-vol', (e) => { e.value = '0.3'; e.dispatchEvent(new Event('input')); }); });
+  await page.click('#s-back');
+  check((await page.textContent('#p-resume')).trim() === '繼續遊戲', 'pause menu is Chinese');
+  await page.screenshot({ path: `${out}/pause-zh.png` });
+  await page.click('#p-resume');
+  await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+  const b = await state(page);
+  check(Math.abs(b.pos.x - a.pos.x) < 1e-6 && Math.abs(b.pos.z - a.pos.z) < 1e-6 && b.room === a.room, `player exactly where they were (${a.pos.x},${a.pos.z} -> ${b.pos.x},${b.pos.z})`);
+  check(JSON.stringify(b.completed) === JSON.stringify(a.completed), 'progress untouched');
+  check((await page.textContent('#chip')).includes('門內之外'), 'chapter chip shows the Chinese chapter name');
+  const stored = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)), SET + 'ui-pause');
+  check(stored.lang === 'zh' && stored.lefty === true && stored.reduceMotion === true && stored.invertY === true && Math.abs(stored.volume - 0.3) < 1e-9, 'settings persisted');
+  // P also pauses and resumes.
+  await page.keyboard.press('KeyP'); await page.waitForSelector('#p-resume');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+  check(true, 'P pauses, Esc resumes');
+  check(errors.length === 0, 'no page errors: ' + errors.join('; '));
+  await browser.close();
+});
+
+await test('hints come one tier at a time and match the current step', async () => {
+  const { browser, page } = await launch({ width: 1280, height: 720, profile: 'ui-hint' });
+  await page.click('#m-start');
+  await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+  check(await page.locator('#hints.hidden').count() === 1, 'no hint shown until asked');
+  const count = () => page.locator('#hints:not(.hidden) li').count();
+  await page.keyboard.press('KeyH'); await page.waitForTimeout(250);
+  check(await count() === 1, 'first press: one hint');
+  const first = await page.textContent('#hints li');
+  await page.keyboard.press('KeyH'); await page.waitForTimeout(250);
+  check(await count() === 2, 'second press: two hints');
+  await page.click('#h-more'); await page.waitForTimeout(250);
+  check(await count() === 3, 'button reveals the third');
+  check(await page.locator('#h-more').count() === 0, 'no "more" after the last tier');
+  await page.screenshot({ path: `${out}/hints-en.png` });
+  check((await state(page)).hintStage === 'c1.outside', 'stage is the courtyard step');
+  await page.click('#h-close'); await page.waitForTimeout(150);
+  check(await page.locator('#hints.hidden').count() === 1, 'close hides the panel');
+  // Walk into the hall: the hint context follows the player and starts again at tier one.
+  const d = new BrowserDriver(page, { width: 1280, height: 720 }); await d.grab();
+  const bot = new Bot(d);
+  await bot.through('court.entry');
+  await d.release();
+  check((await state(page)).hintStage === 'c1.hall', 'stage changed inside the hall');
+  await page.click('#b-hint'); await page.waitForTimeout(250);
+  check(await count() === 1, 'new step starts with a single hint');
+  check((await page.textContent('#hints li')) !== first, 'and it is a different hint');
+  await browser.close();
+});
+
+await test('reset chapter, reload/continue and new game', async () => {
+  const { browser, page } = await launch({ width: 1280, height: 720, profile: 'ui-save' });
+  await page.click('#m-start');
+  await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+  const d = new BrowserDriver(page, { width: 1280, height: 720 }); await d.grab();
+  const bot = new Bot(d);
+  await bot.through('court.entry');
+  await bot.goTo(-3, 4);
+  await bot.idle(40);
+  await d.release();
+  const a = await state(page);
+  const saved = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)), SAVE + 'ui-save');
+  check(saved && saved.player.room === 'hall', 'a checkpoint was written inside the hall');
+  check(saved && saved.schemaVersion === 1 && typeof saved.build === 'string', 'save carries schema version and build id');
+  await page.reload(); await ready(page);
+  check((await page.textContent('#m-start')).trim() === 'Continue', 'title offers Continue after reload');
+  check(await page.locator('#m-new').count() === 1, 'and New game');
+  await page.click('#m-start');
+  await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+  const b = await state(page);
+  check(b.room === 'hall' && Math.hypot(b.pos.x - saved.player.pos.x, b.pos.z - saved.player.pos.z) < 1e-6, 'continue resumes at the checkpoint');
+  check(Math.hypot(b.pos.x - a.pos.x, b.pos.z - a.pos.z) < 0.5, 'which is where the player stopped');
+  // Reset chapter 1: back to the courtyard start.
+  await page.keyboard.press('Escape'); await page.waitForSelector('#p-reset');
+  await page.click('#p-reset'); await page.waitForSelector('#k-yes');
+  await page.screenshot({ path: `${out}/confirm.png` });
+  await page.click('#k-no'); await page.waitForSelector('#p-resume');
+  check((await state(page)).room === 'hall', 'cancel changes nothing');
+  await page.click('#p-reset'); await page.click('#k-yes');
+  await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+  const c = await state(page);
+  check(c.room === 'court' && Math.abs(c.pos.z - 6.2) < 0.01, 'chapter reset puts the player at the chapter start');
+  // Title → New game wipes the save after confirmation.
+  await page.keyboard.press('Escape'); await page.waitForSelector('#p-title');
+  await page.click('#p-title'); await page.waitForSelector('#m-new');
+  await page.click('#m-new'); await page.click('#k-yes');
+  await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+  check((await state(page)).tick < 30, 'new game starts from tick zero');
+  await browser.close();
+});
+
+await test('damaged, outdated and unavailable storage are handled without a crash', async () => {
+  const { browser, page, errors } = await launch({ width: 1280, height: 720, profile: 'ui-bad' });
+  await page.evaluate((k) => localStorage.setItem(k, '{"schemaVersion":1,"player":'), SAVE + 'ui-bad');
+  await page.reload(); await ready(page);
+  check(await page.locator('#notice').count() === 1, 'a notice explains the unreadable save');
+  check((await page.textContent('#m-start')).trim() === 'Start', 'title offers a fresh start');
+  await page.screenshot({ path: `${out}/save-corrupt.png` });
+  check((await page.evaluate((k) => localStorage.getItem(k), SAVE + 'ui-bad')) === null, 'the unusable save was removed');
+  // An old-format save with two finished chapters.
+  await page.evaluate((k) => localStorage.setItem(k, JSON.stringify({ schemaVersion: 0, progress: { completed: [false, true, true, false, false, false, false] } })), SAVE + 'ui-bad');
+  await page.reload(); await ready(page);
+  check((await page.textContent('#notice span')).includes('older version'), 'older-version notice shown');
+  check((await page.textContent('#m-start')).trim() === 'Continue', 'finished chapters were kept');
+  await page.click('#m-start');
+  await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+  const s = await state(page);
+  check(s.completed[1] && s.completed[2] && !s.completed[3] && s.chapter === 3 && s.room === 'm3', 'resumes at the first unfinished chapter');
+  check(errors.length === 0, 'no page errors: ' + errors.join('; '));
+  await browser.close();
+
+  const blocked = await launch({ width: 1280, height: 720, profile: 'ui-nostore' });
+  await blocked.page.addInitScript(() => { Storage.prototype.setItem = function () { throw new DOMException('denied', 'QuotaExceededError'); }; });
+  await blocked.page.reload(); await ready(blocked.page);
+  await blocked.page.click('#m-start');
+  await blocked.page.waitForFunction(() => window.__ih.state().screen === 'playing');
+  await blocked.page.keyboard.down('KeyW'); await blocked.page.waitForTimeout(1500); await blocked.page.keyboard.up('KeyW');
+  await blocked.page.waitForSelector('#notice', { timeout: 15000 });
+  check((await blocked.page.textContent('#notice span')).includes('cannot be saved'), 'storage failure is explained once');
+  check((await state(blocked.page)).screen === 'playing', 'and the game keeps running');
+  check(blocked.errors.length === 0, 'no page errors: ' + blocked.errors.join('; '));
+  await blocked.browser.close();
+});
+
+await test('no WebGL 2 and a lost graphics context give a clear message', async () => {
+  const { browser, context, page } = await launch({ width: 1280, height: 720, profile: 'ui-gl' });
+  // Fault injection: lose the context the way a GPU reset would.
+  await page.click('#m-start');
+  await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+  await page.evaluate(() => { const gl = document.getElementById('view').getContext('webgl2'); window.__lose = gl.getExtension('WEBGL_lose_context'); window.__lose.loseContext(); });
+  await page.waitForSelector('#n-act', { timeout: 5000 });
+  check((await page.textContent('#notice span')).includes('graphics context was lost'), 'context loss notice');
+  check((await state(page)).screen === 'paused', 'game paused on context loss');
+  await page.screenshot({ path: `${out}/context-lost.png` });
+  await page.click('#n-act');
+  await ready(page);
+  check((await page.textContent('#m-start')).trim().length > 0, 'reload button brings the title back');
+  const p2 = await context.newPage();
+  await p2.addInitScript(() => {
+    const orig = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...rest) { return type === 'webgl2' ? null : orig.call(this, type, ...rest); };
+  });
+  await p2.goto(page.url());
+  await p2.waitForTimeout(1200);
+  check((await p2.textContent('#boot-text')).includes('WebGL 2'), 'no-WebGL2 message shown instead of a blank page');
+  await p2.screenshot({ path: `${out}/no-webgl2.png` });
+  await browser.close();
+});
+
+await test('losing focus releases held keys', async () => {
+  const { browser, page } = await launch({ width: 1280, height: 720, profile: 'ui-blur' });
+  await page.click('#m-start');
+  await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+  await page.keyboard.down('KeyW'); await page.waitForTimeout(600);
+  check((await state(page)).speed > 1, 'walking');
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await page.waitForTimeout(900);
+  check((await state(page)).speed < 0.05, 'stops when the window loses focus, although the key was never released');
+  await page.keyboard.up('KeyW');
+  await browser.close();
+});
+
+const failed = results.filter((r) => !r.ok);
+console.log(`\n${results.length - failed.length}/${results.length} checks passed`);
+if (failed.length) { console.log(failed.map((f) => ` - ${f.test}: ${f.what}`).join('\n')); process.exit(1); }
