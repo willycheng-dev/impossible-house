@@ -36,7 +36,7 @@ export class BrowserDriver {
   constructor(page, { width, height }) {
     this.page = page; this.w = width; this.h = height;
     this.mx = width / 2; this.my = height / 2; this.down = false; this.forward = false;
-    this.fx = 0; this.fy = 0; this.cache = null; this.steps = 0;
+    this.fx = 0; this.fy = 0; this.cache = null; this.steps = 0; this.frameMs = 16;
   }
 
   async state() {
@@ -61,9 +61,11 @@ export class BrowserDriver {
     if (this.down) { await this.page.mouse.up(); this.down = false; }
   }
 
-  async step({ forward, dyaw, dpitch, interact }) {
+  async step({ forward, brief = false, dyaw, dpitch, interact }) {
     const page = this.page, s = await this.state();
-    if (forward !== this.forward) { await (forward ? page.keyboard.down('KeyW') : page.keyboard.up('KeyW')); this.forward = forward; }
+    // A tap is handled after the look, below; anything else just holds or releases the key.
+    const hold = forward && !brief;
+    if (hold !== this.forward) { await (hold ? page.keyboard.down('KeyW') : page.keyboard.up('KeyW')); this.forward = hold; }
     if (dyaw !== 0 || dpitch !== 0) {
       // The game turns by -dx * lookScale radians per pixel; keep sub-pixel remainders for the next step.
       this.fx += -dyaw / s.lookScale; this.fy += -dpitch / s.lookScale;
@@ -84,18 +86,21 @@ export class BrowserDriver {
       }
     }
     if (interact) await page.keyboard.press('KeyE');
+    // A tap of the walk key: held for about one displayed frame, so the game is sure to see it.
+    if (brief && forward) await page.keyboard.press('KeyW', { delay: Math.min(250, Math.max(20, this.frameMs * 1.1)) });
     // Wait for the simulation to advance at least one tick, then read the new state.
     this.cache = await page.evaluate((t0) => new Promise((res, rej) => {
       const t = performance.now();
       const poll = () => {
         const st = window.__ih.state();
-        if (st.tick > t0) res(st);
+        if (st.tick > t0) { const f = window.__ih.stats().frameTimes.slice(-7).sort((a, b) => a - b); st.frameMs = f[f.length >> 1] ?? 16; res(st); }
         else if (st.screen !== 'playing') rej(new Error('game is not in play: ' + st.screen));
         else if (performance.now() - t > 8000) rej(new Error('simulation stalled'));
         else requestAnimationFrame(poll);
       };
       requestAnimationFrame(poll);
     }), s.tick);
+    this.frameMs = this.cache.frameMs;
     this.steps++;
   }
 }

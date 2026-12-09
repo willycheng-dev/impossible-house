@@ -1,0 +1,437 @@
+{
+  "result": "PASS",
+  "date": "2026-12-09T15:27:08.983Z",
+  "input": "mouse",
+  "lang": "en",
+  "viewport": "640x360",
+  "screenshotSize": "1280x720",
+  "quality": "balanced",
+  "chapters": 6,
+  "botSteps": 1899,
+  "gameTicks": 21125,
+  "wallSeconds": 383,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "frameMs": {
+    "median": 50,
+    "p95": 66.70000000001164
+  },
+  "memory": {
+    "geometries": 281,
+    "textures": 55
+  },
+  "programs": 16,
+  "build": "d5f68f4-2026-12-09",
+  "devicePixelRatio": 1,
+  "drawingBuffer": [
+    640,
+    360
+  ],
+  "qualityState": {
+    "mode": "balanced",
+    "pixelRatio": 1,
+    "shadows": true,
+    "depth": 2,
+    "passes": 8,
+    "scale": 1
+  },
+  "frames": 6664,
+  "worstFrame": {
+    "byPasses": {
+      "room": "m3",
+      "x": 0.0019433394728323359,
+      "z": 3.8258017584171147,
+      "passes": 5,
+      "calls": 148,
+      "triangles": 30095,
+      "hazed": 0,
+      "culled": 0,
+      "scale": 1
+    },
+    "byDrawCalls": {
+      "room": "m3",
+      "x": 0.0019433394728323359,
+      "z": 3.8258017584171147,
+      "passes": 5,
+      "calls": 148,
+      "triangles": 30095,
+      "hazed": 0,
+      "culled": 0,
+      "scale": 1
+    },
+    "byTriangles": {
+      "room": "court",
+      "x": -0.1387969093290435,
+      "z": -0.8037165267811401,
+      "passes": 4,
+      "calls": 109,
+      "triangles": 42581,
+      "hazed": 1,
+      "culled": 0,
+      "scale": 1
+    }
+  },
+  "scenes": [
+    {
+      "scene": "ch1-house-from-courtyard",
+      "at": "1280x720",
+      "frameMsMedian": 183.29999999999927,
+      "frameMsMax": 183.40000000000055,
+      "buffer": [
+        1280,
+        720
+      ],
+      "passes": 3,
+      "calls": 101,
+      "triangles": 41215,
+      "hazed": 0,
+      "culled": 0
+    },
+    {
+      "scene": "ch1-inside-hall",
+      "at": "1280x720",
+      "frameMsMedian": 183.40000000000146,
+      "frameMsMax": 200,
+      "buffer": [
+        1280,
+        720
+      ],
+      "passes": 5,
+      "calls": 118,
+      "triangles": 30841,
+      "hazed": 0,
+      "culled": 0
+    },
+    {
+      "scene": "ch2-gallery-looking-back",
+      "at": "1280x720",
+      "frameMsMedian": 199.90000000000873,
+      "frameMsMax": 200,
+      "buffer": [
+        1280,
+        720
+      ],
+      "passes": 2,
+      "calls": 78,
+      "triangles": 39687,
+      "hazed": 0,
+      "culled": 1
+    },
+    {
+      "scene": "ch3-two-doors",
+      "at": "1280x720",
+      "frameMsMedian": 166.70000000001164,
+      "frameMsMax": 183.29999999998836,
+      "buffer": [
+        1280,
+        720
+      ],
+      "passes": 4,
+      "calls": 133,
+      "triangles": 12603,
+      "hazed": 0,
+      "culled": 0
+    },
+    {
+      "scene": "ch3-box-across-threshold",
+      "at": "1280x720",
+      "frameMsMedian": 250,
+      "frameMsMax": 250.10000000000582,
+      "buffer": [
+        1280,
+        720
+      ],
+      "passes": 3,
+      "calls": 62,
+      "triangles": 24087,
+      "hazed": 0,
+      "culled": 0
+    },
+    {
+      "scene": "ch5-dial-before",
+      "at": "1280x720",
+      "frameMsMedian": 183.30000000001746,
+      "frameMsMax": 200.09999999997672,
+      "buffer": [
+        1280,
+        720
+      ],
+      "passes": 2,
+      "calls": 34,
+      "triangles": 7023,
+      "hazed": 0,
+      "culled": 0
+    },
+    {
+      "scene": "ch5-dial-after",
+      "at": "1280x720",
+      "frameMsMedian": 183.39999999996508,
+      "frameMsMax": 200.10000000003492,
+      "buffer": [
+        1280,
+        720
+      ],
+      "passes": 2,
+      "calls": 39,
+      "triangles": 6805,
+      "hazed": 0,
+      "culled": 0
+    },
+    {
+      "scene": "ch6-home-door",
+      "at": "1280x720",
+      "frameMsMedian": 166.60000000003492,
+      "frameMsMax": 166.70000000001164,
+      "buffer": [
+        1280,
+        720
+      ],
+      "passes": 2,
+      "calls": 60,
+      "triangles": 34875,
+      "hazed": 0,
+      "culled": 0
+    }
+  ],
+  "timeline": [
+    {
+      "t": 3.694,
+      "what": "chapter 1"
+    },
+    {
+      "t": 10.801,
+      "what": "shot ch1-house-from-courtyard"
+    },
+    {
+      "t": 14.064,
+      "what": "through court.entry -> hall"
+    },
+    {
+      "t": 21.149,
+      "what": "shot ch1-inside-hall"
+    },
+    {
+      "t": 29.96,
+      "what": "through hall.entry -> court"
+    },
+    {
+      "t": 40.54,
+      "what": "through court.entry -> hall"
+    },
+    {
+      "t": 46.956,
+      "what": "chapter 2"
+    },
+    {
+      "t": 48.885,
+      "what": "through hall.c2 -> corA"
+    },
+    {
+      "t": 56.902,
+      "what": "through corA.out -> corB"
+    },
+    {
+      "t": 66.706,
+      "what": "through corB.out -> hall"
+    },
+    {
+      "t": 83.694,
+      "what": "shot ch2-gallery-looking-back"
+    },
+    {
+      "t": 92.079,
+      "what": "through hall.c3 -> m3"
+    },
+    {
+      "t": 92.079,
+      "what": "chapter 3"
+    },
+    {
+      "t": 98.221,
+      "what": "shot ch3-two-doors"
+    },
+    {
+      "t": 107.291,
+      "what": "through m3.left -> s3"
+    },
+    {
+      "t": 111.903,
+      "what": "picked up box3"
+    },
+    {
+      "t": 125.811,
+      "what": "shot ch3-box-across-threshold"
+    },
+    {
+      "t": 138.495,
+      "what": "through s3.a -> m3"
+    },
+    {
+      "t": 149.04,
+      "what": "through m3.right -> s3"
+    },
+    {
+      "t": 153.51,
+      "what": "docked into socket3"
+    },
+    {
+      "t": 162.205,
+      "what": "through s3.exit -> m4"
+    },
+    {
+      "t": 162.205,
+      "what": "chapter 4"
+    },
+    {
+      "t": 167.572,
+      "what": "dial knob4 -> storage"
+    },
+    {
+      "t": 173.956,
+      "what": "through m4.door -> st4"
+    },
+    {
+      "t": 177.556,
+      "what": "picked up box4"
+    },
+    {
+      "t": 184.686,
+      "what": "through st4.door -> m4"
+    },
+    {
+      "t": 195.232,
+      "what": "put down box4"
+    },
+    {
+      "t": 199.76,
+      "what": "dial knob4 -> target"
+    },
+    {
+      "t": 207.522,
+      "what": "picked up box4"
+    },
+    {
+      "t": 214.848,
+      "what": "through m4.door -> tg4"
+    },
+    {
+      "t": 218.538,
+      "what": "docked into socket4"
+    },
+    {
+      "t": 226.901,
+      "what": "through tg4.exit -> h5"
+    },
+    {
+      "t": 226.901,
+      "what": "chapter 5"
+    },
+    {
+      "t": 231.831,
+      "what": "through h5.a -> s5"
+    },
+    {
+      "t": 235.105,
+      "what": "picked up box5"
+    },
+    {
+      "t": 241.797,
+      "what": "through s5.a -> h5"
+    },
+    {
+      "t": 252.044,
+      "what": "put down box5"
+    },
+    {
+      "t": 259.842,
+      "what": "shot ch5-dial-before"
+    },
+    {
+      "t": 261.701,
+      "what": "dial alpha -> relay"
+    },
+    {
+      "t": 267.459,
+      "what": "shot ch5-dial-after"
+    },
+    {
+      "t": 275.334,
+      "what": "picked up box5"
+    },
+    {
+      "t": 282.83,
+      "what": "through h5.a -> p5"
+    },
+    {
+      "t": 290.463,
+      "what": "put down box5"
+    },
+    {
+      "t": 294.339,
+      "what": "dial beta -> socket"
+    },
+    {
+      "t": 303.628,
+      "what": "picked up box5"
+    },
+    {
+      "t": 314.147,
+      "what": "through p5.b -> s5"
+    },
+    {
+      "t": 318.518,
+      "what": "docked into socket5"
+    },
+    {
+      "t": 327.634,
+      "what": "through s5.b -> p5"
+    },
+    {
+      "t": 333.753,
+      "what": "dial beta -> exit"
+    },
+    {
+      "t": 343.602,
+      "what": "through p5.b -> g5"
+    },
+    {
+      "t": 346.866,
+      "what": "through g5.exit -> hall"
+    },
+    {
+      "t": 346.866,
+      "what": "chapter 6"
+    },
+    {
+      "t": 356.632,
+      "what": "dial home -> home"
+    },
+    {
+      "t": 368.398,
+      "what": "shot ch6-home-door"
+    },
+    {
+      "t": 373.298,
+      "what": "through hall.home -> court"
+    },
+    {
+      "t": 376.507,
+      "what": "end screen shown"
+    },
+    {
+      "t": 379.47,
+      "what": "reload restored: room court, all chapters complete, way home open"
+    },
+    {
+      "t": 381.609,
+      "what": "chapter select: chapter 3 reset on its own, the rest untouched"
+    },
+    {
+      "t": 383.223,
+      "what": "start over: clean slate"
+    },
+    {
+      "t": 383.269,
+      "what": "resources after restart: {\"geometries\":151,\"textures\":37} (end of game: {\"geometries\":281,\"textures\":55}, first frame: {\"geometries\":88,\"textures\":26})"
+    }
+  ]
+}

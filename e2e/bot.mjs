@@ -5,7 +5,8 @@
 // A driver provides:
 //   state()      -> read-only snapshot { room, pos, yaw, pitch, speed, held, focus, boxes, ctrl, latched, gates, completed, chapter, ended }
 //   endpoint(id) -> { room, pos, q }
-//   step({ forward, dyaw, dpitch, interact }) -> advance a little with those inputs
+//   step({ forward, brief, dyaw, dpitch, interact }) -> advance a little with those inputs
+//     (brief: only tap "forward" instead of holding it)
 
 const wrap = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -20,7 +21,7 @@ const rotQ = (v, q) => {
 const toWorld = (e, l) => { const r = rotQ(l, e.q); return { x: r.x + e.pos.x, y: r.y + e.pos.y, z: r.z + e.pos.z }; };
 
 export class Bot {
-  constructor(driver, log = () => {}) { this.d = driver; this.log = log; this.maxTurn = 0.14; }
+  constructor(driver, log = () => {}) { this.d = driver; this.log = log; this.maxTurn = 0.14; this.adv = 0.05; }
 
   async state() { return this.d.state(); }
 
@@ -37,15 +38,27 @@ export class Bot {
 
   async goTo(x, z, { tol = 0.22, timeout = 1500, pitch = -0.12, stopAtRoomChange = false } = {}) {
     const start = (await this.d.state()).room;
+    let prev = null, held = false;
     for (let i = 0; i < timeout; i++) {
       const s = await this.d.state();
       if (stopAtRoomChange && s.room !== start) return true;
       const dx = x - s.pos.x, dz = z - s.pos.z, dist = Math.hypot(dx, dz);
       if (dist < tol) { await this.d.step({ forward: false, dyaw: 0, dpitch: 0, interact: false }); return true; }
+      // How far one step of holding "forward" carries us. A step is one tick in the headless
+      // simulation but can span many ticks in a slow browser, so the bot measures it.
+      if (held && prev && prev.room === s.room) {
+        const m = Math.hypot(s.pos.x - prev.x, s.pos.z - prev.z);
+        if (m < 2) this.adv = Math.max(m, this.adv * 0.7);
+      }
+      prev = { room: s.room, x: s.pos.x, z: s.pos.z };
       const err = wrap(Math.atan2(-dx, -dz) - s.yaw);
-      // Walk only when roughly facing the target; ease off just before arriving so we do not overshoot.
-      const forward = Math.abs(err) < 0.3 && (dist > 0.5 || s.speed < 0.9);
-      await this.d.step({ forward, dyaw: clamp(err, -this.maxTurn, this.maxTurn), dpitch: clamp(pitch - s.pitch, -0.08, 0.08), interact: false });
+      // Walk only when facing the target (more strictly when steps are coarse); close to it,
+      // switch to short taps so we do not overshoot.
+      const facing = Math.abs(err) < clamp((0.6 * tol) / this.adv, 0.06, 0.3);
+      const far = dist > Math.max(0.5, 1.5 * this.adv + 0.25);
+      const forward = facing && (far || s.speed < 0.9);
+      held = forward && far;
+      await this.d.step({ forward, brief: forward && !far, dyaw: clamp(err, -this.maxTurn, this.maxTurn), dpitch: clamp(pitch - s.pitch, -0.08, 0.08), interact: false });
     }
     const s = await this.d.state();
     throw new Error(`goTo(${x},${z}) timed out in ${s.room} at ${s.pos.x.toFixed(2)},${s.pos.z.toFixed(2)}`);

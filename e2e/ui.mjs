@@ -275,6 +275,71 @@ await test('the production build runs from a sub-path with relative asset URLs',
   await browser.close(); server.close();
 });
 
+await test('sound: audio starts with the Start button, events make sounds, mute works', async () => {
+  const { browser, page, errors } = await launch({ width: 800, height: 450, profile: 'ui-audio' });
+  // Observe the Web Audio objects the game creates (the game itself is untouched).
+  await page.addInitScript(() => {
+    const AC = window.AudioContext;
+    window.__audio = { ctx: [], sources: 0, oscillators: 0, gains: [] };
+    window.AudioContext = class extends AC {
+      constructor(...a) { super(...a); window.__audio.ctx.push(this); }
+      createBufferSource() { window.__audio.sources++; return super.createBufferSource(); }
+      createOscillator() { window.__audio.oscillators++; return super.createOscillator(); }
+      createGain() { const g = super.createGain(); window.__audio.gains.push(g); return g; }
+    };
+  });
+  await page.reload(); await ready(page);
+  const au = () => page.evaluate(() => ({ n: window.__audio.ctx.length, state: window.__audio.ctx[0]?.state, sources: window.__audio.sources, osc: window.__audio.oscillators, master: window.__audio.gains[0]?.gain.value, time: window.__audio.ctx[0]?.currentTime }));
+  check((await au()).n === 0, 'no audio context before the player presses Start');
+  await page.click('#m-start');
+  await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+  await page.waitForTimeout(400);
+  let a = await au();
+  check(a.n === 1 && a.state === 'running', `one audio context, running after Start (${a.state})`);
+  check(a.sources >= 1, 'room tone is playing');
+  check(a.master > 0.3, `master gain follows the default volume (${a.master?.toFixed(2)})`);
+  const before = a.sources, t0 = a.time;
+  await page.keyboard.down('KeyW'); await page.waitForTimeout(1500); await page.keyboard.up('KeyW');
+  a = await au();
+  check(a.sources >= before + 2, `footsteps trigger sounds while walking (${a.sources - before} bursts)`);
+  check(a.time > t0 + 1, 'audio clock is advancing');
+  await page.keyboard.press('Escape'); await page.waitForSelector('#p-set');
+  await page.click('#p-set'); await page.waitForSelector('#s-mute');
+  await page.click('#s-mute'); await page.waitForTimeout(400);
+  check((await au()).master < 0.01, 'mute silences the master gain');
+  await page.click('#s-mute'); await page.waitForTimeout(400);
+  check((await au()).master > 0.3, 'unmute restores it');
+  check(errors.length === 0, 'no page errors: ' + errors.join('; '));
+  await browser.close();
+});
+
+await test('resetting a chapter over and over does not accumulate GPU resources', async () => {
+  const { browser, page, errors } = await launch({ width: 800, height: 450, profile: 'ui-leak' });
+  await page.click('#m-start');
+  await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+  const mem = () => page.evaluate(() => { const s = window.__ih.stats(); return { ...s.memory, programs: s.programs }; });
+  const once = async () => {
+    await page.keyboard.press('Escape'); await page.waitForSelector('#p-reset');
+    await page.click('#p-reset'); await page.click('#k-yes');
+    await page.waitForFunction(() => window.__ih.state().screen === 'playing');
+    await page.keyboard.down('KeyW'); await page.waitForTimeout(500); await page.keyboard.up('KeyW');
+  };
+  await once();
+  const a = await mem();
+  for (let i = 0; i < 6; i++) await once();
+  const b = await mem();
+  check(b.geometries === a.geometries && b.textures === a.textures && b.programs === a.programs, `counts unchanged after 6 more resets: ${JSON.stringify(a)} -> ${JSON.stringify(b)}`);
+  // Quality changes resize the drawing buffer; they must not rebuild the scene either.
+  await page.keyboard.press('Escape'); await page.waitForSelector('#p-set'); await page.click('#p-set');
+  const cycle = async () => { for (const q of ['balanced', 'low', 'auto', 'low']) { await page.click(`[data-q="${q}"]`); await page.waitForTimeout(300); } return mem(); };
+  const c1 = await cycle(), c2 = await cycle(), c3 = await cycle();
+  check(c1.geometries === a.geometries, `quality switching keeps the scene geometry (${c1.geometries})`);
+  // The first switch away from Low creates the shadow/environment textures once; after that nothing may grow.
+  check(c2.textures === c1.textures && c3.textures === c1.textures && c3.programs === c2.programs, `repeated quality cycles are stable: ${JSON.stringify(c1)} -> ${JSON.stringify(c3)}`);
+  check(errors.length === 0, 'no page errors: ' + errors.join('; '));
+  await browser.close();
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length}/${results.length} checks passed`);
 if (failed.length) { console.log(failed.map((f) => ` - ${f.test}: ${f.what}`).join('\n')); process.exit(1); }

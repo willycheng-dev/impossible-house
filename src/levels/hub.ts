@@ -7,7 +7,7 @@ const done = (b: RoomBuilder, o: Parameters<RoomBuilder['finish']>[0]): Built =>
 
 const SKY = 0xbfd9ee;
 export const indoor = (o: Partial<RoomLight> = {}): RoomLight => ({
-  sun: v3(0.28, 0.9, 0.34), sunColor: 0xfff1d6, sunIntensity: 3.8, fillIntensity: 0.5, ambient: 0.5, env: 0.3, bg: SKY, ...o,
+  sun: v3(0.28, 0.9, 0.34), sunColor: 0xfff1d6, sunIntensity: 3.4, fillIntensity: 0.85, ambient: 0.95, env: 0.42, bg: SKY, ...o,
 });
 
 // --------------------------------------------------------------- courtyard
@@ -153,7 +153,7 @@ export function buildHall(): Built {
     chapter: 1, name: L('Great Hall', '主廳'),
     bounds: { min: v3(x0, -0.5, z0), max: v3(x1, h, z1) },
     spawn: { pos: v3(0, 0, 8), yaw: 0 },
-    light: { sun: v3(-0.78, 0.5, 0.2), sunColor: 0xffe9c4, sunIntensity: 4.8, fillIntensity: 0.5, ambient: 0.5, env: 0.32, bg: 0xcfe4f1 },
+    light: { sun: v3(-0.78, 0.5, 0.2), sunColor: 0xffe9c4, sunIntensity: 4.2, fillIntensity: 0.8, ambient: 0.9, env: 0.42, bg: 0xcfe4f1 },
   });
 }
 

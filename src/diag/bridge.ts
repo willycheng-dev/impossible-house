@@ -33,7 +33,7 @@ export function installBridge(host: BridgeHost): void {
       const r = host.view.renderer, q = host.view.quality;
       return {
         portal: { ...host.view.portals.stats }, quality: { ...q }, buffer: [r.domElement.width, r.domElement.height],
-        memory: { ...r.info.memory }, programs: r.info.programs?.length ?? 0, triangles: host.view.triangles,
+        memory: { ...r.info.memory }, programs: r.info.programs?.length ?? 0, shadowMaps: host.view.shadowMapCount, triangles: host.view.triangles,
         frameTimes: [...host.frameTimes], dpr: window.devicePixelRatio,
         gl: (() => { const gl = r.getContext(); const ext = gl.getExtension('WEBGL_debug_renderer_info'); return ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : 'unknown'; })(),
       };

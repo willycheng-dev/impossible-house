@@ -3,6 +3,8 @@
 //   --input=mouse  keyboard (W, E) + mouse drag        (default)
 //   --input=touch  multi-touch: walk stick, look drag, Use button
 // Other options: --quality=low|balanced|auto  --size=800x450  --shots=dir  --lang=en|zh  --chapters=N (stop after N)
+//   --shotSize=1280x720  resize the window to this size for each evidence screenshot (and time a few frames there),
+//                        then resize back; lets a software-rendered run stay playable while the shots are full size
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { Bot } from './bot.mjs';
 import { BrowserDriver, launch } from './browserDriver.mjs';
@@ -15,6 +17,7 @@ const [width, height] = arg('size', touch ? '844x390' : '800x450').split('x').ma
 const quality = arg('quality', 'low'), lang = arg('lang', 'en'), upTo = Number(arg('chapters', '6'));
 const shots = arg('shots', `e2e/out/playthrough-${input}`);
 const video = arg('video', '');
+const shotSize = arg('shotSize', '') ? (([w, h]) => ({ width: w, height: h }))(arg('shotSize', '').split('x').map(Number)) : null;
 mkdirSync(shots, { recursive: true });
 
 const t0 = Date.now();
@@ -36,10 +39,44 @@ try {
   const d = touch ? new TouchDriver(page, await context.newCDPSession(page), { width, height }) : new BrowserDriver(page, { width, height });
   await d.grab();
   globalThis.__driver = d;
+  // Performance sampling while really playing: every 20th step read the renderer's whole-frame counters.
+  const mem0 = (await page.evaluate(() => window.__ih.stats())).memory;
+  const samples = [], scenes = [];
+  const rawStep = d.step.bind(d);
+  d.step = async (inp) => {
+    await rawStep(inp);
+    if (d.steps % 20 === 0) {
+      const x = await page.evaluate(() => { const s = window.__ih.stats(), g = window.__ih.state(); return { room: g.room, x: g.pos.x, z: g.pos.z, ...s.portal, scale: s.quality.scale }; });
+      samples.push(x);
+    }
+  };
   const bot = new Bot(d, log);
   let n = 0;
+  const playFrames = [];   // frame times at the play size only (frames drawn at the screenshot size are kept apart)
+  const drain = async () => playFrames.push(...(await page.evaluate(() => { const f = window.__ih.stats().frameTimes; window.__ih.resetFrameTimes(); return f; })));
   bot.onMark = async (name) => {
-    await bot.idle(3); await page.screenshot({ path: `${shots}/${String(++n).padStart(2, '0')}-${name}.png` }); log('  shot ' + name);
+    await bot.idle(3);
+    const file = `${shots}/${String(++n).padStart(2, '0')}-${name}.png`;
+    let big = null;
+    if (shotSize) {
+      await drain();
+      await page.setViewportSize(shotSize);
+      // Let the game take up the new size, then time whole frames (rAF to rAF) at it.
+      big = await page.evaluate(() => new Promise((res) => {
+        const ts = []; let last = 0, k = 0;
+        const f = (t) => { if (++k > 3 && last) ts.push(t - last); last = t; if (ts.length >= 12) { const s = window.__ih.stats(); ts.sort((a, b) => a - b); res({ frameMsMedian: ts[6], frameMsMax: ts[11], buffer: s.buffer, ...s.portal }); } else requestAnimationFrame(f); };
+        requestAnimationFrame(f);
+      }));
+      await page.screenshot({ path: file });
+      await page.setViewportSize({ width, height });
+      await bot.idle(3);
+      await page.evaluate(() => window.__ih.resetFrameTimes());
+      scenes.push({ scene: name, at: `${shotSize.width}x${shotSize.height}`, ...big });
+    } else {
+      await page.screenshot({ path: file });
+      scenes.push({ scene: name, at: `${width}x${height}`, ...(await page.evaluate(() => { const s = window.__ih.stats(), f = s.frameTimes.slice(-30).sort((a, b) => a - b); return { ...s.portal, frameMsMedian: f[f.length >> 1] }; })) });
+    }
+    log('  shot ' + name);
     if (name === 'ch6-home-door') {
       // Keep the game's own checkpoint from this moment so the layout run can reach the end screen quickly.
       await bot.idle(40);
@@ -54,6 +91,7 @@ try {
   if (!s.completed.slice(1, upTo + 1).every(Boolean)) await fail('chapters not complete: ' + JSON.stringify(s.completed));
   await d.release();
   const stats = await page.evaluate(() => window.__ih.stats());
+  playFrames.push(...stats.frameTimes);
 
   if (upTo === 6) {
     if (s.room !== 'court') await fail('ending did not happen in the courtyard: ' + s.room);
@@ -92,19 +130,26 @@ try {
     const fresh = await st();
     if (fresh.completed.some(Boolean) || fresh.room !== 'court' || fresh.latched.socket5 || fresh.pairs['hall.home']) await fail('start over did not wipe progress');
     log('start over: clean slate');
+    // A whole game, a reload-free chapter replay and a restart later, the renderer holds exactly what it held at the start.
+    const mem1 = (await page.evaluate(() => window.__ih.stats())).memory;
+    if (mem1.geometries > stats.memory.geometries || mem1.textures > stats.memory.textures) await fail(`GPU resources grew after restart: ${JSON.stringify(stats.memory)} -> ${JSON.stringify(mem1)}`);
+    log(`resources after restart: ${JSON.stringify(mem1)} (end of game: ${JSON.stringify(stats.memory)}, first frame: ${JSON.stringify(mem0)})`);
   }
   if (errors.length) await fail('page errors:\n' + errors.join('\n'));
 
-  const ft = stats.frameTimes.slice().sort((a, b) => a - b);
+  const ft = playFrames.slice().sort((a, b) => a - b);
   const summary = {
-    result: 'PASS', date: new Date().toISOString(), input, lang, viewport: `${width}x${height}`, quality, chapters: upTo, botSteps: d.steps, gameTicks: s.tick,
+    result: 'PASS', date: new Date().toISOString(), input, lang, viewport: `${width}x${height}`, ...(shotSize ? { screenshotSize: `${shotSize.width}x${shotSize.height}` } : {}), quality, chapters: upTo, botSteps: d.steps, gameTicks: s.tick,
     ...(touch ? { stepsWithTwoFingersDown: d.multiTouchSteps } : {}),
     wallSeconds: Math.round((Date.now() - t0) / 1000), renderer: stats.gl,
     frameMs: { median: ft[ft.length >> 1], p95: ft[Math.floor(ft.length * 0.95)] }, memory: stats.memory, programs: stats.programs,
-    build: await page.evaluate(() => window.__ih.build ?? null), timeline,
+    build: await page.evaluate(() => window.__ih.build ?? null),
+    devicePixelRatio: stats.dpr, drawingBuffer: stats.buffer, qualityState: stats.quality, frames: ft.length,
+    worstFrame: (() => { const by = (k) => samples.reduce((a, b) => (b[k] > (a?.[k] ?? -1) ? b : a), null); return { byPasses: by('passes'), byDrawCalls: by('calls'), byTriangles: by('triangles') }; })(),
+    scenes, timeline,
   };
   writeFileSync(`${shots}/result.json`, JSON.stringify(summary, null, 2));
-  console.log(JSON.stringify({ ...summary, timeline: undefined }, null, 2));
+  console.log(JSON.stringify({ ...summary, timeline: undefined, scenes: undefined }, null, 2));
   const vid = video ? page.video() : null;
   await context.close();
   if (vid) { const pth = await vid.path(); writeFileSync(`${shots}/video-path.txt`, pth); }

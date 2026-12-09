@@ -356,7 +356,8 @@ function boot(): void {
   probe.getExtension('WEBGL_lose_context')?.loseContext();
   try {
     const app = new App();
-    if (DEV_TOOLS) (window as unknown as { __app: App }).__app = app;
+    // The writable handle exists on the development server only; a production build never exposes it.
+    if (import.meta.env.DEV) (window as unknown as { __app: App }).__app = app;
     bootEl.remove();
   } catch (e) { fail('loadFail', e); }
 }

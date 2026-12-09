@@ -60,7 +60,7 @@ export class TouchDriver {
     await this.up(finger);
   }
 
-  async step({ forward, dyaw, dpitch, interact }) {
+  async step({ forward, brief = false, dyaw, dpitch, interact }) {
     const s = await this.state();
     if (forward && !this.stick) {
       this.stick = { ...this.stickHome, id: this.nextId++ };
@@ -96,6 +96,7 @@ export class TouchDriver {
       };
       requestAnimationFrame(poll);
     }), s.tick);
+    if (brief && this.stick) { const f = this.stick; this.stick = null; await this.up(f); }   // a short push of the stick
     this.note(`  -> tick ${this.cache.tick} speed ${this.cache.speed.toFixed(2)} room ${this.cache.room} fwd=${forward}`);
     this.steps++;
   }

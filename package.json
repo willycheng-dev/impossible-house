@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "The Impossible House — a small house, an impossible interior. A single-player 3D spatial puzzle for desktop and mobile browsers.",
+  "description": "The Impossible House \u2014 a small house, an impossible interior. A single-player 3D spatial puzzle for desktop and mobile browsers.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -11,8 +11,11 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "node e2e/playthrough.mjs",
+    "e2e:recovery": "node e2e/recovery.mjs",
     "e2e:layout": "node e2e/layout.mjs",
-    "e2e:perf": "node e2e/perf.mjs"
+    "e2e:touch": "node e2e/playthrough.mjs --input=touch",
+    "e2e:ui": "node e2e/ui.mjs",
+    "e2e:evidence": "node e2e/playthrough.mjs --quality=balanced --size=640x360 --shotSize=1280x720 --shots=docs/evidence/desktop"
   },
   "dependencies": {
     "three": "0.187.0"

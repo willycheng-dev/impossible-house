@@ -4,7 +4,7 @@ import type { World } from '../core/world';
 import { MaterialLib } from './materials';
 import { PortalRenderer } from './portalRenderer';
 import { Props } from './props';
-import { buildRoomMeshes } from './roomMesh';
+import { buildRoomMeshes, LAYER_OPAQUE } from './roomMesh';
 
 export type Quality = 'auto' | 'balanced' | 'low';
 export interface QualityState { mode: Quality; pixelRatio: number; shadows: boolean; depth: number; passes: number; scale: number }
@@ -114,10 +114,12 @@ export class GameView {
     const r = this.renderer, dummy = new THREE.PerspectiveCamera();
     const prevTarget = r.getRenderTarget();
     this.props.setDynamicVisible(false);
+    let ok = true;
     for (const room of this.world.def.rooms) {
       for (const [id, g] of this.groups) g.visible = id === room.id;
       const radius = this.placeSun(room);
-      const size = radius > 9 ? 2048 : 1024;
+      // About 1.5-2 cm per texel in every room; phones get half that in the two big spaces.
+      const size = radius > 9 ? (this.coarse ? 1024 : 2048) : 512;
       const cam = this.sun.shadow.camera;
       cam.left = -radius; cam.right = radius; cam.top = radius; cam.bottom = -radius; cam.near = 1; cam.far = radius * 2 + 40;
       cam.updateProjectionMatrix();
@@ -125,16 +127,28 @@ export class GameView {
       this.sun.shadow.map = null;
       this.sun.shadow.needsUpdate = true;
       r.shadowMap.needsUpdate = true;
+      // The shadow pass runs as part of an ordinary render and only for objects the camera's layers
+      // include, so render the room's opaque layer; a one-pixel scissor keeps the colour pass free.
       r.setScissorTest(true); r.setScissor(0, 0, 1, 1);
-      dummy.layers.set(31);
+      dummy.layers.set(LAYER_OPAQUE);
       r.render(this.scene, dummy);
       r.setScissorTest(false);
+      if (!this.sun.shadow.map) { ok = false; break; }
       this.shadows.set(room.id, { map: this.sun.shadow.map, matrix: this.sun.shadow.matrix.clone(), size });
     }
     r.setRenderTarget(prevTarget);
     this.props.setDynamicVisible(true);
     this.currentLit = '';
+    if (!ok) {
+      // Could not produce shadow maps on this device: carry on without them rather than show wrong ones.
+      for (const s of this.shadows.values()) s.map?.dispose();
+      this.shadows.clear();
+      this.sun.shadow.map = null; this.sun.castShadow = false; r.shadowMap.needsUpdate = false;
+    }
   }
+
+  /** Number of baked per-room shadow maps (diagnostics). */
+  get shadowMapCount(): number { let n = 0; for (const s of this.shadows.values()) if (s.map) n++; return n; }
 
   /** Switch the shared lights (and the baked shadow map) to a room's lighting. Uniform-only; no recompiles. */
   private light(roomId: string): void {
@@ -142,7 +156,8 @@ export class GameView {
     this.currentLit = roomId;
     const room = this.world.rooms.get(roomId)!, L = room.light;
     this.placeSun(room);
-    this.sun.color.setHex(L.sunColor); this.sun.intensity = L.sunIntensity;
+    // Without shadow maps every indoor surface would count as sunlit, so the sun is toned down there.
+    this.sun.color.setHex(L.sunColor); this.sun.intensity = L.sunIntensity * (!this.sun.castShadow && !room.outdoor ? 0.62 : 1);
     this.fill.intensity = L.fillIntensity;
     this.fill.target.position.copy(this.sun.target.position);
     this.fill.position.copy(this.sun.target.position).add(new THREE.Vector3(-L.sun.z, 0.45, L.sun.x).normalize().multiplyScalar(10));

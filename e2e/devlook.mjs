@@ -1,6 +1,7 @@
 // Developer aid ONLY (not a test, not evidence): place the camera anywhere to review art and
-// portal rendering quickly. Uses the dev handle, which formal runs never touch.
-//   node e2e/devlook.mjs out-dir quality "room,x,z,yawDeg,pitchDeg[,name]" ...
+// portal rendering quickly. Uses the dev handle, which exists on the development server only
+// (`npm run dev`), never in a production build, and which the verification runs never touch.
+//   IH_URL=http://localhost:5173/ node e2e/devlook.mjs out-dir quality "room,x,z,yawDeg,pitchDeg[,name]" ...
 import { mkdirSync } from 'node:fs';
 import { launch } from './browserDriver.mjs';
 const [dir, quality, ...views] = process.argv.slice(2);
