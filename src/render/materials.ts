@@ -34,8 +34,8 @@ function plasterTex(base: string, seed: number): THREE.CanvasTexture {
   return canvasTex(256, (ctx, s) => {
     const r = rng(seed);
     ctx.fillStyle = base; ctx.fillRect(0, 0, s, s);
-    speckle(ctx, s, r, 900, ['#ffffff', '#000000'], 4, 22, 0.018);
-    speckle(ctx, s, r, 2600, ['#ffffff', '#6b5d4a'], 0.5, 1.6, 0.05);
+    speckle(ctx, s, r, 160, ['#ffffff', '#8a7a62'], 6, 26, 0.012);
+    speckle(ctx, s, r, 2600, ['#ffffff', '#6b5d4a'], 0.5, 1.6, 0.045);
   });
 }
 
@@ -52,7 +52,7 @@ function stoneTex(base: string, seed: number): THREE.CanvasTexture {
   return canvasTex(512, (ctx, s) => {
     const r = rng(seed);
     ctx.fillStyle = base; ctx.fillRect(0, 0, s, s);
-    speckle(ctx, s, r, 500, ['#ffffff', '#3e3a33'], 6, 40, 0.02);
+    speckle(ctx, s, r, 220, ['#ffffff', '#6e6557'], 6, 40, 0.014);
     speckle(ctx, s, r, 2200, ['#ffffff', '#4a443a'], 0.6, 1.8, 0.07);
     // Large-format slab joints: 2 x 2 per tile.
     ctx.strokeStyle = 'rgba(70,62,50,0.42)'; ctx.lineWidth = 2;

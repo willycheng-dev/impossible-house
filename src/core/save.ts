@@ -67,10 +67,16 @@ export function parseSave(json: string | null, w: World): LoadResult {
   const bad = (): LoadResult => ({ ok: false, reason: 'corrupt', salvaged });
   const p = d.player;
   if (!p || !w.rooms.has(p.room) || !vec(p.pos) || !num(p.yaw) || !num(p.pitch)) return bad();
+  const inside = (room: string, v: V3, pad: number): boolean => {
+    const b = w.rooms.get(room)!.bounds;
+    return v.x >= b.min.x - pad && v.x <= b.max.x + pad && v.y >= b.min.y - pad && v.y <= b.max.y + pad && v.z >= b.min.z - pad && v.z <= b.max.z + pad;
+  };
+  if (!inside(p.room, p.pos, 0.01)) return bad();
   if (!d.boxes || !d.controllers || !d.sockets || !d.progress || !salvaged) return bad();
   for (const id of w.carryDefs.keys()) {
     const b = d.boxes[id];
     if (!b || !w.rooms.has(b.room) || !vec(b.pos) || !['free', 'held', 'latched', 'recovering'].includes(b.phase)) return bad();
+    if (!inside(b.room, b.pos, 0.01)) return bad();
   }
   for (const [id, c] of w.controllers) {
     const m = d.controllers[id];
@@ -79,8 +85,9 @@ export function parseSave(json: string | null, w: World): LoadResult {
   for (const id of w.socketDefs.keys()) if (typeof d.sockets[id] !== 'boolean') return bad();
   // Cross-checks: a latched socket must hold its box and vice versa.
   for (const s of w.socketDefs.values()) {
-    const latched = d.sockets[s.id], boxLatched = d.boxes[s.accepts]!.phase === 'latched';
+    const box = d.boxes[s.accepts]!, latched = d.sockets[s.id], boxLatched = box.phase === 'latched';
     if (latched !== boxLatched) return bad();
+    if (latched && (box.room !== s.room || Math.hypot(box.pos.x - s.pos.x, box.pos.z - s.pos.z) > 0.05)) return bad();
   }
   return { ok: true, data: d as SaveData };
 }
@@ -106,7 +113,13 @@ export function restore(w: World, d: SaveData): void {
     b.room = s.room; b.pos = vcopy(s.pos); b.prevPos = vcopy(s.pos); b.q = s.q ?? 0; b.vy = 0; b.resting = false;
     b.phase = s.phase === 'latched' ? 'latched' : 'free';   // never restore into a held/recovering state
   }
-  w.progress = { ...freshProgress(), ...d.progress, tutorial: { ...freshProgress().tutorial, ...d.progress.tutorial } };
+  const f = freshProgress(), g = d.progress;
+  w.progress = {
+    completed: f.completed.map((_, i) => g.completed[i] === true),
+    homeOperated: g.homeOperated === true, cameHome: g.cameHome === true, enteredHall: g.enteredHall === true, endingSeen: g.endingSeen === true,
+    hintTier: Object.fromEntries(Object.entries(g.hintTier ?? {}).filter(([, v]) => v === 1 || v === 2 || v === 3)),
+    tutorial: { moved: !!g.tutorial?.moved, looked: !!g.tutorial?.looked, crossed: !!g.tutorial?.crossed, carried: !!g.tutorial?.carried },
+  };
   w.player = w.freshPlayer({ room: d.player.room, pos: d.player.pos, yaw: d.player.yaw });
   w.player.pitch = d.player.pitch;
   w.dirty = false;

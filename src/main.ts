@@ -2,11 +2,12 @@ import './ui/styles.css';
 import { GameAudio } from './audio/audio';
 import { recoverBox } from './core/carry';
 import { activeChapter, hintStage } from './core/chapters';
+import { FixedClock } from './core/clock';
 import { HALF_PI } from './core/math';
 import { nextMode } from './core/routing';
 import { type SaveData, parseSave, restore, restoreSalvaged } from './core/save';
 import { Sim } from './core/sim';
-import { type GameEvent, type Lang, TICK } from './core/types';
+import type { GameEvent, Lang } from './core/types';
 import { World } from './core/world';
 import { installBridge } from './diag/bridge';
 import { Diagnostics } from './diag/diag';
@@ -39,7 +40,7 @@ class App {
   settings: Settings = defaultSettings();
   screen: Screen = 'menu';
   frameTimes: number[] = [];
-  private acc = 0;
+  private readonly clock = new FixedClock();
   private last = 0;
   private storageOk = true;
   private warnedStorage = false;
@@ -82,7 +83,7 @@ class App {
     window.addEventListener('orientationchange', () => setTimeout(() => this.view.resize(), 250));
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { if (this.screen === 'playing') this.pause(); this.audio.suspend(); }
-      else { this.last = performance.now(); this.acc = 0; if (this.screen === 'playing') this.audio.resume(); }
+      else { this.last = performance.now(); this.clock.reset(); if (this.screen === 'playing') this.audio.resume(); }
     });
     window.addEventListener('pagehide', () => { if (this.sim.checkpoint) this.persist(this.sim.checkpoint); });
     this.canvas.addEventListener('webglcontextlost', (e) => {
@@ -189,7 +190,7 @@ class App {
     this.input.clear(); this.input.enabled = true;
     this.input.requestLock();
     this.audio.resume();
-    this.acc = 0; this.last = performance.now();
+    this.clock.reset(); this.last = performance.now();
     this.refreshHud(true);
   }
 
@@ -307,19 +308,16 @@ class App {
     this.last = now;
     const dt = Math.min(0.1, Math.max(0, dtMs / 1000));      // never simulate a long pause in one go
     if (this.screen === 'playing') {
-      this.acc += dt;
-      let steps = 0;
-      while (this.acc >= TICK && steps < 5) {
+      const steps = this.clock.advance(dt);
+      for (let i = 0; i < steps; i++) {
         const events = this.sim.step(this.input.consume());
         for (const e of events) this.onEvent(e);
-        this.acc -= TICK; steps++;
       }
-      if (steps === 5) this.acc = 0;                           // drop the backlog instead of spiralling
       if (steps > 0) this.refreshHud();
       if (this.carryTip > 0) this.carryTip -= dt;
       if (this.endTimer > 0) { this.endTimer -= dt; if (this.endTimer <= 0) this.showEnd(); }
       const look = this.input.pendingLook();
-      this.view.render(this.acc / TICK, look.x, look.y, now / 1000);
+      this.view.render(this.clock.alpha, look.x, look.y, now / 1000);
     } else if (this.screen === 'menu') {
       // Title backdrop: the real courtyard, the real house, the real hall through its door.
       this.menuT += this.settings.reduceMotion ? 0 : dt;

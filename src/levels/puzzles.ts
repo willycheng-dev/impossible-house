@@ -101,7 +101,7 @@ export function buildSt4(): Built {
   return done(b, {
     chapter: 4, name: L('Storeroom', '儲物室'),
     bounds: { min: v3(-2.5, -0.5, -5), max: v3(2.5, 3.0, 0) },
-    spawn: { pos: v3(0, 0, -1.2), yaw: 0 }, light: indoor({ ambient: 0.66 }),
+    spawn: { pos: v3(0, 0, -1.2), yaw: 0 }, light: indoor({ ambient: 0.56 }),
   });
 }
 
@@ -163,7 +163,7 @@ export function buildP5(): Built {
   return done(b, {
     chapter: 5, name: L('Relay Room', '中繼室'),
     bounds: { min: v3(-3.5, -0.5, -3.5), max: v3(3.5, 3.4, 3.5) },
-    spawn: { pos: v3(0, 0, 2.3), yaw: 0 }, light: indoor({ ambient: 0.66 }),
+    spawn: { pos: v3(0, 0, 2.3), yaw: 0 }, light: indoor({ ambient: 0.56 }),
   });
 }
 

@@ -7,7 +7,7 @@ const done = (b: RoomBuilder, o: Parameters<RoomBuilder['finish']>[0]): Built =>
 
 const SKY = 0xbfd9ee;
 export const indoor = (o: Partial<RoomLight> = {}): RoomLight => ({
-  sun: v3(0.28, 0.9, 0.34), sunColor: 0xfff1d6, sunIntensity: 3.4, fillIntensity: 0.55, ambient: 0.62, env: 0.55, bg: SKY, ...o,
+  sun: v3(0.28, 0.9, 0.34), sunColor: 0xfff1d6, sunIntensity: 3.8, fillIntensity: 0.5, ambient: 0.5, env: 0.3, bg: SKY, ...o,
 });
 
 // --------------------------------------------------------------- courtyard
@@ -66,7 +66,7 @@ export function buildCourt(): Built {
     chapter: 1, name: L('Courtyard', '庭院'), outdoor: true,
     bounds: { min: v3(-9, -0.5, -9), max: v3(9, 14, 9) },
     spawn: { pos: v3(0, 0.012, 6.2), yaw: 0 },
-    light: { sun: v3(-0.5, 0.72, 0.62), sunColor: 0xfff0d2, sunIntensity: 3.6, fillIntensity: 0.5, ambient: 0.9, env: 0.8, bg: 0xc9e2f2 },
+    light: { sun: v3(-0.5, 0.72, 0.62), sunColor: 0xfff0d2, sunIntensity: 3.9, fillIntensity: 0.45, ambient: 0.6, env: 0.42, bg: 0xc9e2f2 },
   });
 }
 
@@ -153,7 +153,7 @@ export function buildHall(): Built {
     chapter: 1, name: L('Great Hall', '主廳'),
     bounds: { min: v3(x0, -0.5, z0), max: v3(x1, h, z1) },
     spawn: { pos: v3(0, 0, 8), yaw: 0 },
-    light: { sun: v3(-0.78, 0.5, 0.2), sunColor: 0xffe9c4, sunIntensity: 4.2, fillIntensity: 0.6, ambient: 0.8, env: 0.7, bg: 0xcfe4f1 },
+    light: { sun: v3(-0.78, 0.5, 0.2), sunColor: 0xffe9c4, sunIntensity: 4.8, fillIntensity: 0.5, ambient: 0.5, env: 0.32, bg: 0xcfe4f1 },
   });
 }
 
@@ -184,7 +184,7 @@ export function buildCorA(): Built {
     chapter: 2, name: L('Leaf Passage', '葉廊'),
     bounds: { min: v3(-1, -0.5, -7), max: v3(6, h, 0) },
     spawn: { pos: v3(0, 0, -1.6), yaw: 0 },
-    light: indoor({ sun: v3(0.2, 0.92, 0.3), ambient: 0.7 }),
+    light: indoor({ sun: v3(0.2, 0.92, 0.3) }),
   });
 }
 
@@ -215,6 +215,6 @@ export function buildCorB(): Built {
     chapter: 2, name: L('Ripple Passage', '波紋廊'),
     bounds: { min: v3(0, -0.5, -1), max: v3(5, h, 7) },
     spawn: { pos: v3(1.2, 0, 0), yaw: -Math.PI / 2 },
-    light: indoor({ sun: v3(-0.25, 0.92, 0.25), ambient: 0.7 }),
+    light: indoor({ sun: v3(-0.25, 0.92, 0.25) }),
   });
 }

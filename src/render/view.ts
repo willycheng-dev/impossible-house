@@ -25,7 +25,7 @@ export class GameView {
 
   private readonly sun = new THREE.DirectionalLight(0xffffff, 3);
   private readonly fill = new THREE.DirectionalLight(0xdfe8f5, 0.5);
-  private readonly hemi = new THREE.HemisphereLight(0xfdf6ea, 0xb9a98f, 0.6);
+  private readonly hemi = new THREE.HemisphereLight(0xfdf6ea, new THREE.Color(1.5, 1.36, 1.12), 0.6);
   private readonly shadows = new Map<string, RoomShadow>();
   private currentLit = '';
   private readonly envTex: THREE.Texture;
@@ -148,7 +148,7 @@ export class GameView {
     this.fill.position.copy(this.sun.target.position).add(new THREE.Vector3(-L.sun.z, 0.45, L.sun.x).normalize().multiplyScalar(10));
     this.fill.target.updateMatrixWorld(true); this.fill.updateMatrixWorld(true);
     // Low quality drops image-based light; a little extra sky light keeps rooms equally readable.
-    this.hemi.intensity = this.scene.environment ? L.ambient : L.ambient + L.env * 1.6;
+    this.hemi.intensity = this.scene.environment ? L.ambient : L.ambient + L.env * 2.6;
     this.scene.environmentIntensity = L.env;
     const sh = this.shadows.get(roomId);
     if (sh && sh.map) {

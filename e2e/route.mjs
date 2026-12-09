@@ -85,6 +85,11 @@ export async function chapter5(bot) {
   await bot.through('h5.a');
   await bot.goTo(-2.4, -0.7);
   await bot.pickUp('box5');
+  await chapter5FromHolding(bot);
+}
+
+/** The rest of chapter 5 from the moment the player holds the box on the box side of the display room. */
+export async function chapter5FromHolding(bot) {
   await bot.through('s5.a');
   // 2. Set it down, switch alpha to the relay room.
   await bot.goTo(2.9, -1.4);
@@ -112,6 +117,11 @@ export async function chapter5(bot) {
   await bot.goTo(3.2, -0.9);
   await bot.dock('socket5', 2.2, SOCKET_Y, -1.5);
   await bot.waitFor((s) => s.gates.gate5 >= 1, 'gate5 open', 240);
+  await chapter5AfterDock(bot);
+}
+
+/** From the pedestal side of the display room, with the box latched: back to P, switch, leave through G. */
+export async function chapter5AfterDock(bot) {
   // 7. Walk back to P and switch beta to the exit.
   await bot.through('s5.b');
   await bot.goTo(2.5, -1.6);
