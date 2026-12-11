@@ -10,6 +10,7 @@ export default defineConfig({
   base: './',
   define: { __BUILD__: JSON.stringify(build) },
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
-  server: { host: '127.0.0.1', port: 5173 },
+  // IH_STATIC=1 serves the sources without file watching or hot reload, so long capture runs are not interrupted by edits.
+  server: { host: '127.0.0.1', port: 5173, ...(process.env.IH_STATIC ? { hmr: false, watch: null } : {}) },
   test: { include: ['tests/**/*.test.ts'], environment: 'node' },
 } as never);

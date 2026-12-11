@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { DOOR_H, DOOR_W, WALL_T, v3 } from '../core/math';
-import type { EndpointDef, MatId, Prim, RoomDef } from '../core/types';
-import { localBox } from '../core/world';
+import { DOOR_H, DOOR_W, HALF_PI, WALL_T, toWorld, v3 } from '../core/math';
+import type { EndpointDef, MatId, ModelPrim, Prim, RoomDef, ScatterPrim } from '../core/types';
+import { Soup, bevelBox, lathe, prism, sweep, tube } from './geo';
 import type { MaterialLib } from './materials';
 import { SYMBOLS, type PathSink } from './symbols';
 
@@ -30,10 +30,15 @@ function boxGeo(min: { x: number; y: number; z: number }, max: { x: number; y: n
   return g;
 }
 
-const plain = (g: THREE.BufferGeometry): THREE.BufferGeometry => {
+/** Strip a three.js geometry down to position / normal and give it world-metre box-projected UVs. */
+const plain = (g: THREE.BufferGeometry, tile: number): THREE.BufferGeometry => {
   const n = g.index ? g.toNonIndexed() : g;
-  for (const k of Object.keys(n.attributes)) if (k !== 'position' && k !== 'normal' && k !== 'uv') n.deleteAttribute(k);
-  return n;
+  const s = new Soup();
+  s.pos = Array.from(n.getAttribute('position').array as Float32Array);
+  s.nor = Array.from(n.getAttribute('normal').array as Float32Array);
+  if (n !== g) n.dispose();
+  g.dispose();
+  return s.build(tile);
 };
 
 export function symbolShapes(id: keyof typeof SYMBOLS): THREE.Shape[] {
@@ -52,70 +57,124 @@ export function symbolShapes(id: keyof typeof SYMBOLS): THREE.Shape[] {
   return shapes;
 }
 
-function primGeo(p: Prim, tile: number): THREE.BufferGeometry {
+/** Decal and card geometry keeps explicit 0..1 UVs. */
+function quadUv(p: { x: number; y: number; z: number }[], uv: number[][]): THREE.BufferGeometry {
+  const pos: number[] = [], nor: number[] = [], uvs: number[] = [];
+  const n = new THREE.Vector3().subVectors(p[1] as THREE.Vector3Like, p[0] as THREE.Vector3Like).cross(new THREE.Vector3().subVectors(p[3] as THREE.Vector3Like, p[0] as THREE.Vector3Like)).normalize();
+  for (const i of [0, 1, 2, 0, 2, 3]) { pos.push(p[i]!.x, p[i]!.y, p[i]!.z); nor.push(n.x, n.y, n.z); uvs.push(uv[i]![0]!, uv[i]![1]!); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  return g;
+}
+
+function primGeo(p: Exclude<Prim, { kind: 'model' } | { kind: 'scatter' }>, tile: number): THREE.BufferGeometry {
   switch (p.kind) {
     case 'box': return boxGeo(p.min, p.max, tile);
-    case 'cyl': { const g = new THREE.CylinderGeometry(p.rTop ?? p.r, p.r, p.h, p.segs ?? 16); g.translate(p.pos.x, p.pos.y + p.h / 2, p.pos.z); return plain(g); }
-    case 'sphere': { const g = new THREE.SphereGeometry(p.r, 18, 12); if (p.scale) g.scale(p.scale.x, p.scale.y, p.scale.z); g.translate(p.pos.x, p.pos.y, p.pos.z); return plain(g); }
-    case 'cone': { const g = new THREE.ConeGeometry(p.r, p.h, 16); g.translate(p.pos.x, p.pos.y + p.h / 2, p.pos.z); return plain(g); }
+    case 'cyl': { const g = new THREE.CylinderGeometry(p.rTop ?? p.r, p.r, p.h, p.segs ?? 24); g.translate(p.pos.x, p.pos.y + p.h / 2, p.pos.z); return plain(g, tile); }
+    case 'sphere': { const g = new THREE.SphereGeometry(p.r, 24, 16); if (p.scale) g.scale(p.scale.x, p.scale.y, p.scale.z); g.translate(p.pos.x, p.pos.y, p.pos.z); return plain(g, tile); }
+    case 'cone': { const g = new THREE.ConeGeometry(p.r, p.h, 24); g.translate(p.pos.x, p.pos.y + p.h / 2, p.pos.z); return plain(g, tile); }
     case 'pyramid': {
       const g = new THREE.ConeGeometry(Math.SQRT1_2, 1, 4, 1);
       g.rotateY(Math.PI / 4); g.scale(p.w, p.h, p.d); g.translate(p.pos.x, p.pos.y + p.h / 2, p.pos.z);
-      const n = plain(g); n.computeVertexNormals(); return n;
+      const n = g.toNonIndexed(); n.computeVertexNormals(); g.dispose();
+      return plain(n, tile);
     }
     case 'torus': {
-      const g = new THREE.TorusGeometry(p.R, p.r, 8, 40);
+      const g = new THREE.TorusGeometry(p.R, p.r, 12, 64);
       if (p.axis === 'y') g.rotateX(Math.PI / 2); else if (p.axis === 'x') g.rotateY(Math.PI / 2);
-      g.translate(p.pos.x, p.pos.y, p.pos.z); return plain(g);
+      g.translate(p.pos.x, p.pos.y, p.pos.z); return plain(g, tile);
     }
     case 'arch': {
       const R = p.R;
       const l = new THREE.Shape(); l.moveTo(-R, 0); l.lineTo(0, 0); l.absarc(0, -R, R, Math.PI / 2, Math.PI, false); l.closePath();
       const r = new THREE.Shape(); r.moveTo(R, 0); r.lineTo(R, -R); r.absarc(0, -R, R, 0, Math.PI / 2, false); r.closePath();
-      const g = new THREE.ExtrudeGeometry([l, r], { depth: p.n1 - p.n0, bevelEnabled: false, curveSegments: 14 });
+      const g = new THREE.ExtrudeGeometry([l, r], { depth: p.n1 - p.n0, bevelEnabled: false, curveSegments: 24 });
       if (p.normal === 'z') g.translate(p.uc, p.vTop, p.n0);
       else { g.rotateY(-Math.PI / 2); g.translate(p.n1, p.vTop, p.uc); }
-      return plain(g);
+      return plain(g, tile);
     }
     case 'emblem': {
-      const g = new THREE.ExtrudeGeometry(symbolShapes(p.symbol), { depth: p.depth / p.size, bevelEnabled: false, curveSegments: 10 });
+      // A cast plaque: the symbol stands proud with a small rounded bevel.
+      const bevel = Math.min(0.012, p.depth * 0.35) / p.size;
+      const g = new THREE.ExtrudeGeometry(symbolShapes(p.symbol), { depth: p.depth / p.size - bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 20 });
       g.scale(p.size, p.size, p.size); g.rotateY((p.q * Math.PI) / 2); g.translate(p.pos.x, p.pos.y, p.pos.z);
-      return plain(g);
+      return plain(g, tile);
     }
     case 'inlay': {
-      const g = new THREE.ShapeGeometry(symbolShapes(p.symbol), 10);
+      const g = new THREE.ShapeGeometry(symbolShapes(p.symbol), 20);
       g.scale(p.size, p.size, p.size); g.rotateX(-Math.PI / 2); g.translate(p.pos.x, p.pos.y + 0.004, p.pos.z);
-      return plain(g);
+      return plain(g, tile);
     }
+    case 'bbox': { const s = new Soup(); bevelBox(s, p.min, p.max, p.bevel); return s.build(tile); }
+    case 'sweep': { const s = new Soup(); sweep(s, p.path, p.n, p.profile, { closed: p.closed, caps: p.caps }); return s.build(tile); }
+    case 'lathe': { const s = new Soup(); lathe(s, p.pos, p.profile, p.segs ?? 24, { capTop: p.capTop }); return s.build(tile, { cyl: p.pos, r: Math.max(...p.profile.map((q) => q[0])) }); }
+    case 'tube': { const s = new Soup(); tube(s, p.path, p.r, p.segs ?? 8, p.closed); return s.build(tile); }
+    case 'prism': { const s = new Soup(); prism(s, p.pts, p.n, p.depth); return s.build(tile); }
+    case 'blob': {
+      const { x, y, z } = p.pos, w = p.w / 2, d = p.d / 2;
+      return quadUv([v3(x - w, y, z + d), v3(x + w, y, z + d), v3(x + w, y, z - d), v3(x - w, y, z - d)], [[0, 0], [1, 0], [1, 1], [0, 1]]);
+    }
+    case 'strip': {
+      // Darkest along a→b, fading over w toward cross(up, direction).
+      const dx = p.b.x - p.a.x, dz = p.b.z - p.a.z, l = Math.hypot(dx, dz) || 1, ox = (dz / l) * p.w, oz = (-dx / l) * p.w;
+      return quadUv([p.a, p.b, v3(p.b.x + ox, p.b.y, p.b.z + oz), v3(p.a.x + ox, p.a.y, p.a.z + oz)], [[0, 1], [1, 1], [1, 0], [0, 0]]);
+    }
+    case 'card': return quadUv(p.pts, [[0, 0], [1, 0], [1, 1], [0, 1]]);
   }
 }
 
-/** Static door dressing generated from the endpoint itself: reveal lining, casing and sign backing. */
+// ----------------------------------------------------------------------------- door dressing
+/** Architrave: inner bead, fascia and a raised back band. Listed so the face is to the left of travel. */
+const ARCHITRAVE: [number, number][] = [[0, 0], [0, 0.015], [0.005, 0.021], [0.011, 0.021], [0.015, 0.016], [0.068, 0.019], [0.073, 0.027], [0.082, 0.035], [0.104, 0.035], [0.113, 0.028], [0.116, 0]];
+const HEAD_CORNICE: [number, number][] = [[0, 0.062], [0.064, 0.062], [0.064, 0.05], [0.058, 0.044], [0.05, 0.04], [0.038, 0.026], [0.022, 0.016], [0.016, 0.01], [0.016, 0], [0, 0]];
+
+/** Static door dressing generated from the endpoint itself: lining, moulded architrave, plinth blocks, frieze and cornice. */
 export function endpointPrims(e: EndpointDef): Prim[] {
   const out: Prim[] = [];
-  const add = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, mat: MatId) => {
-    const b = localBox(e, x0, x1, y0, y1, z0, z1);
-    out.push({ kind: 'box', min: v3(b.min.x, e.pos.y + y0, b.min.z), max: v3(b.max.x, e.pos.y + y1, b.max.z), mat, shadow: false });
+  const W = (x: number, y: number, z: number) => toWorld(e, v3(x, y, z));
+  const dirOf = (x: number, z: number) => { const a = toWorld(e, v3(0, 0, 0)), b = toWorld(e, v3(x, 0, z)); return v3(b.x - a.x, 0, b.z - a.z); };
+  const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, mat: MatId, bevel = 0.004) => {
+    const a = W(x0, y0, z0), b = W(x1, y1, z1);
+    out.push({ kind: 'bbox', min: v3(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.min(a.z, b.z)), max: v3(Math.max(a.x, b.x), Math.max(a.y, b.y), Math.max(a.z, b.z)), bevel, mat, shadow: false });
   };
   const w = DOOR_W / 2, h = DOOR_H, f = WALL_T;
-  // Reveal lining (inside the wall thickness) and a casing proud of the wall face.
-  add(-w, -w + 0.02, 0, h, 0.004, f, 'woodDark'); add(w - 0.02, w, 0, h, 0.004, f, 'woodDark'); add(-w, w, h - 0.02, h, 0.004, f, 'woodDark');
-  add(-w - 0.11, -w, 0, h + 0.11, f, f + 0.028, 'wood'); add(w, w + 0.11, 0, h + 0.11, f, f + 0.028, 'wood'); add(-w, w, h, h + 0.11, f, f + 0.028, 'wood');
-  add(-w, w, -0.001, 0.006, 0.004, f + 0.03, 'brass');                               // threshold strip
-  add(-0.36, 0.36, h + 0.2, h + 0.48, f, f + 0.02, 'brass');                          // sign backing
+  // Lining inside the wall thickness.
+  box(-w, -w + 0.02, 0, h, 0.004, f, 'woodDark', 0.002); box(w - 0.02, w, 0, h, 0.004, f, 'woodDark', 0.002); box(-w, w, h - 0.02, h, 0.004, f, 'woodDark', 0.002);
+  // Moulded architrave up one jamb, across the head and down the other, standing on plinth blocks.
+  const pb = 0.17;
+  out.push({ kind: 'sweep', path: [W(-w, pb, f), W(-w, h, f), W(w, h, f), W(w, pb, f)], n: dirOf(0, 1), profile: ARCHITRAVE, mat: 'wood', shadow: false });
+  box(-w - 0.124, -w + 0.002, 0, pb, f, f + 0.042, 'wood', 0.006); box(w - 0.002, w + 0.124, 0, pb, f, f + 0.042, 'wood', 0.006);
+  // Frieze board carrying the sign, capped by a small cornice.
+  box(-w - 0.116, w + 0.116, h + 0.116, h + 0.5, f, f + 0.014, 'wood', 0.003);
+  out.push({ kind: 'sweep', path: [W(w + 0.13, h + 0.5, f), W(-w - 0.13, h + 0.5, f)], n: v3(0, 1, 0), profile: HEAD_CORNICE, mat: 'wood', shadow: false });
+  box(-0.37, 0.37, h + 0.19, h + 0.49, f + 0.014, f + 0.02, 'brass', 0.003);
+  for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) {
+    const c = W(sx * 0.35, h + 0.34 + sy * 0.132, f + 0.02), n = dirOf(0, 1);
+    out.push({ kind: 'prism', pts: [0, 1, 2, 3, 4, 5].map((i) => { const a = (i / 6) * Math.PI * 2, r = 0.008, t = dirOf(1, 0); return v3(c.x + t.x * Math.cos(a) * r, c.y + Math.sin(a) * r, c.z + t.z * Math.cos(a) * r); }), n, depth: -0.004, mat: 'bronze', shadow: false });
+  }
+  // Threshold.
+  box(-w, w, -0.001, 0.007, 0.004, f + 0.034, 'brass', 0.003);
   return out;
 }
 
-export interface RoomMeshes { group: THREE.Group; triangles: number }
+export interface RoomMeshes { group: THREE.Group; triangles: number; models: ModelPrim[]; scatters: ScatterPrim[] }
 
-/** Build one THREE.Group for a room: a handful of merged meshes, one per material. */
+const NO_SHADOW = new Set<MatId>(['glass', 'skyGlow', 'lampGlass', 'contact', 'contactLine', 'shaft']);
+const TRANSPARENT = new Set<MatId>(['glass', 'contact', 'contactLine', 'shaft']);
+
+/** Build one THREE.Group for a room: a handful of merged meshes, one per material. Models are returned for streaming. */
 export function buildRoomMeshes(room: RoomDef, endpoints: EndpointDef[], lib: MaterialLib): RoomMeshes {
   const group = new THREE.Group();
   group.name = room.id;
   const buckets = new Map<string, { mat: MatId; shadow: boolean; geos: THREE.BufferGeometry[] }>();
+  const models: ModelPrim[] = [], scatters: RoomMeshes['scatters'] = [];
   const prims = [...room.prims, ...endpoints.flatMap(endpointPrims)];
   for (const p of prims) {
-    const shadow = ('shadow' in p ? p.shadow !== false : true) && p.mat !== 'glass' && p.mat !== 'skyGlow' && p.kind !== 'inlay';
+    if (p.kind === 'model') { models.push(p); continue; }
+    if (p.kind === 'scatter') { scatters.push(p); continue; }
+    const shadow = ('shadow' in p ? p.shadow !== false : true) && !NO_SHADOW.has(p.mat) && p.kind !== 'inlay' && p.kind !== 'blob' && p.kind !== 'strip' && p.kind !== 'card';
     const key = p.mat + (shadow ? ':s' : ':n');
     let b = buckets.get(key);
     if (!b) { b = { mat: p.mat, shadow, geos: [] }; buckets.set(key, b); }
@@ -129,41 +188,13 @@ export function buildRoomMeshes(room: RoomDef, endpoints: EndpointDef[], lib: Ma
     triangles += geo.getAttribute('position').count / 3;
     const mesh = new THREE.Mesh(geo, lib.get(b.mat));
     mesh.castShadow = b.shadow;
-    mesh.receiveShadow = b.mat !== 'skyGlow' && b.mat !== 'glass';
+    mesh.receiveShadow = !NO_SHADOW.has(b.mat);
     mesh.matrixAutoUpdate = false;
-    mesh.layers.set(b.mat === 'glass' ? LAYER_TRANSPARENT : LAYER_OPAQUE);
+    mesh.layers.set(TRANSPARENT.has(b.mat) ? LAYER_TRANSPARENT : LAYER_OPAQUE);
+    if (b.mat === 'shaft') mesh.renderOrder = 5;
     group.add(mesh);
   }
-  if (room.outdoor) group.add(skyDome(lib));
-  return { group, triangles };
+  return { group, triangles, models, scatters };
 }
 
-function skyDome(lib: MaterialLib): THREE.Object3D {
-  const g = new THREE.SphereGeometry(180, 24, 16);
-  const pos = g.getAttribute('position'), col = new Float32Array(pos.count * 3);
-  const top = new THREE.Color(0x7fb0dc), mid = new THREE.Color(0xc4def0), low = new THREE.Color(0xeef1ea), c = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) {
-    const t = pos.getY(i) / 180;
-    if (t > 0) c.copy(mid).lerp(top, Math.min(1, t * 1.5)); else c.copy(mid).lerp(low, Math.min(1, -t * 6));
-    col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
-  }
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  const dome = new THREE.Mesh(g, lib.register(new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, depthWrite: false, toneMapped: false })));
-  dome.renderOrder = -10;
-  const root = new THREE.Group();
-  root.add(dome);
-  // A few soft clouds.
-  const cloud = lib.register(new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85, depthWrite: false, toneMapped: false }));
-  const spots: [number, number, number, number][] = [[-70, 70, -120, 26], [40, 85, -130, 32], [110, 60, -60, 22], [-120, 75, 30, 28], [60, 95, 110, 30], [-30, 100, 130, 24]];
-  for (const [x, y, z, s] of spots) {
-    for (let k = 0; k < 3; k++) {
-      const m = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), cloud);
-      m.position.set(x + k * s * 0.7 - s * 0.7, y + (k === 1 ? s * 0.12 : 0), z);
-      m.scale.set(s * (k === 1 ? 1 : 0.7), s * 0.22, s * 0.5);
-      m.renderOrder = -9;
-      root.add(m);
-    }
-  }
-  root.traverse((o) => { o.matrixAutoUpdate = false; o.updateMatrix(); (o as THREE.Mesh).frustumCulled = false; });
-  return root;
-}
+void HALF_PI;

@@ -7,7 +7,9 @@ export type SymbolId = 'leaf' | 'moon' | 'ripple' | 'sun' | 'home' | 'arch' | 's
 export type MatId =
   | 'plaster' | 'plasterWarm' | 'plasterSage' | 'wood' | 'woodDark' | 'terrazzo' | 'stone' | 'stoneDark'
   | 'brass' | 'green' | 'foliage' | 'foliageDark' | 'grass' | 'roof' | 'white' | 'glass' | 'gravel'
-  | 'skyGlow' | 'water' | 'fabric' | 'trunk';
+  | 'skyGlow' | 'water' | 'fabric' | 'trunk'
+  | 'plasterExt' | 'gardenWall' | 'beam' | 'weathered' | 'parquet' | 'stoneFloor' | 'tileFloor' | 'paving' | 'cobble'
+  | 'bronze' | 'iron' | 'limestone' | 'soil' | 'checker' | 'planks' | 'lampGlass' | 'contact' | 'contactLine' | 'shaft';
 
 export type Surface = 'stone' | 'wood' | 'grass' | 'gravel';
 
@@ -34,7 +36,58 @@ export type Prim =
   /** Flat extruded emblem of a symbol on a wall. q is the facing quarter (same convention as endpoints). */
   | { kind: 'emblem'; symbol: SymbolId; pos: V3; q: number; size: number; depth: number; mat: MatId }
   /** Symbol inlaid flat on the floor. */
-  | { kind: 'inlay'; symbol: SymbolId; pos: V3; size: number; mat: MatId };
+  | { kind: 'inlay'; symbol: SymbolId; pos: V3; size: number; mat: MatId }
+  /** Box with chamfered, smooth-shaded edges. */
+  | { kind: 'bbox'; min: V3; max: V3; bevel: number; mat: MatId; shadow?: boolean }
+  /** Moulding profile [across, along n] swept along a path lying in the plane perpendicular to n (mitred corners). */
+  | { kind: 'sweep'; path: V3[]; n: V3; profile: [number, number][]; closed?: boolean; caps?: boolean; mat: MatId; shadow?: boolean }
+  /** Turned profile [radius, height] (bottom to top) about a vertical axis through pos. */
+  | { kind: 'lathe'; pos: V3; profile: [number, number][]; segs?: number; mat: MatId; shadow?: boolean; capTop?: boolean }
+  /** Round bar along a polyline. */
+  | { kind: 'tube'; path: V3[]; r: number; segs?: number; closed?: boolean; mat: MatId; shadow?: boolean }
+  /** Flat polygon (front face points, facing n) extruded back by depth. */
+  | { kind: 'prism'; pts: V3[]; n: V3; depth: number; mat: MatId; shadow?: boolean }
+  /** Soft grounding decal on a floor: a blob under an object, or a line along a wall (dark edge from a to b, fading over w to the left of travel). */
+  | { kind: 'blob'; pos: V3; w: number; d: number; mat: MatId }
+  | { kind: 'strip'; a: V3; b: V3; w: number; mat: MatId }
+  /** Free quad with 0..1 UVs (light shafts, glazing). */
+  | { kind: 'card'; pts: [V3, V3, V3, V3]; mat: MatId }
+  /** A scanned or authored model from the art library, standing on pos. */
+  | ModelPrim
+  /** Many copies of one model drawn as instances (hedges, grass, balusters). */
+  | ScatterPrim;
+
+export interface ModelSpot { pos: V3; yaw: number; scale: number }
+export interface ScatterPrim {
+  kind: 'scatter'; mat?: undefined;
+  id: string; part?: string; items: ModelSpot[];
+  /** Background dressing: the reduced quality tier draws only every other item. */
+  thin?: boolean;
+  /** Height in metres that an item of scale 1 should have (otherwise the model's own size is used). */
+  fitH?: number;
+  lod?: number; shadow?: boolean;
+}
+export interface ModelPrim {
+  kind: 'model'; mat?: undefined;
+  id: string;
+  pos: V3;
+  /** Hangs on a wall: `pos` is on the wall plane and the model's back sits flush against it. */
+  flat?: boolean;
+  yaw?: number;
+  /** Uniform scale, or fit: the model is scaled so its height / widest footprint side matches. */
+  scale?: number;
+  fitH?: number;
+  fitW?: number;
+  /** Non-uniform correction applied after fitting (x, y, z). */
+  stretch?: V3;
+  /** Only this named part of a multi-part asset. */
+  part?: string;
+  shadow?: boolean;
+  /** Multiplies the distances at which lower detail is used (hero props > 1). */
+  lodBias?: number;
+  /** Fallback asset ids if the first is not in the library. */
+  alt?: string[];
+}
 
 export interface RoomLight {
   /** Direction from the scene toward the sun (unit-ish). */

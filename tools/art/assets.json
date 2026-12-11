@@ -1,0 +1,240 @@
+{
+  "resolution": "1k",
+  "userAgent": "impossible-house-art-pipeline/1.0",
+  "categories": {
+    "tree": {
+      "lods": [
+        70000,
+        25000,
+        7000
+      ],
+      "maxBytes": 4200000,
+      "texMax": 1024,
+      "lodsMax": [
+        110000,
+        35000,
+        8000
+      ]
+    },
+    "shrub": {
+      "lods": [
+        18000,
+        7000,
+        2000
+      ],
+      "maxBytes": 1200000,
+      "texMax": 1024
+    },
+    "potted": {
+      "lods": [
+        20000,
+        8000,
+        2500
+      ],
+      "maxBytes": 1200000,
+      "texMax": 1024
+    },
+    "furniture": {
+      "lods": [
+        12000,
+        5000,
+        1500
+      ],
+      "maxBytes": 1200000,
+      "texMax": 1024
+    },
+    "lighting": {
+      "lods": [
+        12000,
+        5000,
+        1500
+      ],
+      "maxBytes": 1200000,
+      "texMax": 1024
+    },
+    "decor": {
+      "lods": [
+        12000,
+        5000,
+        1500
+      ],
+      "maxBytes": 1200000,
+      "texMax": 1024
+    },
+    "rock": {
+      "lods": [
+        8000,
+        3000,
+        800
+      ],
+      "maxBytes": 1200000,
+      "texMax": 1024
+    }
+  },
+  "smallProp": {
+    "maxDimM": 0.6,
+    "texMax": 512,
+    "maxBytes": 500000
+  },
+  "textures": [
+    "old_stone_wall",
+    "large_floor_tiles_02",
+    "herringbone_parquet",
+    "oak_veneer_01",
+    "dark_wooden_planks",
+    "brown_planks_09",
+    "clay_roof_tiles_02",
+    "floor_pavement",
+    "cobblestone_floor_08",
+    "grass_path_2",
+    "leafy_grass",
+    "forrest_ground_01",
+    "marble_01",
+    "floor_tiles_06",
+    "white_sandstone_blocks_02",
+    "walnut_veneer",
+    "white_stucco",
+    "plastered_wall_02",
+    "plastered_wall",
+    "oak_wood_planks",
+    "floor_tiles_08"
+  ],
+  "hdris": [
+    "kloofendal_43d_clear_puresky",
+    "small_cathedral_02"
+  ],
+  "skies": {
+    "kloofendal_43d_clear_puresky": {
+      "sourceRes": "4k",
+      "px": [
+        4096,
+        2048
+      ],
+      "quality": 86,
+      "key": 0.4,
+      "saturation": 1.15
+    }
+  },
+  "models": {
+    "ceramic_vase_01": {
+      "category": "potted"
+    },
+    "ceramic_vase_03": {
+      "category": "potted"
+    },
+    "antique_ceramic_vase_01": {
+      "category": "potted"
+    },
+    "brass_vase_01": {
+      "category": "potted"
+    },
+    "brass_vase_03": {
+      "category": "potted"
+    },
+    "potted_plant_04": {
+      "category": "potted"
+    },
+    "Chandelier_02": {
+      "category": "lighting",
+      "simplifier": "meshopt"
+    },
+    "Lantern_01": {
+      "category": "lighting"
+    },
+    "wooden_lantern_01": {
+      "category": "lighting"
+    },
+    "ornate_mirror_01": {
+      "category": "decor"
+    },
+    "fancy_picture_frame_01": {
+      "category": "decor"
+    },
+    "hanging_picture_frame_02": {
+      "category": "decor"
+    },
+    "wooden_crate_02": {
+      "category": "decor"
+    },
+    "wine_barrel_01": {
+      "category": "decor"
+    },
+    "watering_can_metal_01": {
+      "category": "decor"
+    },
+    "wooden_bucket_01": {
+      "category": "decor"
+    },
+    "mantel_clock_01": {
+      "category": "decor",
+      "simplifier": "meshopt"
+    },
+    "ceramic_vase_02": {
+      "category": "potted"
+    },
+    "brass_vase_02": {
+      "category": "potted"
+    },
+    "brass_vase_04": {
+      "category": "potted"
+    },
+    "hanging_picture_frame_03": {
+      "category": "decor"
+    },
+    "rock_07": {
+      "category": "rock"
+    },
+    "rock_moss_set_01": {
+      "category": "rock",
+      "excludeParts": [
+        "rock_moss_set_01_rock02"
+      ]
+    },
+    "potted_plant_01": {
+      "category": "potted"
+    },
+    "potted_plant_02": {
+      "category": "potted"
+    },
+    "pachira_aquatica_01": {
+      "category": "potted"
+    },
+    "calathea_orbifolia_01": {
+      "category": "potted"
+    },
+    "fern_02": {
+      "category": "shrub"
+    },
+    "flower_gazania": {
+      "category": "shrub"
+    },
+    "periwinkle_plant": {
+      "category": "shrub"
+    },
+    "wild_rooibos_bush": {
+      "category": "shrub"
+    },
+    "shrub_02": {
+      "category": "shrub"
+    },
+    "grass_bermuda_01": {
+      "category": "shrub"
+    },
+    "dandelion_01": {
+      "category": "shrub"
+    },
+    "jacaranda_tree": {
+      "category": "tree"
+    },
+    "searsia_burchellii": {
+      "category": "tree",
+      "partsByObject": true
+    },
+    "island_tree_02": {
+      "category": "tree"
+    },
+    "tree_small_02": {
+      "category": "tree"
+    }
+  }
+}

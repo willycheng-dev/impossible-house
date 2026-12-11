@@ -1,0 +1,4770 @@
+{
+ "generated": "2026-12-11T02:03:04.029Z",
+ "textureFormat": "ktx2",
+ "gltfExtensionsRequired": [
+  "KHR_texture_basisu",
+  "EXT_meshopt_compression"
+ ],
+ "textures": {
+  "old_stone_wall": {
+   "source": "https://polyhaven.com/a/old_stone_wall",
+   "authors": [
+    "Charlotte Baglioni"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    2,
+    2
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 226719,
+    "color_512": 73951,
+    "normal": 299478,
+    "normal_512": 103738,
+    "arm": 172588,
+    "arm_512": 59820
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "etc1s",
+    "normal_512": "etc1s",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "large_floor_tiles_02": {
+   "source": "https://polyhaven.com/a/large_floor_tiles_02",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    3,
+    3
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 222172,
+    "color_512": 73453,
+    "normal": 379400,
+    "normal_512": 107356,
+    "arm": 198850,
+    "arm_512": 63275
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "uastc",
+    "normal_512": "uastc",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "herringbone_parquet": {
+   "source": "https://polyhaven.com/a/herringbone_parquet",
+   "authors": [
+    "Jenelle van Heerden",
+    "Sergej Majboroda"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    3.4,
+    3.4
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 212160,
+    "color_512": 69419,
+    "normal": 522472,
+    "normal_512": 138322,
+    "arm": 133230,
+    "arm_512": 31886
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "uastc",
+    "normal_512": "uastc",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "oak_veneer_01": {
+   "source": "https://polyhaven.com/a/oak_veneer_01",
+   "authors": [
+    "Jenelle van Heerden"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    1.83,
+    1.83
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 199538,
+    "color_512": 63107,
+    "normal": 446429,
+    "normal_512": 101952,
+    "arm": 204488,
+    "arm_512": 64130
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "uastc",
+    "normal_512": "uastc",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "dark_wooden_planks": {
+   "source": "https://polyhaven.com/a/dark_wooden_planks",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    2,
+    2
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 198765,
+    "color_512": 65946,
+    "normal": 181095,
+    "normal_512": 156957,
+    "arm": 186279,
+    "arm_512": 61256
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "etc1s",
+    "normal_512": "uastc",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "brown_planks_09": {
+   "source": "https://polyhaven.com/a/brown_planks_09",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    1,
+    1
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 218478,
+    "color_512": 71641,
+    "normal": 201963,
+    "normal_512": 58119,
+    "arm": 143436,
+    "arm_512": 44604
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "etc1s",
+    "normal_512": "etc1s",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "clay_roof_tiles_02": {
+   "source": "https://polyhaven.com/a/clay_roof_tiles_02",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    2.5,
+    2.5
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 250382,
+    "color_512": 80610,
+    "normal": 292320,
+    "normal_512": 94224,
+    "arm": 190374,
+    "arm_512": 60678
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "etc1s",
+    "normal_512": "etc1s",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "floor_pavement": {
+   "source": "https://polyhaven.com/a/floor_pavement",
+   "authors": [
+    "Dario Barresi",
+    "Charlotte Baglioni"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    2,
+    2
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 199933,
+    "color_512": 66117,
+    "normal": 197314,
+    "normal_512": 57861,
+    "arm": 165712,
+    "arm_512": 56181
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "etc1s",
+    "normal_512": "etc1s",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "cobblestone_floor_08": {
+   "source": "https://polyhaven.com/a/cobblestone_floor_08",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    2,
+    2
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 233584,
+    "color_512": 77007,
+    "normal": 286744,
+    "normal_512": 101554,
+    "arm": 207488,
+    "arm_512": 68213
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "etc1s",
+    "normal_512": "etc1s",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "grass_path_2": {
+   "source": "https://polyhaven.com/a/grass_path_2",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    1,
+    1
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 253457,
+    "color_512": 81677,
+    "normal": 274535,
+    "normal_512": 96419,
+    "arm": 216506,
+    "arm_512": 70920
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "etc1s",
+    "normal_512": "etc1s",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "leafy_grass": {
+   "source": "https://polyhaven.com/a/leafy_grass",
+   "authors": [
+    "Charlotte Baglioni"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    2,
+    2
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 269462,
+    "color_512": 83993,
+    "normal": 310241,
+    "normal_512": 103854,
+    "arm": 227086,
+    "arm_512": 70581
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "etc1s",
+    "normal_512": "etc1s",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "forrest_ground_01": {
+   "source": "https://polyhaven.com/a/forrest_ground_01",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    2,
+    2
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 261208,
+    "color_512": 82788,
+    "normal": 296802,
+    "normal_512": 101862,
+    "arm": 237619,
+    "arm_512": 75833
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "etc1s",
+    "normal_512": "etc1s",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "marble_01": {
+   "source": "https://polyhaven.com/a/marble_01",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    1.5,
+    1.5
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 181271,
+    "color_512": 60064,
+    "normal": 576083,
+    "normal_512": 149040,
+    "arm": 86722,
+    "arm_512": 24023
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "uastc",
+    "normal_512": "uastc",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "floor_tiles_06": {
+   "source": "https://polyhaven.com/a/floor_tiles_06",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    3,
+    3
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 201909,
+    "color_512": 68525,
+    "normal": 298848,
+    "normal_512": 81713,
+    "arm": 71687,
+    "arm_512": 20648
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "uastc",
+    "normal_512": "uastc",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "white_sandstone_blocks_02": {
+   "source": "https://polyhaven.com/a/white_sandstone_blocks_02",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    2,
+    2
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 237365,
+    "color_512": 76769,
+    "normal": 247350,
+    "normal_512": 88299,
+    "arm": 171858,
+    "arm_512": 53897
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "etc1s",
+    "normal_512": "etc1s",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "walnut_veneer": {
+   "source": "https://polyhaven.com/a/walnut_veneer",
+   "authors": [
+    "Jenelle van Heerden"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    1.8,
+    1.8
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 170874,
+    "color_512": 54278,
+    "normal": 448864,
+    "normal_512": 114530,
+    "arm": 177310,
+    "arm_512": 55648
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "uastc",
+    "normal_512": "uastc",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "white_stucco": {
+   "source": "https://polyhaven.com/a/white_stucco",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    1.998,
+    1.998
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 179733,
+    "color_512": 52121,
+    "normal": 215325,
+    "normal_512": 61644,
+    "arm": 56062,
+    "arm_512": 11173
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "etc1s",
+    "normal_512": "etc1s",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "plastered_wall_02": {
+   "source": "https://polyhaven.com/a/plastered_wall_02",
+   "authors": [
+    "Charlotte Baglioni"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    2.23,
+    2.23
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 132163,
+    "color_512": 21920,
+    "normal": 232655,
+    "normal_512": 80016,
+    "arm": 177228,
+    "arm_512": 51608
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "etc1s",
+    "normal_512": "etc1s",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "plastered_wall": {
+   "source": "https://polyhaven.com/a/plastered_wall",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    2,
+    2
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 189685,
+    "color_512": 62767,
+    "normal": 239978,
+    "normal_512": 77589,
+    "arm": 176280,
+    "arm_512": 56038
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "etc1s",
+    "normal_512": "etc1s",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "oak_wood_planks": {
+   "source": "https://polyhaven.com/a/oak_wood_planks",
+   "authors": [
+    "Dimitrios Savva"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    1.2,
+    1.2
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 201644,
+    "color_512": 65658,
+    "normal": 418101,
+    "normal_512": 154446,
+    "arm": 208054,
+    "arm_512": 64282
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "uastc",
+    "normal_512": "uastc",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  },
+  "floor_tiles_08": {
+   "source": "https://polyhaven.com/a/floor_tiles_08",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "license": "CC0-1.0",
+   "sizeM": [
+    1.5,
+    1.5
+   ],
+   "maps": [
+    "color",
+    "normal",
+    "arm"
+   ],
+   "ext": "ktx2",
+   "px": [
+    1024,
+    512
+   ],
+   "bytes": {
+    "color": 201883,
+    "color_512": 65978,
+    "normal": 501429,
+    "normal_512": 131358,
+    "arm": 107741,
+    "arm_512": 28841
+   },
+   "encoding": {
+    "color": "etc1s",
+    "color_512": "etc1s",
+    "normal": "uastc",
+    "normal_512": "uastc",
+    "arm": "etc1s",
+    "arm_512": "etc1s"
+   }
+  }
+ },
+ "hdris": {
+  "kloofendal_43d_clear_puresky": {
+   "source": "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
+   "authors": [
+    "Greg Zaal"
+   ],
+   "license": "CC0-1.0",
+   "file": "hdri/kloofendal_43d_clear_puresky_1k.hdr",
+   "bytes": 1184531
+  },
+  "small_cathedral_02": {
+   "source": "https://polyhaven.com/a/small_cathedral_02",
+   "authors": [
+    "Sergej Majboroda"
+   ],
+   "license": "CC0-1.0",
+   "file": "hdri/small_cathedral_02_1k.hdr",
+   "bytes": 1606266
+  }
+ },
+ "sky": {
+  "kloofendal_43d_clear_puresky": {
+   "source": "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
+   "authors": [
+    "Greg Zaal"
+   ],
+   "license": "CC0-1.0",
+   "file": "sky/kloofendal_43d_clear_puresky.webp",
+   "px": [
+    4096,
+    2048
+   ],
+   "bytes": 56624,
+   "exposure": 1.3743,
+   "tonemap": "reinhard-extended(white=6)+sRGB"
+  }
+ },
+ "models": {
+  "shrub_02": {
+   "source": "https://polyhaven.com/a/shrub_02",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "license": "CC0-1.0",
+   "category": "shrub",
+   "file": "models/shrub_02.glb",
+   "bytes": 759068,
+   "bbox": {
+    "min": [
+     -3.0269,
+     0,
+     -1.1426
+    ],
+    "max": [
+     3.0269,
+     1.7026,
+     1.1426
+    ]
+   },
+   "tris": {
+    "source": 27254,
+    "LOD0": 17995,
+    "LOD1": 6996,
+    "LOD2": 1795
+   },
+   "materials": 1,
+   "alphaMask": true,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 135453,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 189620,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 105908,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "parts": [
+    {
+     "name": "shrub_02_a",
+     "bboxMin": [
+      -3.0269,
+      0.0137,
+      -0.896
+     ],
+     "bboxMax": [
+      -1.7148,
+      1.7026,
+      0.7451
+     ]
+    },
+    {
+     "name": "shrub_02_b",
+     "bboxMin": [
+      -1.4849,
+      0.0171,
+      -0.5288
+     ],
+     "bboxMax": [
+      -0.3745,
+      1.5234,
+      0.751
+     ]
+    },
+    {
+     "name": "shrub_02_c",
+     "bboxMin": [
+      -0.1074,
+      0.0029,
+      -1.1426
+     ],
+     "bboxMax": [
+      1.6592,
+      1.3176,
+      1.1426
+     ]
+    },
+    {
+     "name": "shrub_02_d",
+     "bboxMin": [
+      1.9468,
+      0,
+      -0.6665
+     ],
+     "bboxMax": [
+      3.0269,
+      1.2292,
+      0.4314
+     ]
+    }
+   ],
+   "lite": {
+    "file": "models/shrub_02.lite.glb",
+    "bytes": 304492,
+    "texMaxPx": 512
+   }
+  },
+  "ceramic_vase_03": {
+   "source": "https://polyhaven.com/a/ceramic_vase_03",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "license": "CC0-1.0",
+   "category": "potted",
+   "file": "models/ceramic_vase_03.glb",
+   "bytes": 360188,
+   "bbox": {
+    "min": [
+     -0.0561,
+     0,
+     -0.0561
+    ],
+    "max": [
+     0.0561,
+     0.4144,
+     0.0561
+    ]
+   },
+   "tris": {
+    "source": 11136,
+    "LOD0": 11136,
+    "LOD1": 8000,
+    "LOD2": 2500
+   },
+   "materials": 1,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 63074,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 61468,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 56723,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/ceramic_vase_03.lite.glb",
+    "bytes": 272236,
+    "texMaxPx": 512
+   }
+  },
+  "ceramic_vase_01": {
+   "source": "https://polyhaven.com/a/ceramic_vase_01",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "license": "CC0-1.0",
+   "category": "potted",
+   "file": "models/ceramic_vase_01.glb",
+   "bytes": 337928,
+   "bbox": {
+    "min": [
+     -0.1018,
+     0,
+     -0.1018
+    ],
+    "max": [
+     0.1018,
+     0.4003,
+     0.1018
+    ]
+   },
+   "tris": {
+    "source": 10296,
+    "LOD0": 10296,
+    "LOD1": 8000,
+    "LOD2": 2500
+   },
+   "materials": 1,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 10407,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 114599,
+     "encoding": "uastc"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 34510,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/ceramic_vase_01.lite.glb",
+    "bytes": 252468,
+    "texMaxPx": 512
+   }
+  },
+  "antique_ceramic_vase_01": {
+   "source": "https://polyhaven.com/a/antique_ceramic_vase_01",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "license": "CC0-1.0",
+   "category": "potted",
+   "file": "models/antique_ceramic_vase_01.glb",
+   "bytes": 312364,
+   "bbox": {
+    "min": [
+     -0.1275,
+     0,
+     -0.1275
+    ],
+    "max": [
+     0.1275,
+     0.4395,
+     0.1275
+    ]
+   },
+   "tris": {
+    "source": 9408,
+    "LOD0": 9408,
+    "LOD1": 8000,
+    "LOD2": 2500
+   },
+   "materials": 1,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 68186,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 57682,
+     "encoding": "uastc"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 37069,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/antique_ceramic_vase_01.lite.glb",
+    "bytes": 244852,
+    "texMaxPx": 512
+   }
+  },
+  "brass_vase_03": {
+   "source": "https://polyhaven.com/a/brass_vase_03",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "license": "CC0-1.0",
+   "category": "potted",
+   "file": "models/brass_vase_03.glb",
+   "bytes": 362196,
+   "bbox": {
+    "min": [
+     -0.0413,
+     0,
+     -0.0413
+    ],
+    "max": [
+     0.0413,
+     0.2004,
+     0.0413
+    ]
+   },
+   "tris": {
+    "source": 2616,
+    "LOD0": 2616,
+    "LOD1": 2616,
+    "LOD2": 2500
+   },
+   "materials": 1,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 72519,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 182079,
+     "encoding": "uastc"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 59404,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ]
+  },
+  "potted_plant_04": {
+   "source": "https://polyhaven.com/a/potted_plant_04",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "license": "CC0-1.0",
+   "category": "potted",
+   "file": "models/potted_plant_04.glb",
+   "bytes": 397864,
+   "bbox": {
+    "min": [
+     -0.0839,
+     0,
+     -0.0924
+    ],
+    "max": [
+     0.0839,
+     0.2675,
+     0.0924
+    ]
+   },
+   "tris": {
+    "source": 8929,
+    "LOD0": 8929,
+    "LOD1": 7999,
+    "LOD2": 2494
+   },
+   "materials": 1,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 72070,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 81987,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 62136,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/potted_plant_04.lite.glb",
+    "bytes": 318184,
+    "texMaxPx": 512
+   }
+  },
+  "brass_vase_01": {
+   "source": "https://polyhaven.com/a/brass_vase_01",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "license": "CC0-1.0",
+   "category": "potted",
+   "file": "models/brass_vase_01.glb",
+   "bytes": 1107412,
+   "bbox": {
+    "min": [
+     -0.1136,
+     0,
+     -0.1136
+    ],
+    "max": [
+     0.1136,
+     0.6925,
+     0.1136
+    ]
+   },
+   "tris": {
+    "source": 21440,
+    "LOD0": 20000,
+    "LOD1": 7999,
+    "LOD2": 2499
+   },
+   "materials": 1,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 199676,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 520981,
+     "encoding": "uastc"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 157620,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/brass_vase_01.lite.glb",
+    "bytes": 365060,
+    "texMaxPx": 512
+   }
+  },
+  "Chandelier_02": {
+   "source": "https://polyhaven.com/a/Chandelier_02",
+   "authors": [
+    "Kirill Sannikov"
+   ],
+   "license": "CC0-1.0",
+   "category": "lighting",
+   "file": "models/Chandelier_02.glb",
+   "bytes": 843592,
+   "bbox": {
+    "min": [
+     -0.3395,
+     0,
+     -0.3096
+    ],
+    "max": [
+     0.3395,
+     0.8481,
+     0.3096
+    ]
+   },
+   "tris": {
+    "source": 21514,
+    "LOD0": 11999,
+    "LOD1": 4994,
+    "LOD2": 1499
+   },
+   "materials": 2,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 175811,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 234629,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 226186,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/Chandelier_02.lite.glb",
+    "bytes": 322412,
+    "texMaxPx": 512
+   }
+  },
+  "Lantern_01": {
+   "source": "https://polyhaven.com/a/Lantern_01",
+   "authors": [
+    "Rajil Jose Macatangay"
+   ],
+   "license": "CC0-1.0",
+   "category": "lighting",
+   "file": "models/Lantern_01.glb",
+   "bytes": 495408,
+   "bbox": {
+    "min": [
+     -0.0611,
+     0,
+     -0.0486
+    ],
+    "max": [
+     0.0611,
+     0.2942,
+     0.0486
+    ]
+   },
+   "tris": {
+    "source": 33902,
+    "LOD0": 12000,
+    "LOD1": 4999,
+    "LOD2": 1499
+   },
+   "materials": 2,
+   "alphaMask": false,
+   "alphaBlend": true,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 62694,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 66098,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 82764,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 66346,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/Lantern_01.lite.glb",
+    "bytes": 368268,
+    "texMaxPx": 512
+   }
+  },
+  "wooden_lantern_01": {
+   "source": "https://polyhaven.com/a/wooden_lantern_01",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "license": "CC0-1.0",
+   "category": "lighting",
+   "file": "models/wooden_lantern_01.glb",
+   "bytes": 454708,
+   "bbox": {
+    "min": [
+     -0.1105,
+     0,
+     -0.1174
+    ],
+    "max": [
+     0.1105,
+     0.5302,
+     0.1174
+    ]
+   },
+   "tris": {
+    "source": 8321,
+    "LOD0": 8321,
+    "LOD1": 4999,
+    "LOD2": 1499
+   },
+   "materials": 2,
+   "alphaMask": false,
+   "alphaBlend": true,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 73142,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 67298,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      256,
+      256
+     ],
+     "bytes": 23741,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "baseColor",
+     "px": [
+      256,
+      256
+     ],
+     "bytes": 33368,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 4149,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 70906,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/wooden_lantern_01.lite.glb",
+    "bytes": 366236,
+    "texMaxPx": 512
+   }
+  },
+  "ornate_mirror_01": {
+   "source": "https://polyhaven.com/a/ornate_mirror_01",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "license": "CC0-1.0",
+   "category": "decor",
+   "file": "models/ornate_mirror_01.glb",
+   "bytes": 657268,
+   "bbox": {
+    "min": [
+     -0.2433,
+     0,
+     -0.013
+    ],
+    "max": [
+     0.2433,
+     0.7441,
+     0.013
+    ]
+   },
+   "tris": {
+    "source": 14246,
+    "LOD0": 12000,
+    "LOD1": 4999,
+    "LOD2": 1500
+   },
+   "materials": 1,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 121233,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 240793,
+     "encoding": "uastc"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 139160,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/ornate_mirror_01.lite.glb",
+    "bytes": 235288,
+    "texMaxPx": 512
+   }
+  },
+  "fancy_picture_frame_01": {
+   "source": "https://polyhaven.com/a/fancy_picture_frame_01",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "license": "CC0-1.0",
+   "category": "decor",
+   "file": "models/fancy_picture_frame_01.glb",
+   "bytes": 1009780,
+   "bbox": {
+    "min": [
+     -0.3015,
+     0,
+     -0.01
+    ],
+    "max": [
+     0.3015,
+     0.4641,
+     0.01
+    ]
+   },
+   "tris": {
+    "source": 938,
+    "LOD0": 938,
+    "LOD1": 938,
+    "LOD2": 938
+   },
+   "materials": 2,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 143599,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 223200,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 99338,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 143407,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 330646,
+     "encoding": "uastc"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 55968,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/fancy_picture_frame_01.lite.glb",
+    "bytes": 348588,
+    "texMaxPx": 512
+   }
+  },
+  "hanging_picture_frame_02": {
+   "source": "https://polyhaven.com/a/hanging_picture_frame_02",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "license": "CC0-1.0",
+   "category": "decor",
+   "file": "models/hanging_picture_frame_02.glb",
+   "bytes": 1062344,
+   "bbox": {
+    "min": [
+     -0.3759,
+     0,
+     -0.0165
+    ],
+    "max": [
+     0.3759,
+     0.5,
+     0.0165
+    ]
+   },
+   "tris": {
+    "source": 3678,
+    "LOD0": 3678,
+    "LOD1": 3678,
+    "LOD2": 1500
+   },
+   "materials": 3,
+   "alphaMask": false,
+   "alphaBlend": true,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 166947,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 207934,
+     "encoding": "uastc"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 85282,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 168552,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 54961,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 130544,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 188863,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/hanging_picture_frame_02.lite.glb",
+    "bytes": 406620,
+    "texMaxPx": 512
+   }
+  },
+  "watering_can_metal_01": {
+   "source": "https://polyhaven.com/a/watering_can_metal_01",
+   "authors": [
+    "Charles Nderitu"
+   ],
+   "license": "CC0-1.0",
+   "category": "decor",
+   "file": "models/watering_can_metal_01.glb",
+   "bytes": 408072,
+   "bbox": {
+    "min": [
+     -0.0955,
+     0,
+     -0.2262
+    ],
+    "max": [
+     0.0955,
+     0.1968,
+     0.2262
+    ]
+   },
+   "tris": {
+    "source": 11837,
+    "LOD0": 11837,
+    "LOD1": 4999,
+    "LOD2": 1499
+   },
+   "materials": 1,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 70038,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 88728,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 91384,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/watering_can_metal_01.lite.glb",
+    "bytes": 316596,
+    "texMaxPx": 512
+   }
+  },
+  "wooden_bucket_01": {
+   "source": "https://polyhaven.com/a/wooden_bucket_01",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "license": "CC0-1.0",
+   "category": "decor",
+   "file": "models/wooden_bucket_01.glb",
+   "bytes": 335788,
+   "bbox": {
+    "min": [
+     -0.1835,
+     0,
+     -0.1711
+    ],
+    "max": [
+     0.1835,
+     0.5499,
+     0.1711
+    ]
+   },
+   "tris": {
+    "source": 5116,
+    "LOD0": 5116,
+    "LOD1": 5000,
+    "LOD2": 1500
+   },
+   "materials": 1,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 72345,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 53460,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 77010,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/wooden_bucket_01.lite.glb",
+    "bytes": 281512,
+    "texMaxPx": 512
+   }
+  },
+  "wooden_crate_02": {
+   "source": "https://polyhaven.com/a/wooden_crate_02",
+   "authors": [
+    "James Ray Cock",
+    "Jurita Burger"
+   ],
+   "license": "CC0-1.0",
+   "category": "decor",
+   "file": "models/wooden_crate_02.glb",
+   "bytes": 718628,
+   "bbox": {
+    "min": [
+     -0.2645,
+     0,
+     -0.5832
+    ],
+    "max": [
+     0.2645,
+     0.4639,
+     0.5832
+    ]
+   },
+   "tris": {
+    "source": 5176,
+    "LOD0": 5176,
+    "LOD1": 5000,
+    "LOD2": 1500
+   },
+   "materials": 1,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 220370,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 150611,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 230761,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/wooden_crate_02.lite.glb",
+    "bytes": 259068,
+    "texMaxPx": 512
+   }
+  },
+  "wine_barrel_01": {
+   "source": "https://polyhaven.com/a/wine_barrel_01",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "license": "CC0-1.0",
+   "category": "decor",
+   "file": "models/wine_barrel_01.glb",
+   "bytes": 791404,
+   "bbox": {
+    "min": [
+     -0.371,
+     0,
+     -0.378
+    ],
+    "max": [
+     0.371,
+     0.8713,
+     0.378
+    ]
+   },
+   "tris": {
+    "source": 10820,
+    "LOD0": 10820,
+    "LOD1": 5000,
+    "LOD2": 1500
+   },
+   "materials": 1,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 217729,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 177729,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 170712,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/wine_barrel_01.lite.glb",
+    "bytes": 292720,
+    "texMaxPx": 512
+   }
+  },
+  "mantel_clock_01": {
+   "source": "https://polyhaven.com/a/mantel_clock_01",
+   "authors": [
+    "Yann Kervran",
+    "Rico Cilliers"
+   ],
+   "license": "CC0-1.0",
+   "category": "decor",
+   "file": "models/mantel_clock_01.glb",
+   "bytes": 452792,
+   "bbox": {
+    "min": [
+     -0.1711,
+     0,
+     -0.0631
+    ],
+    "max": [
+     0.1712,
+     0.1604,
+     0.0631
+    ]
+   },
+   "tris": {
+    "source": 25721,
+    "LOD0": 11999,
+    "LOD1": 4999,
+    "LOD2": 1500
+   },
+   "materials": 2,
+   "alphaMask": false,
+   "alphaBlend": true,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 66641,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 50726,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      256,
+      256
+     ],
+     "bytes": 22190,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 68513,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 70477,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/mantel_clock_01.lite.glb",
+    "bytes": 352904,
+    "texMaxPx": 512
+   }
+  },
+  "ceramic_vase_02": {
+   "source": "https://polyhaven.com/a/ceramic_vase_02",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "license": "CC0-1.0",
+   "category": "potted",
+   "file": "models/ceramic_vase_02.glb",
+   "bytes": 453488,
+   "bbox": {
+    "min": [
+     -0.1092,
+     0,
+     -0.1092
+    ],
+    "max": [
+     0.1092,
+     0.3092,
+     0.1092
+    ]
+   },
+   "tris": {
+    "source": 11128,
+    "LOD0": 11128,
+    "LOD1": 7998,
+    "LOD2": 2500
+   },
+   "materials": 1,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 57349,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 155956,
+     "encoding": "uastc"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 61310,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/ceramic_vase_02.lite.glb",
+    "bytes": 363960,
+    "texMaxPx": 512
+   }
+  },
+  "brass_vase_02": {
+   "source": "https://polyhaven.com/a/brass_vase_02",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "license": "CC0-1.0",
+   "category": "potted",
+   "file": "models/brass_vase_02.glb",
+   "bytes": 265164,
+   "bbox": {
+    "min": [
+     -0.1051,
+     0,
+     -0.1051
+    ],
+    "max": [
+     0.1051,
+     0.5287,
+     0.1051
+    ]
+   },
+   "tris": {
+    "source": 6890,
+    "LOD0": 6890,
+    "LOD1": 6890,
+    "LOD2": 2499
+   },
+   "materials": 1,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 74430,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 46772,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 67062,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ]
+  },
+  "brass_vase_04": {
+   "source": "https://polyhaven.com/a/brass_vase_04",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "license": "CC0-1.0",
+   "category": "potted",
+   "file": "models/brass_vase_04.glb",
+   "bytes": 283736,
+   "bbox": {
+    "min": [
+     -0.041,
+     0,
+     -0.0305
+    ],
+    "max": [
+     0.041,
+     0.1703,
+     0.0305
+    ]
+   },
+   "tris": {
+    "source": 2760,
+    "LOD0": 2760,
+    "LOD1": 2760,
+    "LOD2": 2500
+   },
+   "materials": 1,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 72111,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 99527,
+     "encoding": "uastc"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 65054,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ]
+  },
+  "hanging_picture_frame_03": {
+   "source": "https://polyhaven.com/a/hanging_picture_frame_03",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "license": "CC0-1.0",
+   "category": "decor",
+   "file": "models/hanging_picture_frame_03.glb",
+   "bytes": 445716,
+   "bbox": {
+    "min": [
+     -0.1925,
+     0,
+     -0.0159
+    ],
+    "max": [
+     0.1925,
+     0.5024,
+     0.0159
+    ]
+   },
+   "tris": {
+    "source": 24348,
+    "LOD0": 12000,
+    "LOD1": 5000,
+    "LOD2": 1498
+   },
+   "materials": 3,
+   "alphaMask": false,
+   "alphaBlend": true,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 56986,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 33837,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 49857,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 59760,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 1019,
+     "encoding": "uastc"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 966,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 46749,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/hanging_picture_frame_03.lite.glb",
+    "bytes": 336120,
+    "texMaxPx": 512
+   }
+  },
+  "rock_07": {
+   "source": "https://polyhaven.com/a/rock_07",
+   "authors": [
+    "Jenelle van Heerden"
+   ],
+   "license": "CC0-1.0",
+   "category": "rock",
+   "file": "models/rock_07.glb",
+   "bytes": 306104,
+   "bbox": {
+    "min": [
+     -0.0846,
+     0,
+     -0.16
+    ],
+    "max": [
+     0.0844,
+     0.1438,
+     0.1601
+    ]
+   },
+   "tris": {
+    "source": 14844,
+    "LOD0": 8000,
+    "LOD1": 3000,
+    "LOD2": 800
+   },
+   "materials": 1,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 72425,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 86563,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 45423,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/rock_07.lite.glb",
+    "bytes": 242776,
+    "texMaxPx": 512
+   }
+  },
+  "potted_plant_01": {
+   "source": "https://polyhaven.com/a/potted_plant_01",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "license": "CC0-1.0",
+   "category": "potted",
+   "file": "models/potted_plant_01.glb",
+   "bytes": 1179420,
+   "bbox": {
+    "min": [
+     -0.2949,
+     0.0137,
+     -0.3169
+    ],
+    "max": [
+     0.2906,
+     1.3498,
+     0.3169
+    ]
+   },
+   "tris": {
+    "source": 176094,
+    "LOD0": 19986,
+    "LOD1": 7982,
+    "LOD2": 2477
+   },
+   "materials": 2,
+   "alphaMask": true,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 192825,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 78989,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 108076,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 74788,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 222104,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 167472,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/potted_plant_01.lite.glb",
+    "bytes": 539864,
+    "texMaxPx": 512
+   }
+  },
+  "calathea_orbifolia_01": {
+   "source": "https://polyhaven.com/a/calathea_orbifolia_01",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "license": "CC0-1.0",
+   "category": "potted",
+   "file": "models/calathea_orbifolia_01.glb",
+   "bytes": 750664,
+   "bbox": {
+    "min": [
+     -1.2457,
+     0,
+     -0.5968
+    ],
+    "max": [
+     1.2457,
+     0.4243,
+     0.5968
+    ]
+   },
+   "tris": {
+    "source": 16688,
+    "LOD0": 16688,
+    "LOD1": 7994,
+    "LOD2": 2497
+   },
+   "materials": 1,
+   "alphaMask": true,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 171788,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 202264,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 128748,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "parts": [
+    {
+     "name": "calathea_orbifolia_01_a",
+     "bboxMin": [
+      -1.2457,
+      0,
+      -0.5968
+     ],
+     "bboxMax": [
+      -0.6451,
+      0.4243,
+      -0.0712
+     ]
+    },
+    {
+     "name": "calathea_orbifolia_01_b",
+     "bboxMin": [
+      -0.1305,
+      0.0024,
+      -0.4788
+     ],
+     "bboxMax": [
+      0.2169,
+      0.3057,
+      -0.0385
+     ]
+    },
+    {
+     "name": "calathea_orbifolia_01_c",
+     "bboxMin": [
+      0.8705,
+      0.0038,
+      -0.51
+     ],
+     "bboxMax": [
+      1.2457,
+      0.2877,
+      -0.1262
+     ]
+    },
+    {
+     "name": "calathea_orbifolia_01_d",
+     "bboxMin": [
+      -0.5309,
+      0.0049,
+      0.4211
+     ],
+     "bboxMax": [
+      -0.3046,
+      0.1353,
+      0.5842
+     ]
+    },
+    {
+     "name": "calathea_orbifolia_01_e",
+     "bboxMin": [
+      0.4388,
+      0.004,
+      0.3452
+     ],
+     "bboxMax": [
+      0.6517,
+      0.1555,
+      0.5968
+     ]
+    }
+   ],
+   "lite": {
+    "file": "models/calathea_orbifolia_01.lite.glb",
+    "bytes": 298240,
+    "texMaxPx": 512
+   }
+  },
+  "potted_plant_02": {
+   "source": "https://polyhaven.com/a/potted_plant_02",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "license": "CC0-1.0",
+   "category": "potted",
+   "file": "models/potted_plant_02.glb",
+   "bytes": 1144168,
+   "bbox": {
+    "min": [
+     -0.3504,
+     0,
+     -0.3287
+    ],
+    "max": [
+     0.3506,
+     0.8412,
+     0.3287
+    ]
+   },
+   "tris": {
+    "source": 69806,
+    "LOD0": 19999,
+    "LOD1": 7987,
+    "LOD2": 2480
+   },
+   "materials": 2,
+   "alphaMask": true,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 193736,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 119560,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 117349,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 83197,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 201967,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 108831,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/potted_plant_02.lite.glb",
+    "bytes": 454032,
+    "texMaxPx": 512
+   }
+  },
+  "flower_gazania": {
+   "source": "https://polyhaven.com/a/flower_gazania",
+   "authors": [
+    "James Ray Cock",
+    "Jenelle van Heerden"
+   ],
+   "license": "CC0-1.0",
+   "category": "shrub",
+   "file": "models/flower_gazania.glb",
+   "bytes": 589260,
+   "bbox": {
+    "min": [
+     -0.7406,
+     0,
+     -0.3514
+    ],
+    "max": [
+     0.7406,
+     0.1655,
+     0.3514
+    ]
+   },
+   "tris": {
+    "source": 14340,
+    "LOD0": 14340,
+    "LOD1": 6732,
+    "LOD2": 1978
+   },
+   "materials": 1,
+   "alphaMask": true,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 82961,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 105136,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 67882,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "parts": [
+    {
+     "name": "flower_gazania_a",
+     "bboxMin": [
+      -0.6691,
+      0.0063,
+      0.163
+     ],
+     "bboxMax": [
+      -0.5309,
+      0.0509,
+      0.2963
+     ]
+    },
+    {
+     "name": "flower_gazania_b",
+     "bboxMin": [
+      -0.3452,
+      0.0057,
+      0.0813
+     ],
+     "bboxMax": [
+      -0.1303,
+      0.0536,
+      0.3497
+     ]
+    },
+    {
+     "name": "flower_gazania_c",
+     "bboxMin": [
+      0.0594,
+      0.0061,
+      0.1653
+     ],
+     "bboxMax": [
+      0.3002,
+      0.0746,
+      0.3514
+     ]
+    },
+    {
+     "name": "flower_gazania_d",
+     "bboxMin": [
+      0.4809,
+      0.0037,
+      0.0837
+     ],
+     "bboxMax": [
+      0.7266,
+      0.1035,
+      0.3502
+     ]
+    },
+    {
+     "name": "flower_gazania_e",
+     "bboxMin": [
+      -0.7406,
+      0.0013,
+      -0.2347
+     ],
+     "bboxMax": [
+      -0.4998,
+      0.1087,
+      -0.0486
+     ]
+    },
+    {
+     "name": "flower_gazania_f",
+     "bboxMin": [
+      -0.3524,
+      0.0041,
+      -0.3514
+     ],
+     "bboxMax": [
+      -0.04,
+      0.114,
+      -0.0444
+     ]
+    },
+    {
+     "name": "flower_gazania_g",
+     "bboxMin": [
+      0.0549,
+      0.0026,
+      -0.3294
+     ],
+     "bboxMax": [
+      0.3242,
+      0.127,
+      -0.041
+     ]
+    },
+    {
+     "name": "flower_gazania_h",
+     "bboxMin": [
+      0.4031,
+      0,
+      -0.3425
+     ],
+     "bboxMax": [
+      0.7406,
+      0.1655,
+      -0.0162
+     ]
+    }
+   ],
+   "lite": {
+    "file": "models/flower_gazania.lite.glb",
+    "bytes": 390552,
+    "texMaxPx": 512
+   }
+  },
+  "periwinkle_plant": {
+   "source": "https://polyhaven.com/a/periwinkle_plant",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "license": "CC0-1.0",
+   "category": "shrub",
+   "file": "models/periwinkle_plant.glb",
+   "bytes": 746068,
+   "bbox": {
+    "min": [
+     -0.6177,
+     0,
+     -0.1604
+    ],
+    "max": [
+     0.6177,
+     0.4108,
+     0.1604
+    ]
+   },
+   "tris": {
+    "source": 34350,
+    "LOD0": 17994,
+    "LOD1": 6993,
+    "LOD2": 1977
+   },
+   "materials": 1,
+   "alphaMask": true,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 76667,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 216552,
+     "encoding": "uastc"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 38585,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "parts": [
+    {
+     "name": "periwinkle_plant_01",
+     "bboxMin": [
+      0.3569,
+      0.0001,
+      -0.1604
+     ],
+     "bboxMax": [
+      0.6177,
+      0.3973,
+      0.1604
+     ]
+    },
+    {
+     "name": "periwinkle_plant_02",
+     "bboxMin": [
+      0.0845,
+      0,
+      -0.0836
+     ],
+     "bboxMax": [
+      0.3157,
+      0.4108,
+      0.1412
+     ]
+    },
+    {
+     "name": "periwinkle_plant_03",
+     "bboxMin": [
+      -0.1549,
+      0,
+      -0.0334
+     ],
+     "bboxMax": [
+      0.0126,
+      0.3002,
+      0.1131
+     ]
+    },
+    {
+     "name": "periwinkle_plant_04",
+     "bboxMin": [
+      -0.3396,
+      0,
+      -0.0574
+     ],
+     "bboxMax": [
+      -0.1838,
+      0.265,
+      0.1268
+     ]
+    },
+    {
+     "name": "periwinkle_plant_05",
+     "bboxMin": [
+      -0.4728,
+      0,
+      -0.049
+     ],
+     "bboxMax": [
+      -0.3617,
+      0.2058,
+      0.0919
+     ]
+    },
+    {
+     "name": "periwinkle_plant_06",
+     "bboxMin": [
+      -0.6177,
+      0,
+      -0.0042
+     ],
+     "bboxMax": [
+      -0.5147,
+      0.1597,
+      0.0853
+     ]
+    }
+   ],
+   "lite": {
+    "file": "models/periwinkle_plant.lite.glb",
+    "bytes": 500196,
+    "texMaxPx": 512
+   }
+  },
+  "grass_bermuda_01": {
+   "source": "https://polyhaven.com/a/grass_bermuda_01",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "license": "CC0-1.0",
+   "category": "shrub",
+   "file": "models/grass_bermuda_01.glb",
+   "bytes": 233960,
+   "bbox": {
+    "min": [
+     -0.8433,
+     0,
+     -0.0711
+    ],
+    "max": [
+     0.8433,
+     0.1583,
+     0.0711
+    ]
+   },
+   "tris": {
+    "source": 941,
+    "LOD0": 941,
+    "LOD1": 941,
+    "LOD2": 941
+   },
+   "materials": 1,
+   "alphaMask": true,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 45419,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 85742,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 57801,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "parts": [
+    {
+     "name": "grass_bermuda_01_dead_a",
+     "bboxMin": [
+      -0.7237,
+      0.0057,
+      -0.0283
+     ],
+     "bboxMax": [
+      -0.656,
+      0.0305,
+      0.056
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_dead_b",
+     "bboxMin": [
+      -0.6376,
+      0.007,
+      -0.0478
+     ],
+     "bboxMax": [
+      -0.5676,
+      0.0504,
+      0.0072
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_flattened_a",
+     "bboxMin": [
+      -0.7838,
+      0.0095,
+      -0.0711
+     ],
+     "bboxMax": [
+      -0.7399,
+      0.0532,
+      -0.0018
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_medium_a",
+     "bboxMin": [
+      -0.8433,
+      0.0107,
+      -0.0245
+     ],
+     "bboxMax": [
+      -0.8047,
+      0.1085,
+      0.0041
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_medium_b",
+     "bboxMin": [
+      0.6214,
+      0.0104,
+      -0.0066
+     ],
+     "bboxMax": [
+      0.6725,
+      0.085,
+      0.0153
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_medium_c",
+     "bboxMin": [
+      -0.0484,
+      0.0069,
+      -0.0493
+     ],
+     "bboxMax": [
+      0.0086,
+      0.0736,
+      0.0424
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_medium_d",
+     "bboxMin": [
+      0.71,
+      0.0106,
+      -0.0049
+     ],
+     "bboxMax": [
+      0.765,
+      0.1127,
+      0.0114
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_medium_e",
+     "bboxMin": [
+      0.0377,
+      0,
+      -0.0041
+     ],
+     "bboxMax": [
+      0.1037,
+      0.0826,
+      0.0328
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_medium_f",
+     "bboxMin": [
+      0.1427,
+      0.0081,
+      -0.0076
+     ],
+     "bboxMax": [
+      0.1834,
+      0.121,
+      0.0185
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_seedling_a",
+     "bboxMin": [
+      0.216,
+      0.0071,
+      -0.0106
+     ],
+     "bboxMax": [
+      0.2839,
+      0.158,
+      0.035
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_seedling_b",
+     "bboxMin": [
+      0.3358,
+      0.006,
+      -0.0203
+     ],
+     "bboxMax": [
+      0.4124,
+      0.1332,
+      0.029
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_seedling_c",
+     "bboxMin": [
+      0.4514,
+      0.0093,
+      -0.0121
+     ],
+     "bboxMax": [
+      0.4885,
+      0.1016,
+      0.0324
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_seedling_d",
+     "bboxMin": [
+      0.5095,
+      0.0046,
+      -0.012
+     ],
+     "bboxMax": [
+      0.5792,
+      0.1567,
+      0.0711
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_single_a",
+     "bboxMin": [
+      0.8303,
+      0.0089,
+      0.0028
+     ],
+     "bboxMax": [
+      0.8339,
+      0.1583,
+      0.0165
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_single_b",
+     "bboxMin": [
+      0.8397,
+      0.0089,
+      0.0028
+     ],
+     "bboxMax": [
+      0.8433,
+      0.1583,
+      0.0165
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_small_a",
+     "bboxMin": [
+      -0.5526,
+      0.0076,
+      -0.017
+     ],
+     "bboxMax": [
+      -0.4727,
+      0.0399,
+      0.0107
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_small_b",
+     "bboxMin": [
+      -0.3318,
+      0.0116,
+      -0.019
+     ],
+     "bboxMax": [
+      -0.2491,
+      0.0574,
+      0.017
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_small_c",
+     "bboxMin": [
+      -0.2393,
+      0.0092,
+      -0.0234
+     ],
+     "bboxMax": [
+      -0.1853,
+      0.0644,
+      0.0181
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_small_d",
+     "bboxMin": [
+      -0.1363,
+      0.0112,
+      -0.0203
+     ],
+     "bboxMax": [
+      -0.0781,
+      0.0659,
+      0.0132
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_small_e",
+     "bboxMin": [
+      -0.4463,
+      0.0086,
+      -0.0103
+     ],
+     "bboxMax": [
+      -0.4175,
+      0.0994,
+      0.0074
+     ]
+    },
+    {
+     "name": "grass_bermuda_01_small_f",
+     "bboxMin": [
+      -0.3911,
+      0.0062,
+      -0.0138
+     ],
+     "bboxMax": [
+      -0.3555,
+      0.0753,
+      0.0108
+     ]
+    }
+   ]
+  },
+  "dandelion_01": {
+   "source": "https://polyhaven.com/a/dandelion_01",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "license": "CC0-1.0",
+   "category": "shrub",
+   "file": "models/dandelion_01.glb",
+   "bytes": 510192,
+   "bbox": {
+    "min": [
+     -2.1074,
+     0.0002,
+     -0.1289
+    ],
+    "max": [
+     2.1072,
+     0.1714,
+     0.1289
+    ]
+   },
+   "tris": {
+    "source": 54764,
+    "LOD0": 17909,
+    "LOD1": 6989,
+    "LOD2": 1999
+   },
+   "materials": 1,
+   "alphaMask": true,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 85998,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 63606,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 57049,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "parts": [
+    {
+     "name": "dandelion_01_a",
+     "bboxMin": [
+      1.8867,
+      0.0037,
+      -0.1289
+     ],
+     "bboxMax": [
+      2.1072,
+      0.1714,
+      0.1289
+     ]
+    },
+    {
+     "name": "dandelion_01_b",
+     "bboxMin": [
+      0.8867,
+      0.0042,
+      -0.0945
+     ],
+     "bboxMax": [
+      1.0886,
+      0.1199,
+      0.1235
+     ]
+    },
+    {
+     "name": "dandelion_01_c",
+     "bboxMin": [
+      -0.0659,
+      0.0063,
+      -0.0798
+     ],
+     "bboxMax": [
+      0.104,
+      0.1118,
+      0.0874
+     ]
+    },
+    {
+     "name": "dandelion_01_d",
+     "bboxMin": [
+      -1.0393,
+      0.0066,
+      -0.0798
+     ],
+     "bboxMax": [
+      -0.9172,
+      0.0623,
+      0.0637
+     ]
+    },
+    {
+     "name": "dandelion_01_e",
+     "bboxMin": [
+      -2.1074,
+      0.0002,
+      -0.0818
+     ],
+     "bboxMax": [
+      -1.8931,
+      0.0474,
+      0.1233
+     ]
+    }
+   ],
+   "lite": {
+    "file": "models/dandelion_01.lite.glb",
+    "bytes": 324196,
+    "texMaxPx": 512
+   }
+  },
+  "fern_02": {
+   "source": "https://polyhaven.com/a/fern_02",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "license": "CC0-1.0",
+   "category": "shrub",
+   "file": "models/fern_02.glb",
+   "bytes": 909216,
+   "bbox": {
+    "min": [
+     -0.9862,
+     0,
+     -0.8621
+    ],
+    "max": [
+     0.9862,
+     0.4277,
+     0.8621
+    ]
+   },
+   "tris": {
+    "source": 6232,
+    "LOD0": 6232,
+    "LOD1": 6232,
+    "LOD2": 1997
+   },
+   "materials": 1,
+   "alphaMask": true,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 127217,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 605406,
+     "encoding": "uastc"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 76465,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "parts": [
+    {
+     "name": "fern_02_a",
+     "bboxMin": [
+      -0.7557,
+      0.0017,
+      0.2485
+     ],
+     "bboxMax": [
+      -0.2039,
+      0.2886,
+      0.8621
+     ]
+    },
+    {
+     "name": "fern_02_b",
+     "bboxMin": [
+      -0.9862,
+      0,
+      -0.8621
+     ],
+     "bboxMax": [
+      0.0035,
+      0.4277,
+      0.0316
+     ]
+    },
+    {
+     "name": "fern_02_c",
+     "bboxMin": [
+      0.1119,
+      0.0017,
+      -0.8574
+     ],
+     "bboxMax": [
+      0.9862,
+      0.3507,
+      -0.0922
+     ]
+    },
+    {
+     "name": "fern_02_d",
+     "bboxMin": [
+      0.2511,
+      0.017,
+      0.2078
+     ],
+     "bboxMax": [
+      0.8239,
+      0.23,
+      0.801
+     ]
+    }
+   ],
+   "lite": {
+    "file": "models/fern_02.lite.glb",
+    "bytes": 365096,
+    "texMaxPx": 512
+   }
+  },
+  "island_tree_02": {
+   "source": "https://polyhaven.com/a/island_tree_02",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "license": "CC0-1.0",
+   "category": "tree",
+   "file": "models/island_tree_02.glb",
+   "bytes": 4121736,
+   "bbox": {
+    "min": [
+     -2.1038,
+     0,
+     -2.0425
+    ],
+    "max": [
+     2.1038,
+     3.4055,
+     2.0291
+    ]
+   },
+   "tris": {
+    "source": 1072212,
+    "LOD0": 94991,
+    "LOD1": 25020,
+    "LOD2": 7999
+   },
+   "materials": 3,
+   "alphaMask": true,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 221830,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 108533,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 203183,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 110193,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 179747,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 155594,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 223877,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 293756,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 164763,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/island_tree_02.lite.glb",
+    "bytes": 1374508,
+    "texMaxPx": 512
+   }
+  },
+  "rock_moss_set_01": {
+   "source": "https://polyhaven.com/a/rock_moss_set_01",
+   "authors": [
+    "Kless Gyzen"
+   ],
+   "license": "CC0-1.0",
+   "category": "rock",
+   "file": "models/rock_moss_set_01.glb",
+   "bytes": 572840,
+   "bbox": {
+    "min": [
+     -3.999,
+     -0.001,
+     -3.4644
+    ],
+    "max": [
+     4.0005,
+     1.769,
+     3.479
+    ]
+   },
+   "tris": {
+    "source": 52131,
+    "LOD0": 7995,
+    "LOD1": 2995,
+    "LOD2": 795
+   },
+   "materials": 1,
+   "alphaMask": false,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 164653,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 190062,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 86178,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "parts": [
+    {
+     "name": "rock_moss_set_01_rock01",
+     "bboxMin": [
+      -3.999,
+      -0.0005,
+      -3.4644
+     ],
+     "bboxMax": [
+      -1.7627,
+      1.4805,
+      -0.105
+     ]
+    },
+    {
+     "name": "rock_moss_set_01_rock03",
+     "bboxMin": [
+      1.8945,
+      0.2568,
+      -2.7964
+     ],
+     "bboxMax": [
+      4.0005,
+      1.3511,
+      -0.7192
+     ]
+    },
+    {
+     "name": "rock_moss_set_01_rock04",
+     "bboxMin": [
+      -3.7397,
+      -0.001,
+      1.0405
+     ],
+     "bboxMax": [
+      -1.6089,
+      1.769,
+      3.0044
+     ]
+    },
+    {
+     "name": "rock_moss_set_01_rock05",
+     "bboxMin": [
+      -0.7993,
+      0.0879,
+      0.4766
+     ],
+     "bboxMax": [
+      1.019,
+      1.2959,
+      3.479
+     ]
+    },
+    {
+     "name": "rock_moss_set_01_rock06",
+     "bboxMin": [
+      1.5088,
+      0.1357,
+      0.4453
+     ],
+     "bboxMax": [
+      3.6445,
+      1.3882,
+      3.2021
+     ]
+    }
+   ],
+   "lite": {
+    "file": "models/rock_moss_set_01.lite.glb",
+    "bytes": 219264,
+    "texMaxPx": 512
+   }
+  },
+  "pachira_aquatica_01": {
+   "source": "https://polyhaven.com/a/pachira_aquatica_01",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "license": "CC0-1.0",
+   "category": "potted",
+   "file": "models/pachira_aquatica_01.glb",
+   "bytes": 1177700,
+   "bbox": {
+    "min": [
+     -3.4309,
+     0,
+     -0.4993
+    ],
+    "max": [
+     3.4346,
+     1.9038,
+     0.4985
+    ]
+   },
+   "tris": {
+    "source": 76914,
+    "LOD0": 19997,
+    "LOD1": 7932,
+    "LOD2": 2449
+   },
+   "materials": 2,
+   "alphaMask": true,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 74845,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 82640,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 183174,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 136863,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 178363,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 113433,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "parts": [
+    {
+     "name": "pachira_aquatica_01_a",
+     "bboxMin": [
+      -3.4309,
+      0,
+      -0.1838
+     ],
+     "bboxMax": [
+      -2.6907,
+      1.3015,
+      0.4629
+     ]
+    },
+    {
+     "name": "pachira_aquatica_01_b",
+     "bboxMin": [
+      -1.3628,
+      0.0103,
+      -0.124
+     ],
+     "bboxMax": [
+      -0.8606,
+      0.7449,
+      0.4844
+     ]
+    },
+    {
+     "name": "pachira_aquatica_01_c",
+     "bboxMin": [
+      0.4954,
+      0.0115,
+      -0.4651
+     ],
+     "bboxMax": [
+      1.4705,
+      1.1599,
+      0.4604
+     ]
+    },
+    {
+     "name": "pachira_aquatica_01_d",
+     "bboxMin": [
+      2.3801,
+      0.0022,
+      -0.4993
+     ],
+     "bboxMax": [
+      3.4346,
+      1.9038,
+      0.4985
+     ]
+    }
+   ],
+   "lite": {
+    "file": "models/pachira_aquatica_01.lite.glb",
+    "bytes": 565744,
+    "texMaxPx": 512
+   }
+  },
+  "wild_rooibos_bush": {
+   "source": "https://polyhaven.com/a/wild_rooibos_bush",
+   "authors": [
+    "James Ray Cock",
+    "Jenelle van Heerden"
+   ],
+   "license": "CC0-1.0",
+   "category": "shrub",
+   "file": "models/wild_rooibos_bush.glb",
+   "bytes": 893112,
+   "bbox": {
+    "min": [
+     -1.1371,
+     -0.043,
+     -0.4235
+    ],
+    "max": [
+     1.1429,
+     0.5497,
+     0.4205
+    ]
+   },
+   "tris": {
+    "source": 27519,
+    "LOD0": 16927,
+    "LOD1": 6957,
+    "LOD2": 1997
+   },
+   "materials": 1,
+   "alphaMask": true,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 151422,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 136380,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 111383,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "parts": [
+    {
+     "name": "wild_rooibos_bush_a",
+     "bboxMin": [
+      0.4396,
+      -0.0023,
+      -0.4235
+     ],
+     "bboxMax": [
+      1.1429,
+      0.5497,
+      0.4205
+     ]
+    },
+    {
+     "name": "wild_rooibos_bush_b",
+     "bboxMin": [
+      -0.0438,
+      -0.043,
+      -0.1473
+     ],
+     "bboxMax": [
+      0.4845,
+      0.5482,
+      0.3314
+     ]
+    },
+    {
+     "name": "wild_rooibos_bush_c",
+     "bboxMin": [
+      -0.5139,
+      0.0004,
+      -0.1292
+     ],
+     "bboxMax": [
+      -0.0824,
+      0.4519,
+      0.3486
+     ]
+    },
+    {
+     "name": "wild_rooibos_bush_d",
+     "bboxMin": [
+      -0.8427,
+      0.0002,
+      -0.1077
+     ],
+     "bboxMax": [
+      -0.5172,
+      0.4211,
+      0.2762
+     ]
+    },
+    {
+     "name": "wild_rooibos_bush_e",
+     "bboxMin": [
+      -1.1371,
+      0.0013,
+      0.0685
+     ],
+     "bboxMax": [
+      -0.8583,
+      0.3021,
+      0.2377
+     ]
+    }
+   ],
+   "lite": {
+    "file": "models/wild_rooibos_bush.lite.glb",
+    "bytes": 342576,
+    "texMaxPx": 512
+   }
+  },
+  "searsia_burchellii": {
+   "source": "https://polyhaven.com/a/searsia_burchellii",
+   "authors": [
+    "James Ray Cock",
+    "Jenelle van Heerden"
+   ],
+   "license": "CC0-1.0",
+   "category": "tree",
+   "file": "models/searsia_burchellii.glb",
+   "bytes": 2818796,
+   "bbox": {
+    "min": [
+     -4.2432,
+     -0.0078,
+     -2.5537
+    ],
+    "max": [
+     4.1738,
+     3.3281,
+     2.5449
+    ]
+   },
+   "tris": {
+    "source": 616336,
+    "LOD0": 96901,
+    "LOD1": 34988,
+    "LOD2": 7992
+   },
+   "materials": 1,
+   "alphaMask": true,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 159611,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 140417,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 108381,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "parts": [
+    {
+     "name": "searsia_burchellii_large",
+     "bboxMin": [
+      0.0215,
+      0.0078,
+      -2.5537
+     ],
+     "bboxMax": [
+      4.1738,
+      3.3281,
+      2.5449
+     ]
+    },
+    {
+     "name": "searsia_burchellii_medium",
+     "bboxMin": [
+      -3.3442,
+      0.0015,
+      -1.4746
+     ],
+     "bboxMax": [
+      0.4473,
+      2.6348,
+      1.2183
+     ]
+    },
+    {
+     "name": "searsia_burchellii_small",
+     "bboxMin": [
+      -4.2432,
+      -0.0078,
+      -1.3223
+     ],
+     "bboxMax": [
+      -2.5264,
+      1.9819,
+      0.855
+     ]
+    }
+   ],
+   "lite": {
+    "file": "models/searsia_burchellii.lite.glb",
+    "bytes": 967768,
+    "texMaxPx": 512
+   }
+  },
+  "tree_small_02": {
+   "source": "https://polyhaven.com/a/tree_small_02",
+   "authors": [
+    "Rico Cilliers"
+   ],
+   "license": "CC0-1.0",
+   "category": "tree",
+   "file": "models/tree_small_02.glb",
+   "bytes": 4105588,
+   "bbox": {
+    "min": [
+     -1.4504,
+     0,
+     -2.1743
+    ],
+    "max": [
+     1.46,
+     4.6331,
+     2.1577
+    ]
+   },
+   "tris": {
+    "source": 2062487,
+    "LOD0": 109906,
+    "LOD1": 34945,
+    "LOD2": 7987
+   },
+   "materials": 3,
+   "alphaMask": true,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 213636,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 250300,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 142312,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 191800,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 227639,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 184421,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 237281,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 294209,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 204289,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/tree_small_02.lite.glb",
+    "bytes": 1399268,
+    "texMaxPx": 512
+   }
+  },
+  "jacaranda_tree": {
+   "source": "https://polyhaven.com/a/jacaranda_tree",
+   "authors": [
+    "Rob Tuytel",
+    "Rico Cilliers"
+   ],
+   "license": "CC0-1.0",
+   "category": "tree",
+   "file": "models/jacaranda_tree.glb",
+   "bytes": 4158724,
+   "bbox": {
+    "min": [
+     -12.1758,
+     0,
+     -9.4922
+    ],
+    "max": [
+     12.2266,
+     19.5566,
+     9.5703
+    ]
+   },
+   "tris": {
+    "source": 3748776,
+    "LOD0": 80830,
+    "LOD1": 34579,
+    "LOD2": 7806
+   },
+   "materials": 3,
+   "alphaMask": true,
+   "alphaBlend": false,
+   "textures": [
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 223739,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 106234,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 164763,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 230572,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      512,
+      512
+     ],
+     "bytes": 99231,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 224445,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "baseColor",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 211884,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "normal",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 219826,
+     "encoding": "etc1s"
+    },
+    {
+     "slot": "orm",
+     "px": [
+      1024,
+      1024
+     ],
+     "bytes": 97210,
+     "encoding": "etc1s"
+    }
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_texture_basisu"
+   ],
+   "lite": {
+    "file": "models/jacaranda_tree.lite.glb",
+    "bytes": 1594580,
+    "texMaxPx": 512
+   }
+  }
+ }
+}

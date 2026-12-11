@@ -358,7 +358,16 @@ function boot(): void {
     const app = new App();
     // The writable handle exists on the development server only; a production build never exposes it.
     if (import.meta.env.DEV) (window as unknown as { __app: App }).__app = app;
-    bootEl.remove();
+    // Hold the title screen back until the opening scene has its materials and models (bounded wait).
+    const base = text.textContent ?? '';
+    const a = app.view.assets;
+    a.onProgress = () => {
+      if (!bootEl.isConnected) return;
+      const p = a.progress, pct = p.total ? Math.round(((p.done + p.failed) / p.total) * 100) : 0;
+      text.textContent = `${base} ${pct}%`;
+    };
+    const timeout = new Promise<void>((res) => setTimeout(res, 45000));
+    void Promise.race([app.view.ready, timeout]).then(() => bootEl.remove());
   } catch (e) { fail('loadFail', e); }
 }
 void HALF_PI; void nextMode;

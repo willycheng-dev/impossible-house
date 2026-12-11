@@ -318,6 +318,8 @@ await test('resetting a chapter over and over does not accumulate GPU resources'
   await page.click('#m-start');
   await page.waitForFunction(() => window.__ih.state().screen === 'playing');
   const mem = () => page.evaluate(() => { const s = window.__ih.stats(); return { ...s.memory, programs: s.programs }; });
+  // The art library streams in room by room after Start; counts are only comparable once that has finished.
+  await page.waitForFunction(() => window.__ih.stats().assets.complete, null, { timeout: 300000 });
   const once = async () => {
     await page.keyboard.press('Escape'); await page.waitForSelector('#p-reset');
     await page.click('#p-reset'); await page.click('#k-yes');

@@ -28,7 +28,7 @@ export async function launch({ width = 800, height = 450, quality = 'low', profi
   }, [profile, quality, lang ?? null, true, save ?? null, allowLock]);
   const url = `${base}?bridge=1&profile=${profile}${extra}`;
   await page.goto(url);
-  await page.waitForFunction(() => typeof window.__ih === 'object' && !document.getElementById('boot'));
+  await page.waitForFunction(() => typeof window.__ih === 'object' && !document.getElementById('boot'), null, { timeout: 240000 });
   return { browser, context, page, errors, url };
 }
 

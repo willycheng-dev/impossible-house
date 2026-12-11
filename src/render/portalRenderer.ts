@@ -33,6 +33,8 @@ export class PortalRenderer {
   stats: PortalStats = { passes: 0, calls: 0, triangles: 0, hazed: 0, culled: 0 };
   /** Called whenever a room is about to be drawn so lighting can be switched. */
   onRoom: (roomId: string) => void = () => {};
+  /** Sky rotation (radians about +Y) for a room, so the panorama's sun sits where that room's sun is. */
+  skyYaw: (roomId: string) => number = () => 0;
 
   private readonly aux = new THREE.Scene();
   private readonly auxCam = new THREE.Camera();
@@ -77,10 +79,33 @@ export class PortalRenderer {
     const triGeo = new THREE.BufferGeometry();
     triGeo.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
     const vs = (z: string) => `void main(){ gl_Position = vec4(position.xy, ${z}, 1.0); }`;
+    // Background: the sky panorama looked up per pixel from the view ray (flat room colour until it has loaded).
+    // The ray comes from the ordinary projection, which shares its x, y and w rows with the oblique one, so
+    // the sky is immune to the skewed far plane of portal passes.
     this.bgMat = new THREE.ShaderMaterial({
-      uniforms: { color: { value: new THREE.Color() } },
-      vertexShader: vs('1.0'),
-      fragmentShader: 'uniform vec3 color; void main(){ gl_FragColor = vec4(color, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}',
+      uniforms: {
+        color: { value: new THREE.Color() }, sky: { value: null }, useSky: { value: 0 }, yaw: { value: 0 },
+        invProj: { value: new THREE.Matrix4() }, camRot: { value: new THREE.Matrix3() },
+      },
+      vertexShader: 'varying vec2 vNdc; void main(){ vNdc = position.xy; gl_Position = vec4(position.xy, 1.0, 1.0); }',
+      fragmentShader: `uniform vec3 color; uniform sampler2D sky; uniform float useSky; uniform float yaw; uniform mat4 invProj; uniform mat3 camRot; varying vec2 vNdc;
+        void main(){
+          vec3 c = color;
+          if (useSky > 0.5) {
+            vec4 v = invProj * vec4(vNdc, 1.0, 1.0);
+            vec3 d = normalize(camRot * (v.xyz / v.w));
+            float az = atan(d.z, d.x) + yaw;
+            vec2 uv = vec2(az * 0.15915494 + 0.5, asin(clamp(d.y, -1.0, 1.0)) * 0.31830989 + 0.5);
+            // Explicit gradients: the azimuth wraps, which would otherwise pick the smallest mip along the seam.
+            float lod = clamp(log2(max(length(dFdx(d)), length(dFdy(d))) * 652.0), 0.0, 6.0);
+            c = textureLod(sky, uv, lod).rgb;
+            gl_FragColor = vec4(c, 1.0);
+          } else {
+            gl_FragColor = vec4(c, 1.0);
+            #include <tonemapping_fragment>
+          }
+          #include <colorspace_fragment>
+        }`,
       depthFunc: THREE.AlwaysDepth, depthWrite: true, ...st, stencilZPass: THREE.KeepStencilOp,
     });
     this.cleanMat = new THREE.ShaderMaterial({
@@ -89,6 +114,11 @@ export class PortalRenderer {
     });
     this.tri = new THREE.Mesh(triGeo, this.bgMat);
     for (const o of [this.volume, this.front, this.tri]) { o.frustumCulled = false; o.matrixAutoUpdate = false; }
+  }
+
+  /** Use an equirectangular sRGB panorama as the background of every room. */
+  setSky(tex: THREE.Texture | null): void {
+    this.bgMat.uniforms.sky!.value = tex; this.bgMat.uniforms.useSky!.value = tex ? 1 : 0;
   }
 
   private camAt(level: number): THREE.PerspectiveCamera {
@@ -174,6 +204,7 @@ export class PortalRenderer {
     r.setScissorTest(true);
     this.scissor(FULL);
     this.base.copy(camera.projectionMatrix); this.near = camera.near;
+    (this.bgMat.uniforms.invProj!.value as THREE.Matrix4).copy(camera.projectionMatrixInverse);
     this.renderRoom(room, camera, 0, null, FULL);
     r.setScissorTest(false);
   }
@@ -209,7 +240,10 @@ export class PortalRenderer {
     this.stats.passes++;
     const enter = () => { this.showOnly(roomId); this.mats.setStencilLevel(level); };
     enter();
-    (this.bgMat.uniforms.color!.value as THREE.Color).setHex(room.light.bg);
+    const bu = this.bgMat.uniforms;
+    (bu.color!.value as THREE.Color).setHex(room.light.bg);
+    bu.yaw!.value = this.skyYaw(roomId);
+    (bu.camRot!.value as THREE.Matrix3).setFromMatrix4(cam.matrixWorld);
     this.draw(this.tri, this.bgMat, level, this.auxCam);
     cam.layers.set(LAYER_OPAQUE);
     r.render(this.scene, cam); this.count();
