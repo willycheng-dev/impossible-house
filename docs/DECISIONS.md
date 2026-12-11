@@ -76,9 +76,60 @@ Changing quality resizes the drawing buffer only; the world and progress are unt
 
 ## 11. Assets and audio
 
-- Everything is procedural: geometry from level data, textures drawn to canvases at start-up, sounds synthesised with Web Audio. No downloads after the JS/CSS bundle, so sub-path and offline hosting just work.
-- System font stack (no web fonts); Traditional Chinese uses the platform's CJK font.
+- **Level layout, architecture and puzzle props** are generated from level data at start-up, now with a small modelling kit
+  (`src/render/geo.ts`: bevelled boxes, swept moulding profiles, lathe-turned profiles, tubes, extruded outlines) instead of
+  raw boxes and cylinders. Box UVs are in world metres so scanned textures keep their real scale on every piece.
+- **Vegetation, props, textures, sky and light probes** are Poly Haven CC0 scans, converted by `tools/art/` and streamed from
+  `public/art/` (see section 13). Same origin, relative paths: sub-path hosting still works. The game needs the network
+  until the last room has streamed in; after that nothing more is requested.
+- Sounds are synthesised with Web Audio. System font stack (no web fonts); Traditional Chinese uses the platform's CJK font.
 
 ## 12. Test bridge
 
 - `window.__ih` exists only in dev or with `?bridge=1`. It is **read-only** (state, endpoint frames, renderer statistics, build id). The bots play with real key, mouse and touch events; nothing in the bridge can move the player or set progress.
+
+## 13. Art pipeline and rendering of the art
+
+**Rule that protects the game:** art never changes the simulation. Colliders, doors, sockets and dials are locked by
+`tests/collision-lock.test.ts` to the data of the previous release (commit `d01ebf1`). Scanned props are therefore placed
+only on or inside volumes that already had a collider, flat against walls, or as walk-through ground cover. Furniture the
+player bumps into or puts the box on (benches, tables, plinths, shelving) stays kit-built to the exact collider.
+
+**Sources, in the order the brief asks for:** scans and game-ready assets first (Poly Haven, CC0 — the only asset host the
+build environment was allowed to reach), kit-built geometry second, plain primitives only for shapes that are plain
+(glass panes, contact-shadow quads). Nothing bought, no paid API, nothing of unknown origin.
+
+**Pipeline (`tools/art/`, repeatable):** fetch → Blender (`bpy`, headless) import, weld, re-origin, three LODs → gltf-transform
+(materials rebuilt from the source maps, ORM packing, KTX2 / Basis, Meshopt) → validation by reading the written file back →
+`public/art/manifest.json`. Trees simplify wood and foliage separately so trunks stay tubes. Each model also gets a *lite*
+file (LOD1 + LOD2, textures ≤ 512 px) for phones and the Low tier. `prune.mjs` drops what the levels do not place;
+`report.mjs` writes `docs/ASSET_MANIFEST.md`.
+
+**Run time:**
+- `AssetStore` loads KTX2 textures, Meshopt GLBs and HDRIs with at most four requests in flight; the courtyard and hall load
+  before the title screen is released (bounded at 45 s), the other rooms stream in chapter order.
+- Placed models are `THREE.LOD`s; ground cover and backdrop trees are `InstancedMesh` batches. Room shells stay merged per material.
+- Image-based light from two HDRIs (sky outdoors with the sun disc clamped, a stone interior indoors) through PMREM; the sun
+  itself stays a directional light with the per-room baked shadow map from section 10. The visible sky is a panorama drawn
+  by the portal background pass, so it is correct through doors.
+- Foliage: alpha-tested with alpha-to-coverage under MSAA, wind in the vertex shader scaled by height, and a thin-leaf
+  transmission term for back-lit leaves.
+- Exterior masonry and lawn get a world-space tonal variation and ground-level grime in the shader, so large tiled
+  surfaces do not read as a repeat.
+- Tone mapping is the Khronos PBR Neutral curve with sRGB output. There is **no bloom, depth of field, fog or vignette**: nothing is
+  available to hide a weak model behind.
+- **No screen-space ambient occlusion.** Portals are drawn by stencil recursion straight into the back buffer; SSAO needs a
+  resolved depth buffer for the whole frame and a blur pass, which would have to be clipped per portal. Contact shading is
+  authored instead: strips along wall bases, blobs under furniture and pots, AO maps on scanned assets.
+
+**Tiers:**
+
+| | models | tiling textures | detail maps | LOD distances | scatter |
+|---|---|---|---|---|---|
+| Auto / High, desktop | full files | 1024² | colour + normal + ARM | ×1.0 | LOD1, full count |
+| Balanced, desktop | full files | 1024² | colour + normal + ARM | ×0.7 | LOD1, full count |
+| Low (chosen before start-up) | lite files | 512² | colour only | ×0.5, never LOD0, trees always LOD2 | coarsest level, backdrop halved |
+| Touch devices, any tier | lite files | 512² | as the tier says | never LOD0, trees always LOD2 | coarsest level, backdrop halved |
+
+Which files a session downloads is decided at start-up; switching tier in the settings changes everything else at once and
+the file set on the next load.

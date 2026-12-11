@@ -5,7 +5,7 @@
 - **Level layout, architecture, doors, furniture and puzzle props** – generated at start-up from the level data in `src/levels/`
   with the modelling kit in `src/render/geo.ts` and `src/render/props.ts`. Made for this project.
 - **Models, tiling PBR textures, HDR environments and the sky** – [Poly Haven](https://polyhaven.com), all **CC0-1.0**
-  (public domain dedication). 39 models, 21 texture sets, 2 HDRIs, 1 sky panorama. They are converted
+  (public domain dedication). 38 models, 21 texture sets, 2 HDRIs, 1 sky panorama. They are converted
   (LODs, Meshopt, KTX2) by `tools/art/` and shipped under `public/art/`. The full list with source links, authors, sizes and
   where each one is used is in [`docs/ASSET_MANIFEST.md`](docs/ASSET_MANIFEST.md); the same data is in `public/art/manifest.json`.
 - **Symbols and labels** – inline SVG / canvas drawings written for this project (`src/render/symbols.ts`).
@@ -25,7 +25,7 @@ CC0 does not require attribution. Thank you all the same:
 - **Dario Barresi** – floor_pavement
 - **Dimitrios Savva** – oak_wood_planks
 - **Greg Zaal** – kloofendal_43d_clear_puresky
-- **James Ray Cock** – antique_ceramic_vase_01, ceramic_vase_01, ceramic_vase_02, ceramic_vase_03, flower_gazania, hanging_picture_frame_01, hanging_picture_frame_02, hanging_picture_frame_03, ornate_mirror_01, potted_plant_04, searsia_burchellii, wild_rooibos_bush, wine_barrel_01, wooden_bucket_01, wooden_crate_02, wooden_lantern_01
+- **James Ray Cock** – antique_ceramic_vase_01, ceramic_vase_01, ceramic_vase_02, ceramic_vase_03, flower_gazania, hanging_picture_frame_02, hanging_picture_frame_03, ornate_mirror_01, potted_plant_04, searsia_burchellii, wild_rooibos_bush, wine_barrel_01, wooden_bucket_01, wooden_crate_02, wooden_lantern_01
 - **Jenelle van Heerden** – flower_gazania, herringbone_parquet, oak_veneer_01, rock_07, searsia_burchellii, walnut_veneer, wild_rooibos_bush
 - **Jurita Burger** – wooden_crate_02
 - **Kirill Sannikov** – Chandelier_02

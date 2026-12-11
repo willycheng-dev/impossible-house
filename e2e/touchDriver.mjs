@@ -12,7 +12,7 @@ export class TouchDriver {
 
   fmt(t) { return { x: t.x, y: t.y, id: t.id, radiusX: 8, radiusY: 8, force: 1 }; }
   all() { return [this.stick, this.look].filter(Boolean).map((t) => this.fmt(t)); }
-  note(s) { (this.trace ??= []).push(s); if (this.trace.length > 60) this.trace.shift(); }
+  note(s) { (this.trace ??= []).push(s); if (this.trace.length > 160) this.trace.shift(); }
 
   /** A new finger goes down (the others stay where they are). */
   async down(finger) {
@@ -62,27 +62,40 @@ export class TouchDriver {
 
   async step({ forward, brief = false, dyaw, dpitch, interact }) {
     const s = await this.state();
+    // The stick is analog: full push to walk, a gentle push for the last short steps up to a spot
+    // (what a thumb does when lining up with something), so a late frame cannot carry the player past it.
+    const push = brief ? 24 : 72;
+    // Order matters when frames are slow: every touch event dispatched here waits for the page to take it, which can
+    // be a frame or more each. Anything done between pushing the stick and reading the state is time spent walking
+    // blind, so the look finger is handled first and the stick last. If the look finger has run out of room and must
+    // be lifted and put down again (three more events), the thumb lets go of the stick for that step.
+    let dx = 0, dy = 0, regrab = false;
+    if (dyaw !== 0 || dpitch !== 0) {
+      this.fx += -dyaw / s.lookScale; this.fy += -dpitch / s.lookScale;
+      dx = Math.round(this.fx); dy = Math.round(this.fy);
+      this.fx -= dx; this.fy -= dy;
+      const out = (x, y) => x < this.w * 0.5 + 12 || x > this.w - 14 || y < 70 || y > this.h - 20;
+      regrab = (dx !== 0 || dy !== 0) && (!this.look || out(this.look.x + dx, this.look.y + dy));
+    }
+    if (this.stick && (!forward || regrab)) { const f = this.stick; this.stick = null; await this.up(f); }
+    if (dx !== 0 || dy !== 0) {
+      if (regrab) {
+        if (this.look) { const f = this.look; this.look = null; await this.up(f); }      // lift, reposition, touch down again
+        this.look = { ...this.lookHome, id: this.nextId++ };
+        await this.down(this.look);
+      }
+      this.look.x += dx; this.look.y += dy;
+      await this.move();
+      if (this.stick) this.multiTouchSteps++;
+    }
     if (forward && !this.stick) {
       this.stick = { ...this.stickHome, id: this.nextId++ };
       await this.down(this.stick);
-      this.stick.y -= 72;                // push the stick fully forward
+      this.stick.y -= push; this.push = push;
       await this.move();
-    } else if (!forward && this.stick) { const f = this.stick; this.stick = null; await this.up(f); }
-    if (dyaw !== 0 || dpitch !== 0) {
-      this.fx += -dyaw / s.lookScale; this.fy += -dpitch / s.lookScale;
-      const dx = Math.round(this.fx), dy = Math.round(this.fy);
-      this.fx -= dx; this.fy -= dy;
-      if (dx !== 0 || dy !== 0) {
-        const out = (x, y) => x < this.w * 0.5 + 12 || x > this.w - 14 || y < 70 || y > this.h - 20;
-        if (!this.look || out(this.look.x + dx, this.look.y + dy)) {
-          if (this.look) { const f = this.look; this.look = null; await this.up(f); }      // lift, reposition, touch down again
-          this.look = { ...this.lookHome, id: this.nextId++ };
-          await this.down(this.look);
-        }
-        this.look.x += dx; this.look.y += dy;
-        await this.move();
-        if (this.stick) this.multiTouchSteps++;
-      }
+    } else if (forward && this.push !== push) {
+      this.stick.y = this.stickHome.y - push; this.push = push;
+      await this.move();
     }
     if (interact) await this.tapUse();
     this.cache = await this.page.evaluate((t0) => new Promise((res, rej) => {
@@ -97,7 +110,7 @@ export class TouchDriver {
       requestAnimationFrame(poll);
     }), s.tick);
     if (brief && this.stick) { const f = this.stick; this.stick = null; await this.up(f); }   // a short push of the stick
-    this.note(`  -> tick ${this.cache.tick} speed ${this.cache.speed.toFixed(2)} room ${this.cache.room} fwd=${forward}`);
+    this.note(`  -> tick ${this.cache.tick} speed ${this.cache.speed.toFixed(2)} room ${this.cache.room} at ${this.cache.pos.x.toFixed(2)},${this.cache.pos.z.toFixed(2)} fwd=${forward}${brief ? ' (gentle)' : ''}`);
     this.steps++;
   }
 }

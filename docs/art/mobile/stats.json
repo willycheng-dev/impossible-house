@@ -1,0 +1,365 @@
+[
+ {
+  "name": "01-court-spawn",
+  "passes": 3,
+  "calls": 256,
+  "triangles": 309753,
+  "frameMs": 366.59999999999854,
+  "memory": {
+   "geometries": 351,
+   "textures": 235
+  }
+ },
+ {
+  "name": "02-court-house-front",
+  "passes": 3,
+  "calls": 236,
+  "triangles": 265645,
+  "frameMs": 483.3000000000029,
+  "memory": {
+   "geometries": 351,
+   "textures": 235
+  }
+ },
+ {
+  "name": "03-court-door-close",
+  "passes": 4,
+  "calls": 252,
+  "triangles": 249726,
+  "frameMs": 550,
+  "memory": {
+   "geometries": 358,
+   "textures": 238
+  }
+ },
+ {
+  "name": "04-court-bench-tree",
+  "passes": 1,
+  "calls": 76,
+  "triangles": 119191,
+  "frameMs": 266.6999999999971,
+  "memory": {
+   "geometries": 358,
+   "textures": 238
+  }
+ },
+ {
+  "name": "05-court-tree-close",
+  "passes": 1,
+  "calls": 67,
+  "triangles": 97960,
+  "frameMs": 333.29999999998836,
+  "memory": {
+   "geometries": 358,
+   "textures": 238
+  }
+ },
+ {
+  "name": "06-court-panorama",
+  "passes": 2,
+  "calls": 256,
+  "triangles": 303221,
+  "frameMs": 316.70000000001164,
+  "memory": {
+   "geometries": 363,
+   "textures": 238
+  }
+ },
+ {
+  "name": "07-court-panorama-back",
+  "passes": 1,
+  "calls": 152,
+  "triangles": 204485,
+  "frameMs": 250.10000000000582,
+  "memory": {
+   "geometries": 364,
+   "textures": 238
+  }
+ },
+ {
+  "name": "08-court-house-side-door",
+  "passes": 1,
+  "calls": 125,
+  "triangles": 164190,
+  "frameMs": 233.3000000000029,
+  "memory": {
+   "geometries": 364,
+   "textures": 238
+  }
+ },
+ {
+  "name": "10-hall-entry",
+  "passes": 4,
+  "calls": 162,
+  "triangles": 121912,
+  "frameMs": 133.3000000000029,
+  "memory": {
+   "geometries": 373,
+   "textures": 247
+  }
+ },
+ {
+  "name": "11-hall-moon",
+  "passes": 3,
+  "calls": 123,
+  "triangles": 115173,
+  "frameMs": 133.1999999999971,
+  "memory": {
+   "geometries": 374,
+   "textures": 247
+  }
+ },
+ {
+  "name": "12-hall-windows",
+  "passes": 1,
+  "calls": 52,
+  "triangles": 72377,
+  "frameMs": 66.69999999999709,
+  "memory": {
+   "geometries": 374,
+   "textures": 247
+  }
+ },
+ {
+  "name": "13-hall-gallery-from-below",
+  "passes": 4,
+  "calls": 137,
+  "triangles": 118897,
+  "frameMs": 83.30000000000291,
+  "memory": {
+   "geometries": 382,
+   "textures": 249
+  }
+ },
+ {
+  "name": "14-hall-bench-column-close",
+  "passes": 1,
+  "calls": 24,
+  "triangles": 54915,
+  "frameMs": 50,
+  "memory": {
+   "geometries": 382,
+   "textures": 249
+  }
+ },
+ {
+  "name": "15-hall-gallery-down",
+  "passes": 2,
+  "calls": 90,
+  "triangles": 96748,
+  "frameMs": 99.89999999999418,
+  "memory": {
+   "geometries": 382,
+   "textures": 249
+  }
+ },
+ {
+  "name": "16-hall-gallery-along",
+  "passes": 3,
+  "calls": 128,
+  "triangles": 115049,
+  "frameMs": 100,
+  "memory": {
+   "geometries": 382,
+   "textures": 249
+  }
+ },
+ {
+  "name": "17-hall-planter-close",
+  "passes": 1,
+  "calls": 32,
+  "triangles": 53373,
+  "frameMs": 66.79999999998836,
+  "memory": {
+   "geometries": 382,
+   "textures": 249
+  }
+ },
+ {
+  "name": "20-corA",
+  "passes": 1,
+  "calls": 31,
+  "triangles": 29023,
+  "frameMs": 50,
+  "memory": {
+   "geometries": 384,
+   "textures": 249
+  }
+ },
+ {
+  "name": "21-corA-turn",
+  "passes": 2,
+  "calls": 53,
+  "triangles": 31452,
+  "frameMs": 50,
+  "memory": {
+   "geometries": 388,
+   "textures": 250
+  }
+ },
+ {
+  "name": "22-corB",
+  "passes": 1,
+  "calls": 30,
+  "triangles": 29634,
+  "frameMs": 50,
+  "memory": {
+   "geometries": 388,
+   "textures": 250
+  }
+ },
+ {
+  "name": "30-m3",
+  "passes": 4,
+  "calls": 165,
+  "triangles": 74174,
+  "frameMs": 66.69999999998254,
+  "memory": {
+   "geometries": 419,
+   "textures": 262
+  }
+ },
+ {
+  "name": "31-m3-table-close",
+  "passes": 4,
+  "calls": 159,
+  "triangles": 68981,
+  "frameMs": 66.69999999998254,
+  "memory": {
+   "geometries": 419,
+   "textures": 262
+  }
+ },
+ {
+  "name": "32-s3-plinth",
+  "passes": 3,
+  "calls": 113,
+  "triangles": 55213,
+  "frameMs": 66.79999999998836,
+  "memory": {
+   "geometries": 420,
+   "textures": 262
+  }
+ },
+ {
+  "name": "33-s3-box-close",
+  "passes": 2,
+  "calls": 56,
+  "triangles": 19146,
+  "frameMs": 50,
+  "memory": {
+   "geometries": 420,
+   "textures": 262
+  }
+ },
+ {
+  "name": "34-s3-pedestal-gate",
+  "passes": 4,
+  "calls": 108,
+  "triangles": 35184,
+  "frameMs": 83.29999999998836,
+  "memory": {
+   "geometries": 420,
+   "textures": 262
+  }
+ },
+ {
+  "name": "40-m4",
+  "passes": 3,
+  "calls": 110,
+  "triangles": 35520,
+  "frameMs": 66.60000000000582,
+  "memory": {
+   "geometries": 440,
+   "textures": 268
+  }
+ },
+ {
+  "name": "41-m4-dial-close",
+  "passes": 3,
+  "calls": 102,
+  "triangles": 36156,
+  "frameMs": 66.60000000000582,
+  "memory": {
+   "geometries": 440,
+   "textures": 268
+  }
+ },
+ {
+  "name": "42-st4-storeroom",
+  "passes": 1,
+  "calls": 55,
+  "triangles": 116594,
+  "frameMs": 99.89999999999418,
+  "memory": {
+   "geometries": 451,
+   "textures": 289
+  }
+ },
+ {
+  "name": "43-st4-shelf-close",
+  "passes": 1,
+  "calls": 34,
+  "triangles": 90041,
+  "frameMs": 83.39999999999418,
+  "memory": {
+   "geometries": 451,
+   "textures": 289
+  }
+ },
+ {
+  "name": "44-tg4",
+  "passes": 3,
+  "calls": 123,
+  "triangles": 43139,
+  "frameMs": 66.69999999998254,
+  "memory": {
+   "geometries": 461,
+   "textures": 292
+  }
+ },
+ {
+  "name": "50-h5",
+  "passes": 2,
+  "calls": 85,
+  "triangles": 30176,
+  "frameMs": 50.10000000000582,
+  "memory": {
+   "geometries": 461,
+   "textures": 292
+  }
+ },
+ {
+  "name": "51-p5",
+  "passes": 2,
+  "calls": 54,
+  "triangles": 34078,
+  "frameMs": 50,
+  "memory": {
+   "geometries": 469,
+   "textures": 294
+  }
+ },
+ {
+  "name": "52-s5",
+  "passes": 1,
+  "calls": 37,
+  "triangles": 8333,
+  "frameMs": 50,
+  "memory": {
+   "geometries": 469,
+   "textures": 294
+  }
+ },
+ {
+  "name": "53-g5",
+  "passes": 2,
+  "calls": 100,
+  "triangles": 106779,
+  "frameMs": 66.70000000001164,
+  "memory": {
+   "geometries": 469,
+   "textures": 294
+  }
+ }
+]

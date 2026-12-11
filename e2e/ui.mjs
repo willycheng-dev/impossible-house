@@ -9,7 +9,7 @@ const results = [];
 let current = '';
 const check = (cond, what) => { results.push({ test: current, what, ok: !!cond }); if (!cond) console.error(`  ✗ ${current}: ${what}`); };
 const state = (page) => page.evaluate(() => window.__ih.state());
-const ready = (page) => page.waitForFunction(() => typeof window.__ih === 'object' && !document.getElementById('boot'));
+const ready = (page) => page.waitForFunction(() => typeof window.__ih === 'object' && !document.getElementById('boot'), null, { timeout: 240000 });
 const SAVE = 'impossible-house.save.v1.', SET = 'impossible-house.settings.v1.';
 
 async function test(name, fn) {
@@ -121,10 +121,15 @@ await test('reset chapter, reload/continue and new game', async () => {
   const bot = new Bot(d);
   await bot.through('court.entry');
   await bot.goTo(-3, 4);
-  await bot.idle(40);
   await d.release();
-  const a = await state(page);
-  const saved = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)), SAVE + 'ui-save');
+  // Standing still in a safe spot is checkpointed within eight seconds of game time; wait for that save
+  // (game time runs slower than the wall clock under software rendering).
+  const readSave = () => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), SAVE + 'ui-save');
+  let a = await state(page), saved = await readSave();
+  for (let i = 0; i < 120 && !(saved && saved.player.room === a.room && Math.hypot(saved.player.pos.x - a.pos.x, saved.player.pos.z - a.pos.z) < 0.05); i++) {
+    await page.waitForTimeout(500);
+    a = await state(page); saved = await readSave();
+  }
   check(saved && saved.player.room === 'hall', 'a checkpoint was written inside the hall');
   check(saved && saved.schemaVersion === 1 && typeof saved.build === 'string', 'save carries schema version and build id');
   await page.reload(); await ready(page);
@@ -219,8 +224,9 @@ await test('losing focus releases held keys', async () => {
   await page.keyboard.down('KeyW'); await page.waitForTimeout(600);
   check((await state(page)).speed > 1, 'walking');
   await page.evaluate(() => window.dispatchEvent(new Event('blur')));
-  await page.waitForTimeout(900);
-  check((await state(page)).speed < 0.05, 'stops when the window loses focus, although the key was never released');
+  // Coasting to a stop takes game time, and game time runs slower than the wall clock when frames are long.
+  const stopped = await page.waitForFunction(() => window.__ih.state().speed < 0.05, null, { timeout: 15000 }).then(() => true, () => false);
+  check(stopped, 'stops when the window loses focus, although the key was never released');
   await page.keyboard.up('KeyW');
   await browser.close();
 });
@@ -333,9 +339,12 @@ await test('resetting a chapter over and over does not accumulate GPU resources'
   check(b.geometries === a.geometries && b.textures === a.textures && b.programs === a.programs, `counts unchanged after 6 more resets: ${JSON.stringify(a)} -> ${JSON.stringify(b)}`);
   // Quality changes resize the drawing buffer; they must not rebuild the scene either.
   await page.keyboard.press('Escape'); await page.waitForSelector('#p-set'); await page.click('#p-set');
-  const cycle = async () => { for (const q of ['balanced', 'low', 'auto', 'low']) { await page.click(`[data-q="${q}"]`); await page.waitForTimeout(300); } return mem(); };
+  const frames = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null)))));
+  const cycle = async () => { for (const q of ['balanced', 'low', 'auto', 'low']) { await page.click(`[data-q="${q}"]`); await frames(); await page.waitForTimeout(300); } return mem(); };
   const c1 = await cycle(), c2 = await cycle(), c3 = await cycle();
-  check(c1.geometries === a.geometries, `quality switching keeps the scene geometry (${c1.geometries})`);
+  // A tier that draws a coarser or finer level of detail uploads those meshes the first time they are drawn;
+  // after one full cycle every level in view has been seen, and nothing may grow from then on.
+  check(c2.geometries === c1.geometries && c3.geometries === c1.geometries, `quality switching keeps the scene geometry (${a.geometries} before, ${c1.geometries} -> ${c3.geometries} over three cycles)`);
   // The first switch away from Low creates the shadow/environment textures once; after that nothing may grow.
   check(c2.textures === c1.textures && c3.textures === c1.textures && c3.programs === c2.programs, `repeated quality cycles are stable: ${JSON.stringify(c1)} -> ${JSON.stringify(c3)}`);
   const maps = async (q) => { await page.click(`[data-q="${q}"]`); await page.waitForTimeout(300); return page.evaluate(() => window.__ih.stats().shadowMaps); };

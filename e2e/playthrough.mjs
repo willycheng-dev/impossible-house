@@ -24,7 +24,7 @@ const t0 = Date.now();
 const { browser, context, page, errors } = await launch({ width, height, quality, lang, touch, profile: `e2e-${input}-${width}`, ...(video ? { video } : {}) });
 const timeline = [];
 const log = (s) => { timeline.push({ t: (Date.now() - t0) / 1000, what: s.trim() }); console.log(`[${((Date.now() - t0) / 1000).toFixed(0).padStart(4)}s] ${s}`); };
-const fail = async (msg) => { console.error('FAIL: ' + msg); await page.screenshot({ path: `${shots}/FAILED.png` }).catch(() => {}); await browser.close(); process.exit(1); };
+const fail = async (msg) => { if (globalThis.__driver?.trace) console.error('last driver steps:\n' + globalThis.__driver.trace.join('\n')); console.error('FAIL: ' + msg); await page.screenshot({ path: `${shots}/FAILED.png` }).catch(() => {}); await browser.close(); process.exit(1); };
 const press = (sel) => (touch ? page.tap(sel) : page.click(sel));
 const st = () => page.evaluate(() => window.__ih.state());
 const playing = () => page.waitForFunction(() => window.__ih.state().screen === 'playing');
@@ -106,7 +106,7 @@ try {
 
     // The save written during play must bring a reload back to a finished game, not a fresh one.
     await page.reload();
-    await page.waitForFunction(() => typeof window.__ih === 'object' && !document.getElementById('boot'));
+    await page.waitForFunction(() => typeof window.__ih === 'object' && !document.getElementById('boot'), null, { timeout: 240000 });
     if (!(await page.locator('#m-new').count())) await fail('no Continue after reload');
     await press('#m-start');
     await playing();

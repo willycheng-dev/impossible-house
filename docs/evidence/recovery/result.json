@@ -1,7 +1,7 @@
 {
   "result": "PASS",
-  "date": "2026-12-09T15:51:16.579Z",
-  "build": "7dcc334-2026-12-09",
+  "date": "2026-12-11T02:29:39.162Z",
+  "build": "a51a567-2026-12-11",
   "viewport": "800x450",
   "stage": "c5.needPickup",
   "hints": [
@@ -51,6 +51,6 @@
       "what": "no page errors"
     }
   ],
-  "wallSeconds": 235,
-  "gameTicks": 13951
+  "wallSeconds": 509,
+  "gameTicks": 27578
 }

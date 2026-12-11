@@ -49,7 +49,32 @@ npm run build
 npm run preview
 ```
 
-預覽在 <http://127.0.0.1:4173/>。`dist/` 是純靜態檔案（一個 HTML、一個 JS、一個 CSS，合計約 730 KB，gzip 後約 196 KB），所有路徑都是相對路徑，可以直接放在任何靜態主機的根目錄或子路徑下，不需要後端，載入後可離線遊玩。
+預覽在 <http://127.0.0.1:4173/>。`dist/` 是純靜態檔案：程式（HTML、JS、CSS，約 1 MB）加上 `art/` 美術資源。所有路徑都是相對路徑，可以直接放在任何靜態主機的根目錄或子路徑下，不需要後端。美術資源會依房間串流下載（庭院與大廳先載入，其餘依章節順序）；全部載入後不再發出任何請求。下載量見 [`docs/art/QUALITY_REPORT.md`](docs/art/QUALITY_REPORT.md)。
+
+## 美術資源
+
+模型、PBR 貼圖、HDRI 與天空全部來自 [Poly Haven](https://polyhaven.com)（CC0），由 `tools/art/` 的流程轉成三層 LOD 的 Meshopt GLB 與 KTX2 貼圖，放在 `public/art/`；手機與 Low 畫質使用另一組精簡檔（沒有 LOD0、貼圖 512 px）。房屋、門、家具與機關則由 `src/render/geo.ts` 的建模工具（倒角、掃掠線腳、車削、管件）依關卡資料生成。碰撞與關卡資料不因美術而改變，由 `tests/collision-lock.test.ts` 鎖定。
+
+| 文件 | 內容 |
+|---|---|
+| [`docs/ASSET_MANIFEST.md`](docs/ASSET_MANIFEST.md) | 每項資產的來源、作者、授權、用途、三角面數、材質數、貼圖解析度、檔案大小與 LOD 設定 |
+| [`docs/art/BACKLOG.md`](docs/art/BACKLOG.md) | 升級前的盤點、每項的處理方式與尚未完成的項目 |
+| [`docs/art/QUALITY_REPORT.md`](docs/art/QUALITY_REPORT.md) | 前後對照、資產展示（正常／中性光／灰模／線框）、自評分數、效能量測、已知限制 |
+| [`tools/art/README.md`](tools/art/README.md) | 資產流程與重建方式 |
+
+重建美術資源（需要 Python 3 與網路，可連到 `api.polyhaven.com`、`dl.polyhaven.org`；已建好的檔案都在版本庫內，一般不需要重建）：
+
+```bash
+pip3 install bpy scipy pillow numpy
+```
+
+```bash
+npm run art:fetch
+```
+
+```bash
+npm run art:build
+```
 
 ## 測試與驗證
 
@@ -78,20 +103,22 @@ npm test
 
 - 需要 WebGL2（近幾年的 Chrome、Edge、Firefox、Safari 15+）。不支援時會顯示說明，而不是空白畫面。
 - 已在無頭 Chromium（軟體繪圖）上完整驗證；**實體手機 GPU、Safari／Firefox、真實滑鼠的 Pointer Lock 手感尚未實測**，詳見驗證文件。
-- 畫質 Low 會關閉陰影與環境光貼圖並降低解析度，但仍保留兩層門中門。
+- 畫質 Low 會關閉陰影與環境光貼圖、只用底色貼圖、改用較粗的模型層級並降低解析度，但仍保留兩層門中門。
 
 ## 專案結構
 
 ```
 src/core      模擬：座標與門的轉換、玩家、持物、配對切換、章節、存檔（不依賴瀏覽器）
 src/levels    關卡資料（房間、門、旋鈕、方盒、基座）
-src/render    Three.js：房間網格、程序化材質、模板緩衝的門中門繪製、畫質
+src/render    Three.js：房間網格、建模工具、材質、資產載入與 LOD、模板緩衝的門中門繪製、畫質
 src/input     鍵盤／滑鼠／觸控
 src/ui        HUD、選單、提示、雙語字串
 src/audio     Web Audio 合成音效
 src/diag      F3 診斷畫面與唯讀測試橋
 tests         Vitest
 e2e           真實瀏覽器腳本（與單元測試共用同一個機器人與路線）
+tools/art     美術資產流程（下載、Blender LOD、KTX2、Meshopt、清單）
+public/art    轉換後的模型、貼圖、HDRI 與資產清單 manifest.json
 docs          規格、決策、驗證、執行狀態、證據
 ```
 
